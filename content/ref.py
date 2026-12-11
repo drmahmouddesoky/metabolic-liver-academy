@@ -25,6 +25,12 @@ NEXT_REVIEW = "2027-11"
 REVIEWED = {
     "cirrhosis": "2026-11-11",
 }
+# Pages updated after the library date above show their own date here.
+PAGE_UPDATED = {
+    "ramadan-clinic": "2026-12-11",
+    "landmark-trials": "2026-12-11",
+    "case-2027-01": "2026-12-11",
+}
 # Version per page (default "1.0"). Raise it when the medical meaning of a page changes.
 VERSIONS = {
     "drugs": "1.1", "guidelines-compared": "1.1", "cirrhosis": "1.1",
@@ -35,10 +41,19 @@ GROUPS = [
     ("treat",    {"en": "Treat",              "ar": "العلاج"}),
     ("follow",   {"en": "Follow up and special groups", "ar": "المتابعة والفئات الخاصة"}),
     ("context",  {"en": "Guidelines and our region", "ar": "الإرشادات ومنطقتنا"}),
+    ("cases",    {"en": "Clinical cases",     "ar": "حالات سريرية"}),
 ]
 
 # Extra sources for doctors (all checked on PubMed). Keys from content/learn.py also work.
 SOURCES = {
+    "synergy": ("Loomba R, et al. Tirzepatide for metabolic dysfunction-associated steatohepatitis with liver fibrosis (SYNERGY-NASH). N Engl J Med 2024;391(4):299–310.", "https://doi.org/10.1056/NEJMoa2401943"),
+    "survo": ("Sanyal AJ, et al. A phase 2 randomized trial of survodutide in MASH and fibrosis. N Engl J Med 2024;391(4):311–19.", "https://doi.org/10.1056/NEJMoa2401755"),
+    "native": ("Francque SM, et al. A randomized, controlled trial of the pan-PPAR agonist lanifibranor in NASH (NATIVE). N Engl J Med 2021;385(17):1547–58.", "https://doi.org/10.1056/NEJMoa2036205"),
+    "harmony": ("Harrison SA, et al. Efruxifermin in non-alcoholic steatohepatitis with stage 2 or 3 fibrosis (HARMONY): a multicentre, randomised, double-blind, placebo-controlled, phase 2b trial. Lancet Gastroenterol Hepatol 2023;8(12):1080–93.", "https://doi.org/10.1016/S2468-1253(23)00272-8"),
+    "enliven": ("Loomba R, et al. Randomized, controlled trial of the FGF21 analogue pegozafermin in NASH (ENLIVEN). N Engl J Med 2023;389(11):998–1008.", "https://doi.org/10.1056/NEJMoa2304286"),
+    "step1": ("Wilding JPH, et al. Once-weekly semaglutide in adults with overweight or obesity (STEP 1). N Engl J Med 2021;384(11):989–1002.", "https://doi.org/10.1056/NEJMoa2032183"),
+    "surmount1": ("Jastreboff AM, et al. Tirzepatide once weekly for the treatment of obesity (SURMOUNT-1). N Engl J Med 2022;387(3):205–16.", "https://doi.org/10.1056/NEJMoa2206038"),
+    "select": ("Lincoff AM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT). N Engl J Med 2023;389(24):2221–32.", "https://doi.org/10.1056/NEJMoa2307563"),
     "maestro": ("Harrison SA, et al. A phase 3, randomized, controlled trial of resmetirom in NASH with liver fibrosis (MAESTRO-NASH). N Engl J Med 2024;390:497–509.", "https://doi.org/10.1056/NEJMoa2309000"),
     "essence": ("Sanyal AJ, et al. Phase 3 trial of semaglutide in metabolic dysfunction-associated steatohepatitis (ESSENCE). N Engl J Med 2025;392:2089–99.", "https://doi.org/10.1056/NEJMoa2413258"),
     "easl2026": ("EASL–EASD–EASO guidance on the use of resmetirom and semaglutide as MASH-targeted therapy. J Hepatol 2026 (published online 29 September 2026).", "https://doi.org/10.1016/j.jhep.2026.08.028"),
@@ -512,6 +527,59 @@ PAGES = [
 },
 # =================================================================== FOLLOW UP
 {
+ "slug": "landmark-trials", "group": "treat",
+ "title": {"en": "Landmark Trial Explorer: MASH and obesity", "ar": "مستكشف التجارب الرئيسية: MASH والسمنة"},
+ "lead": {"en": "The key trials behind today's treatment of MASH and obesity: who was studied, what was measured, what was found, and the limits.",
+          "ar": "التجارب الرئيسية وراء علاج MASH والسمنة اليوم: من شملت، وماذا قاست، وماذا وجدت، وما حدودها."},
+ "key": [
+  ("Two drugs have phase 3 biopsy results in MASH with F2–F3 fibrosis: resmetirom (MAESTRO-NASH) and semaglutide 2.4 mg (ESSENCE).", "دواءان لديهما نتائج خزعة من المرحلة الثالثة في MASH مع تليّف F2–F3: الريسمتيروم (MAESTRO-NASH) والسيماجلوتايد 2.4 ملغ (ESSENCE)."),
+  ("Most other results are phase 2: short, small, and based on surrogate biopsy endpoints.", "معظم النتائج الأخرى من المرحلة الثانية: قصيرة وصغيرة وتعتمد على نقاط نهاية بديلة بالخزعة."),
+  ("No trial has yet shown fewer liver events (cirrhosis, liver failure, cancer) with a MASH drug.", "لم تُثبت أي تجربة بعد أن دواءً لـ MASH يقلّل أحداث الكبد (التشمّع أو الفشل الكبدي أو السرطان)."),
+  ("Weight loss, by any route, remains the common thread: lifestyle, drugs or surgery.", "تبقى خسارة الوزن، بأي طريقة، العامل المشترك: نمط الحياة أو الأدوية أو الجراحة."),
+ ],
+ "sections": [
+  {"h": ("Approved MASH drugs: phase 3", "أدوية MASH المعتمدة: المرحلة الثالثة"),
+   "table": {"head": [("Trial", "التجربة"), ("Patients and length", "المرضى والمدة"), ("Main liver results (drug vs placebo)", "النتائج الكبدية الرئيسية (الدواء مقابل الدواء الوهمي)"), ("Limits", "الحدود")],
+             "rows": [
+              [("MAESTRO-NASH: resmetirom 80 or 100 mg daily", "MAESTRO-NASH: ريسمتيروم 80 أو 100 ملغ يوميًا"), ("Biopsy F1B–F3; 52 weeks (966 in the main analysis)", "خزعة F1B–F3؛ 52 أسبوعًا (966 في التحليل الرئيسي)"), ("MASH resolution 25.9% / 29.9% vs 9.7%; fibrosis ≥1 stage better 24.2% / 25.9% vs 14.2%", "زوال MASH ‏25.9% / 29.9% مقابل 9.7%؛ تحسّن التليّف درجة على الأقل 24.2% / 25.9% مقابل 14.2%"), ("Outcome phase still running; diarrhoea and nausea; no weight loss", "مرحلة النتائج السريرية مستمرة؛ إسهال وغثيان؛ لا خسارة للوزن")],
+              [("ESSENCE: semaglutide 2.4 mg weekly", "ESSENCE: سيماجلوتايد 2.4 ملغ أسبوعيًا"), ("Biopsy F2–F3; 72 weeks (800 in part 1)", "خزعة F2–F3؛ 72 أسبوعًا (800 في الجزء الأول)"), ("MASH resolution 62.9% vs 34.3%; fibrosis ≥1 stage better 36.8% vs 22.4%; weight −10.5% vs −2.0%", "زوال MASH ‏62.9% مقابل 34.3%؛ تحسّن التليّف 36.8% مقابل 22.4%؛ الوزن −10.5% مقابل −2.0%"), ("Outcome part still running; gut side effects", "جزء النتائج السريرية مستمر؛ آثار هضمية")],
+             ]}},
+  {"h": ("Drugs in development: phase 2 biopsy trials", "أدوية قيد التطوير: تجارب المرحلة الثانية بالخزعة"),
+   "table": {"head": [("Trial", "التجربة"), ("Patients and length", "المرضى والمدة"), ("Main liver results (drug vs placebo)", "النتائج الكبدية الرئيسية (الدواء مقابل الدواء الوهمي)"), ("Limits", "الحدود")],
+             "rows": [
+              [("SYNERGY-NASH: tirzepatide 5, 10 or 15 mg weekly", "SYNERGY-NASH: تيرزيباتايد 5 أو 10 أو 15 ملغ أسبوعيًا"), ("Biopsy F2–F3; 52 weeks; 190 patients", "خزعة F2–F3؛ 52 أسبوعًا؛ 190 مريضًا"), ("MASH resolution 44% / 56% / 62% vs 10%; fibrosis ≥1 stage better 55% / 51% / 51% vs 30%", "زوال MASH ‏44% / 56% / 62% مقابل 10%؛ تحسّن التليّف 55% / 51% / 51% مقابل 30%"), ("Phase 2; fibrosis was a secondary endpoint; gut side effects", "مرحلة ثانية؛ التليّف نقطة نهاية ثانوية؛ آثار هضمية")],
+              [("Survodutide 2.4, 4.8 or 6.0 mg weekly", "سورفودوتايد 2.4 أو 4.8 أو 6.0 ملغ أسبوعيًا"), ("Biopsy F1–F3; 48 weeks; 293 patients", "خزعة F1–F3؛ 48 أسبوعًا؛ 293 مريضًا"), ("MASH improvement with no worse fibrosis 47% / 62% / 43% vs 14%; fibrosis better 34% / 36% / 34% vs 22%", "تحسّن MASH دون تفاقم التليّف 47% / 62% / 43% مقابل 14%؛ تحسّن التليّف 34% / 36% / 34% مقابل 22%"), ("Phase 2; nausea 66% vs 23%", "مرحلة ثانية؛ غثيان 66% مقابل 23%")],
+              [("NATIVE: lanifibranor 800 or 1200 mg daily", "NATIVE: لانيفيبرانور 800 أو 1200 ملغ يوميًا"), ("Biopsy, non-cirrhotic; 24 weeks; 247 patients", "خزعة، دون تشمّع؛ 24 أسبوعًا؛ 247 مريضًا"), ("Activity score fell ≥2 points: 55% (1200 mg) vs 33%; MASH resolution 49% / 39% vs 22%", "انخفاض درجة النشاط نقطتين على الأقل: 55% (1200 ملغ) مقابل 33%؛ زوال MASH ‏49% / 39% مقابل 22%"), ("Short; weight gain and oedema", "قصيرة؛ زيادة الوزن والوذمة")],
+              [("HARMONY: efruxifermin 28 or 50 mg weekly", "HARMONY: إفروكسيفرمين 28 أو 50 ملغ أسبوعيًا"), ("Biopsy F2–F3; 24 weeks; 128 patients", "خزعة F2–F3؛ 24 أسبوعًا؛ 128 مريضًا"), ("Fibrosis ≥1 stage better with no worse MASH 39% / 41% vs 20%", "تحسّن التليّف دون تفاقم MASH ‏39% / 41% مقابل 20%"), ("Short and small; gut side effects", "قصيرة وصغيرة؛ آثار هضمية")],
+              [("ENLIVEN: pegozafermin weekly or every 2 weeks", "ENLIVEN: بيغوزافرمين أسبوعيًا أو كل أسبوعين"), ("Biopsy F2–F3; 24 weeks; 222 patients", "خزعة F2–F3؛ 24 أسبوعًا؛ 222 مريضًا"), ("Fibrosis better 22% / 26% / 27% vs 7%; MASH resolution 37% / 23% / 26% vs 2%", "تحسّن التليّف 22% / 26% / 27% مقابل 7%؛ زوال MASH ‏37% / 23% / 26% مقابل 2%"), ("Short; few patients per group", "قصيرة؛ عدد قليل من المرضى في كل مجموعة")],
+             ]},
+   "note": ("Tirzepatide, survodutide, lanifibranor, efruxifermin and pegozafermin are not approved for MASH. Do not compare percentages across trials: the patients, endpoints and lengths differ.", "التيرزيباتايد والسورفودوتايد واللانيفيبرانور والإفروكسيفرمين والبيغوزافرمين غير معتمدة لعلاج MASH. لا تقارن النسب بين التجارب، فالمرضى ونقاط النهاية والمدد مختلفة.")},
+  {"h": ("Obesity and heart trials", "تجارب السمنة والقلب"),
+   "table": {"head": [("Trial", "التجربة"), ("Patients and length", "المرضى والمدة"), ("Main result", "النتيجة الرئيسية"), ("Why it matters in MASLD", "أهميتها في MASLD")],
+             "rows": [
+              [("STEP 1: semaglutide 2.4 mg weekly", "STEP 1: سيماجلوتايد 2.4 ملغ أسبوعيًا"), ("Obesity without diabetes; 68 weeks; 1961 adults", "سمنة دون سكري؛ 68 أسبوعًا؛ 1961 بالغًا"), ("Weight −14.9% vs −2.4%", "الوزن −14.9% مقابل −2.4%"), ("Weight loss at the level that improves MASH", "خسارة وزن بالمستوى الذي يحسّن MASH")],
+              [("SURMOUNT-1: tirzepatide 5, 10 or 15 mg weekly", "SURMOUNT-1: تيرزيباتايد 5 أو 10 أو 15 ملغ أسبوعيًا"), ("Obesity without diabetes; 72 weeks; 2539 adults", "سمنة دون سكري؛ 72 أسبوعًا؛ 2539 بالغًا"), ("Weight −15.0% / −19.5% / −20.9% vs −3.1%", "الوزن −15.0% / −19.5% / −20.9% مقابل −3.1%"), ("Weight loss close to surgery for some patients", "خسارة وزن تقترب من الجراحة لدى بعض المرضى")],
+              [("SELECT: semaglutide 2.4 mg weekly", "SELECT: سيماجلوتايد 2.4 ملغ أسبوعيًا"), ("Heart disease and overweight, no diabetes; mean 40 months; 17,604 adults", "مرض قلبي ووزن زائد دون سكري؛ متوسط 40 شهرًا؛ 17,604 بالغين"), ("Heart attack, stroke or cardiovascular death 6.5% vs 8.0% (HR 0.80)", "النوبة القلبية أو السكتة أو الوفاة القلبية 6.5% مقابل 8.0% (HR 0.80)"), ("Heart disease is the main cause of death in MASLD", "أمراض القلب هي السبب الرئيسي للوفاة في MASLD")],
+             ]}},
+  {"h": ("Lifestyle and surgery", "نمط الحياة والجراحة"),
+   "table": {"head": [("Study", "الدراسة"), ("Patients and length", "المرضى والمدة"), ("Main result", "النتيجة الرئيسية"), ("Limits", "الحدود")],
+             "rows": [
+              [("Vilar-Gomez: lifestyle weight loss", "Vilar-Gomez: خسارة الوزن بنمط الحياة"), ("293 with biopsy NASH; 52 weeks", "293 مريضًا بـ NASH بالخزعة؛ 52 أسبوعًا"), ("≥10% weight loss: NASH resolution 90%, fibrosis regression 45%", "خسارة ≥10%: زوال NASH ‏90% وتراجع التليّف 45%"), ("Not randomised; few reached 10%", "غير عشوائية؛ قلة بلغوا 10%")],
+              [("BRAVES: surgery vs lifestyle and medical care", "BRAVES: الجراحة مقابل نمط الحياة والرعاية الطبية"), ("Obesity with biopsy NASH; 1 year; 288 patients", "سمنة مع NASH بالخزعة؛ سنة؛ 288 مريضًا"), ("MASH resolution 56–57% vs 16%", "زوال MASH ‏56–57% مقابل 16%"), ("Open-label; surgical risks", "مفتوحة التسمية؛ مخاطر الجراحة")],
+              [("Lassailly: long-term after surgery", "Lassailly: على المدى الطويل بعد الجراحة"), ("Biopsy NASH; 5 years", "NASH بالخزعة؛ 5 سنوات"), ("MASH resolution 84%; fibrosis lower in 70%", "زوال MASH ‏84%؛ تراجع التليّف لدى 70%"), ("Single centre; only re-biopsied patients", "مركز واحد؛ فقط من أُعيدت لهم الخزعة")],
+             ]}},
+  {"h": ("How to read these trials", "كيف تقرأ هذه التجارب"),
+   "ul": [
+    ("Most MASH trials use biopsy endpoints accepted for approval: MASH resolution, or fibrosis better by one stage.", "تستخدم معظم تجارب MASH نقاط نهاية بالخزعة مقبولة للاعتماد: زوال MASH، أو تحسّن التليّف درجة واحدة."),
+    ("Placebo groups also improve, often by 10–30%, because patients get lifestyle advice and lose some weight.", "تتحسّن مجموعات الدواء الوهمي أيضًا، غالبًا بنسبة 10–30%، لأن المرضى يتلقون نصائح نمط الحياة ويخسرون بعض الوزن."),
+    ("Phase 2 trials are short and small; wait for phase 3 and outcome data before changing practice.", "تجارب المرحلة الثانية قصيرة وصغيرة؛ انتظر نتائج المرحلة الثالثة والنتائج السريرية قبل تغيير الممارسة."),
+    ("We update this page when new phase 3 results are published. The date at the bottom shows the last update.", "نحدّث هذه الصفحة عند نشر نتائج جديدة من المرحلة الثالثة، ويظهر تاريخ آخر تحديث في أسفلها."),
+   ]},
+ ],
+ "see": ["drugs", "lifestyle", "surgery", "cardiometabolic"],
+ "src": ["maestro", "essence", "synergy", "survo", "native", "harmony", "enliven", "step1", "surmount1", "select", "vilar", "braves2023", "lassailly"],
+},
+{
  "slug": "follow-up", "group": "follow",
  "title": {"en": "Follow-up and referral", "ar": "المتابعة والإحالة"},
  "lead": {"en": "How often to retest, and when to send the patient to a liver specialist.",
@@ -586,6 +654,60 @@ PAGES = [
  ],
  "see": ["follow-up", "nit-reference", "surgery"],
  "src": ["baveno8", "baveno7", "easl2024", "aasld2023", "global2025", "saudi2026", "nit2021"],
+},
+{
+ "slug": "ramadan-clinic", "group": "follow",
+ "title": {"en": "Ramadan clinic: fasting with MASLD", "ar": "عيادة رمضان: الصيام مع MASLD"},
+ "lead": {"en": "Who can fast, who should not, and the medicine changes to plan 4 to 6 weeks before Ramadan.",
+          "ar": "من يستطيع الصيام، ومن لا ينبغي له، وتعديلات الأدوية التي يُخطَّط لها قبل رمضان بـ 4 إلى 6 أسابيع."},
+ "key": [
+  ("Simple MASLD and compensated, stable disease: fasting is usually possible after a pre-Ramadan review.", "MASLD البسيط والمرض المستقر المعاوَض: الصيام ممكن عادةً بعد مراجعة قبل رمضان."),
+  ("Decompensated cirrhosis (Child–Pugh B/C): advise against fasting.", "التشمّع غير المعاوَض (Child–Pugh B/C): يُنصح بعدم الصيام."),
+  ("Stratify diabetes risk with the IDF–DAR 2021 score and adjust glucose-lowering drugs.", "صنّف خطر السكري بأداة IDF–DAR 2021 وعدّل أدوية خفض السكر."),
+  ("Ramadan-focused education lowers hypoglycaemia and emergency visits.", "التثقيف الموجّه لرمضان يقلّل نوبات انخفاض السكر وزيارات الطوارئ."),
+ ],
+ "sections": [
+  {"h": ("Pre-Ramadan review (4 to 6 weeks before)", "مراجعة ما قبل رمضان (قبله بـ 4 إلى 6 أسابيع)"),
+   "ul": [
+    ("Stage the liver: FIB-4, then VCTE or ELF if indeterminate; look for signs of cirrhosis.", "حدّد مرحلة الكبد: FIB-4، ثم الفيبروسكان أو ELF إن كانت النتيجة غير حاسمة، وابحث عن علامات التشمّع."),
+    ("In cirrhosis, record Child–Pugh class, ascites, encephalopathy, varices and bleeding history.", "في التشمّع: سجّل فئة Child–Pugh، والاستسقاء، والاعتلال الدماغي، والدوالي، وتاريخ النزيف."),
+    ("Diabetes: apply the IDF–DAR risk score (low, moderate, high).", "السكري: طبّق أداة تقييم الخطر IDF–DAR (منخفض، متوسط، مرتفع)."),
+    ("Review kidney function, heart failure, pregnancy and all medicines, including herbs.", "راجع وظائف الكلى، وقصور القلب، والحمل، وكل الأدوية بما فيها الأعشاب."),
+    ("Agree a written plan: medicine timing, glucose checks, and when to break the fast.", "اتفق على خطة مكتوبة: مواعيد الأدوية، وقياسات السكر، ومتى يُفطر المريض."),
+   ]},
+  {"h": ("Liver disease: who may fast", "أمراض الكبد: من يمكنه الصيام"),
+   "table": {"head": [("Group", "الفئة"), ("Advice", "النصيحة")],
+             "rows": [
+              [("MASLD without advanced fibrosis", "MASLD دون تليّف متقدّم"), ("Can usually fast; use Ramadan for diet and weight goals.", "يستطيع الصيام عادةً، ويُستفاد من رمضان لأهداف الغذاء والوزن.")],
+              [("Advanced fibrosis or compensated (Child–Pugh A) cirrhosis", "تليّف متقدّم أو تشمّع معاوَض (Child–Pugh A)"), ("May fast after assessment, with close follow-up.", "قد يصوم بعد التقييم ومع متابعة قريبة.")],
+              [("Decompensated (Child–Pugh B/C) cirrhosis", "تشمّع غير معاوَض (Child–Pugh B/C)"), ("Advise against fasting: risk of ascites, encephalopathy and bleeding.", "يُنصح بعدم الصيام لخطر الاستسقاء والاعتلال الدماغي والنزيف.")],
+              [("HCC on treatment; recent or complicated liver transplant", "سرطان كبد تحت العلاج؛ زراعة كبد حديثة أو مع مضاعفات"), ("Individual decision with the treating team; often advised not to fast.", "قرار فردي مع الفريق المعالج، وغالبًا يُنصح بعدم الصيام.")],
+              [("Stable liver transplant", "زراعة كبد مستقرة"), ("May fast with assessment; keep immunosuppressant timing and levels stable.", "قد يصوم بعد التقييم، مع ثبات مواعيد مثبطات المناعة ومستوياتها.")],
+             ]},
+   "note": ("Evidence is mostly observational; no randomised trials of Ramadan fasting in liver disease.", "الأدلة في معظمها رصدية، ولا توجد تجارب عشوائية عن صيام رمضان في أمراض الكبد.")},
+  {"h": ("Medicines in Ramadan", "الأدوية في رمضان"),
+   "ul": [
+    ("Metformin: continue; move doses to iftar and suhoor.", "الميتفورمين: يُستمر عليه مع نقل الجرعات إلى الإفطار والسحور."),
+    ("Sulfonylureas: highest hypoglycaemia risk; prefer newer agents (for example gliclazide), move to iftar and reduce the dose as the guidelines advise.", "السلفونيل يوريا: الخطر الأعلى لانخفاض السكر؛ تُفضّل الأدوية الأحدث (مثل جليكلازيد)، وتُنقل إلى الإفطار مع خفض الجرعة وفق الإرشادات."),
+    ("Insulin: adjust basal and prandial doses using the IDF–DAR schedule; check glucose during the fast.", "الإنسولين: تُعدَّل الجرعات القاعدية والوجبية وفق جدول IDF–DAR، مع قياس السكر أثناء الصيام."),
+    ("SGLT2 inhibitors: take at iftar; stress hydration; avoid starting just before Ramadan.", "مثبطات SGLT2: تؤخذ عند الإفطار مع التشديد على الترطيب، ويُتجنّب البدء بها قبيل رمضان."),
+    ("GLP-1 and GIP/GLP-1 agonists: low hypoglycaemia risk; finish dose titration well before Ramadan to limit nausea and dehydration.", "ناهضات GLP-1 وGIP/GLP-1: خطر منخفض لانخفاض السكر؛ يُستكمل رفع الجرعة قبل رمضان بوقت كافٍ لتقليل الغثيان والجفاف."),
+    ("Diuretics in cirrhosis: review need and dose; watch for dehydration and kidney injury.", "مدرّات البول في التشمّع: راجع الحاجة والجرعة، وراقب الجفاف وإصابة الكلى."),
+    ("Resmetirom, statins and once-daily drugs: usually move to iftar or suhoor.", "الريسمتيروم والستاتينات والأدوية مرة يوميًا: تُنقل عادةً إلى الإفطار أو السحور."),
+   ]},
+  {"h": ("When to break the fast", "متى يُفطر المريض"),
+   "ul": [
+    ("Glucose below 70 mg/dL (3.9 mmol/L) or above 300 mg/dL (16.6 mmol/L), or symptoms of hypo- or hyperglycaemia.", "سكر أقل من 70 ملغ/دل (3.9 مليمول/لتر) أو أعلى من 300 ملغ/دل (16.6 مليمول/لتر)، أو أعراض انخفاض أو ارتفاع السكر."),
+    ("Confusion, fainting, vomiting blood, black stools or rapid abdominal swelling: break the fast and seek urgent care.", "التشوّش، أو الإغماء، أو تقيؤ الدم، أو البراز الأسود، أو انتفاخ البطن السريع: يُفطر المريض ويطلب رعاية عاجلة."),
+   ]},
+  {"h": ("After Ramadan", "بعد رمضان"),
+   "ul": [
+    ("Restore usual medicine timing and doses.", "أعد الأدوية إلى مواعيدها وجرعاتها المعتادة."),
+    ("Recheck weight, glucose and liver tests; use the momentum for a longer lifestyle plan.", "أعد قياس الوزن والسكر وفحوص الكبد، واستثمر الحماس لخطة نمط حياة أطول."),
+   ]},
+ ],
+ "see": ["cirrhosis", "drugs", "lifestyle", "special-groups"],
+ "src": ["idfdar2021", "emara2021", "khalifa2026", "ahmed2025", "kamrul2025"],
 },
 {
  "slug": "special-groups", "group": "follow",
@@ -702,5 +824,48 @@ PAGES = [
  ],
  "see": ["guidelines-compared", "case-finding", "fibrosis-pathway"],
  "src": ["mena2024", "ksaburden2024", "sanai2021", "menagbd2025", "stigma2024", "menaknow2025", "arabbiblio2025", "saudi2026"],
+},
+{
+ "slug": "case-2027-01", "group": "cases",
+ "title": {"en": "Case of the month, January 2027: can he fast in Ramadan?", "ar": "حالة الشهر، يناير 2027: هل يستطيع الصيام في رمضان؟"},
+ "lead": {"en": "A man with type 2 diabetes and fatty liver asks whether he can fast. Read the case, choose your answer, then read the explanation.",
+          "ar": "رجل مصاب بالسكري من النوع الثاني والكبد الدهني يسأل هل يستطيع الصيام. اقرأ الحالة، واختر إجابتك، ثم اقرأ الشرح."},
+ "key": [
+  ("Fatty liver alone is not a reason to stop someone fasting.", "الكبد الدهني وحده ليس سببًا لمنع شخص من الصيام."),
+  ("An indeterminate FIB-4 needs a second test before you decide how much liver risk there is.", "قيمة FIB-4 غير الحاسمة تحتاج إلى فحص ثانٍ قبل تحديد حجم خطر الكبد."),
+  ("In diabetes, the fasting risk comes mostly from the medicines, so plan them with the IDF–DAR guidance.", "في السكري، يأتي خطر الصيام غالبًا من الأدوية، لذا خطّط لها وفق إرشادات IDF–DAR."),
+ ],
+ "sections": [
+  {"h": ("The case", "الحالة"),
+   "p": [("Mr A is 48. He has had type 2 diabetes for 6 years and takes metformin 1 g twice daily and gliclazide MR 60 mg in the morning. His BMI is 31 and his HbA1c is 7.6%. An ultrasound last year showed fatty liver. Today his AST is 45 U/L, ALT 40 U/L and platelets 180 × 10⁹/L. He feels well. Ramadan starts in 8 weeks, and he asks: \"My friend said people with fatty liver must not fast. Is that true?\"",
+          "السيد أ عمره 48 عامًا، مصاب بالسكري من النوع الثاني منذ 6 سنوات، ويتناول الميتفورمين 1 غ مرتين يوميًا والجليكلازيد MR ‏60 ملغ صباحًا. مؤشر كتلة جسمه 31 والسكر التراكمي 7.6%. أظهرت الموجات فوق الصوتية في العام الماضي كبدًا دهنيًا. اليوم: AST ‏45 وحدة/لتر، وALT ‏40 وحدة/لتر، والصفائح 180 × 10⁹/لتر. يشعر بأنه بخير. يبدأ رمضان بعد 8 أسابيع، ويسأل: \"قال لي صديقي إن مرضى الكبد الدهني يجب ألا يصوموا. هل هذا صحيح؟\"")]},
+  {"h": ("Your choice: what is the best next step?", "اختيارك: ما الخطوة التالية الأفضل؟"),
+   "ul": [
+    ("A. Tell him not to fast because he has fatty liver.", "أ. أخبره ألا يصوم لأنه مصاب بالكبد الدهني."),
+    ("B. Calculate FIB-4, arrange a FibroScan, and review his diabetes medicines with the IDF–DAR guidance before Ramadan.", "ب. احسب FIB-4، واطلب فحص الفيبروسكان، وراجع أدوية السكري وفق إرشادات IDF–DAR قبل رمضان."),
+    ("C. Tell him he can fast with no changes.", "ج. أخبره أنه يستطيع الصيام دون أي تغيير."),
+    ("D. Start resmetirom before Ramadan.", "د. ابدأ الريسمتيروم قبل رمضان."),
+   ]},
+  {"h": ("Answer: B", "الإجابة: ب"),
+   "p": [("His FIB-4 is about 1.9 (48 × 45 ÷ (180 × √40)). This is in the indeterminate zone (1.3 to 2.67), so it cannot rule advanced fibrosis in or out. A FibroScan is the next step. If the liver stiffness is below 8 kPa, his liver risk is low and he can usually fast. If it is higher, he needs a liver review, but fasting may still be possible.",
+          "قيمة FIB-4 لديه نحو 1.9 ‏(48 × 45 ÷ (180 × √40)). وهي في المنطقة غير الحاسمة (1.3 إلى 2.67)، فلا تؤكد التليّف المتقدّم ولا تنفيه، والخطوة التالية فحص الفيبروسكان. إذا كانت صلابة الكبد أقل من 8 كيلوباسكال فخطر الكبد منخفض ويستطيع الصيام عادةً، وإذا كانت أعلى فيحتاج إلى مراجعة كبدية، وقد يبقى الصيام ممكنًا."),
+         ("His bigger fasting risk is the gliclazide, which can cause low blood sugar. Under IDF–DAR, he is likely moderate risk. Keep metformin and split it between iftar and suhoor. Move gliclazide to iftar, with a dose reduction if his glucose readings are near target. Teach him to check his glucose and to break the fast below 70 mg/dL or above 300 mg/dL.",
+          "الخطر الأكبر في صيامه هو الجليكلازيد الذي قد يسبّب انخفاض السكر. ووفق IDF–DAR فهو غالبًا متوسط الخطر. يُستمر على الميتفورمين وتُقسَّم جرعته بين الإفطار والسحور، ويُنقل الجليكلازيد إلى الإفطار مع خفض الجرعة إن كانت قراءات السكر قريبة من الهدف. علّمه قياس السكر والإفطار إذا قلّ عن 70 ملغ/دل أو زاد على 300 ملغ/دل.")]},
+  {"h": ("Why not the others?", "لماذا ليست الخيارات الأخرى؟"),
+   "ul": [
+    ("A: Fatty liver alone does not stop fasting. Many people with MASLD fast safely, and Ramadan can help weight and glucose.", "أ: الكبد الدهني وحده لا يمنع الصيام، فكثير من مرضى MASLD يصومون بأمان، وقد يساعد رمضان على ضبط الوزن والسكر."),
+    ("C: Fasting on gliclazide without a plan risks low blood sugar.", "ج: الصيام مع الجليكلازيد دون خطة يعرّضه لانخفاض السكر."),
+    ("D: Resmetirom is for MASH with F2–F3 fibrosis. We do not yet know his stage, and Ramadan is not a reason to start a new drug.", "د: الريسمتيروم مخصّص لـ MASH مع تليّف F2–F3، ونحن لا نعرف مرحلته بعد، ورمضان ليس سببًا لبدء دواء جديد."),
+   ]},
+  {"h": ("Take-home messages", "رسائل للتذكّر"),
+   "ul": [
+    ("Stage the liver, then decide: most people with MASLD can fast.", "حدّد مرحلة الكبد ثم قرّر: معظم مرضى MASLD يستطيعون الصيام."),
+    ("Plan diabetes medicines 4 to 6 weeks before Ramadan.", "خطّط لأدوية السكري قبل رمضان بـ 4 إلى 6 أسابيع."),
+    ("Use Ramadan as a chance for better food, weight and glucose.", "اجعل رمضان فرصة لتحسين الطعام والوزن والسكر."),
+    ("Next month: how to read a FibroScan report.", "الشهر القادم: كيف تقرأ تقرير الفيبروسكان."),
+   ]},
+ ],
+ "see": ["ramadan-clinic", "fib4-method", "fibrosis-pathway", "nit-reference"],
+ "src": ["idfdar2021", "emara2021", "fib4", "easl2024", "aasld2023"],
 },
 ]

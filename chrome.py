@@ -49,6 +49,7 @@ MENU = [
         ("Mission and values", "الرسالة والقيم", "about.html#mission"),
         ("Editorial policy", "السياسة التحريرية", "legal.html#governance"),
         ("Partners", "الشركاء", "partners.html"),
+        ("Join us: volunteers", "انضم إلينا: المتطوعون", "join.html"),
         ("Policies", "السياسات", "legal.html"),
     ]},
     {"en": "Contact", "ar": "تواصل معنا", "href": "contact.html", "key": "contact", "icon": "mail"},
@@ -62,7 +63,7 @@ SECTION = {
     "guidance.html": "physicians", "calculators.html": "physicians", "links.html": "physicians",
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",
     "radar.html": "radar", "news.html": "news",
-    "about.html": "about", "partners.html": "about", "legal.html": "about",
+    "about.html": "about", "partners.html": "about", "join.html": "about", "legal.html": "about",
     "contact.html": "contact",
 }
 
@@ -209,7 +210,7 @@ def footer(rel):
         '<footer class="site-footer"><div class="wrap"><div class="foot-grid">'
         '<div class="foot-about"><p class="foot-brand">%s<strong>%s</strong></p>'
         '<p class="note">%s</p></div>'
-        '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s%s</ul></div>'
+        '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s%s%s</ul></div>'
         '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s</ul></div>'
         '<div><h2 class="foot-h">%s</h2><ul><li><a href="mailto:%s">%s</a></li>%s%s%s</ul></div>'
         '</div>'
@@ -226,6 +227,7 @@ def footer(rel):
         a("About", "من نحن", "about.html"), a("Mission and values", "الرسالة والقيم", "about.html#mission"),
         a("Editorial policy", "السياسة التحريرية", "legal.html#governance"),
         a("Partners and independence", "الشركاء والاستقلالية", "partners.html"),
+        a("Join us: volunteers", "انضم إلينا: المتطوعون", "join.html"),
         a("Contact", "تواصل معنا", "contact.html"),
         bi("Policies", "السياسات"),
         a("Disclaimer", "إخلاء المسؤولية", "legal.html#disclaimer"), a("Privacy", "الخصوصية", "legal.html#privacy"),

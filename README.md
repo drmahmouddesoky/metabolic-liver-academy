@@ -39,8 +39,8 @@ Fonts are self-hosted in `fonts/` (IBM Plex, SIL Open Font License), so pages ma
 | --- | --- |
 | `src/index.html` | Home: two doors (patient / doctor), fibrosis scale, events, news, videos |
 | `src/patients.html` | Patient Portal: plain guide, risk check, liver journey, questions, urgent care |
-| `content/learn.py` | Patient Q&A: `learn.html` plus one page per question |
-| `content/ref.py` | Doctors' reference: `ref.html` plus 11 topic pages |
+| `content/learn.py` | Patient Q&A: `learn.html` plus one page per question (includes Ramadan, regional food and medicine pages). `PAGE_UPDATED` gives a page its own "last updated" date |
+| `content/ref.py` | Doctors' reference: `ref.html` plus one page per topic, including the Landmark Trial Explorer (`landmark-trials`) and Case of the Month pages (group `cases`, slug `case-YYYY-MM`) |
 | `src/academy.html` | Professional Portal: hubs, learning by role, FIB-4 and NFS calculators, lectures |
 | `src/calculators.html` + `calc.js` | Calculator hub: Agile 3+, Agile 4, FAST, FibroScan explainer, FLI, HSI, HOMA-IR, BMI and waist-to-height (each with its original paper) |
 | `src/guidance.html` | Fibrosis pathway, lifestyle, drugs, surgery, heart risk, special groups, sources |
@@ -53,6 +53,7 @@ Fonts are self-hosted in `fonts/` (IBM Plex, SIL Open Font License), so pages ma
 | `src/links.html` | Useful links: hepatology and gastroenterology societies, foundations, patient groups |
 | `src/partners.html` | Partners and independence (no partners yet) |
 | `src/contact.html` | Contact: email and LinkedIn only |
+| `src/join.html` | Join us: research volunteer roles; applications by a ready-made email to info@ |
 | `src/legal.html` | Disclaimer, privacy, conflicts of interest, editorial policy, terms |
 
 ## Locked courses (access codes)

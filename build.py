@@ -93,6 +93,11 @@ REPO = "https://github.com/drmahmouddesoky/metabolic-liver-academy"
 FOUNDER = dict(chrome.FOUNDER, same_as=[chrome.ORCID, chrome.LINKEDIN])
 
 
+def upd(mod, slug):
+    """Last-updated date: a page's own date in PAGE_UPDATED, else the library's UPDATED."""
+    return getattr(mod, "PAGE_UPDATED", {}).get(slug, mod.UPDATED)
+
+
 def page_record(mod, slug, src_file):
     rev = mod.REVIEWED.get(slug)
     ver = mod.VERSIONS.get(slug, "1.0")
@@ -100,7 +105,7 @@ def page_record(mod, slug, src_file):
     rows = [
         (("Written by", "إعداد"), ("%s, Founder" % FOUNDER["en"], "%s، المؤسس" % FOUNDER["ar"])),
         (("Version", "الإصدار"), (ver, ver)),
-        (("Last updated", "آخر تحديث"), (mod.UPDATED, mod.UPDATED)),
+        (("Last updated", "آخر تحديث"), (upd(mod, slug), upd(mod, slug))),
         (("Next review due", "موعد المراجعة القادمة"), (mod.NEXT_REVIEW, mod.NEXT_REVIEW)),
     ]
     if rev:  # the author-check row appears only once the author has signed the page off
@@ -133,6 +138,19 @@ def share_btn(href, title_en, title_ar):
             '%s</button>') % (href, H.escape(title_en), H.escape(title_ar), bi("Share", "مشاركة"))
 
 
+def learn_pic(pic):
+    """Picture under a patient page title; each language may use its own file."""
+    figs = []
+    for lang in ("en", "ar"):
+        name = pic[lang]
+        w, h, alt_en, alt_ar = L.PICS[name]
+        alt = alt_en if lang == "en" else alt_ar
+        figs.append('<img data-lang="%s" src="../images/learn/%s-1200.webp" srcset="../images/learn/%s-800.webp 800w, '
+                    '../images/learn/%s-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="%d" height="%d" '
+                    'loading="lazy" decoding="async" alt="%s">' % (lang, name, name, name, w, h, esc(alt)))
+    return '<figure class="learn-pic">%s</figure>' % "".join(figs)
+
+
 def learn_page(it):
     by = item_by_slug()
     c = cat_name(it["cat"])
@@ -146,6 +164,8 @@ def learn_page(it):
     out.append("<h1>%s</h1>" % bi(esc(it["q"]["en"]), esc(it["q"]["ar"])))
     out.append("</div></header>")
     out.append('<article class="section"><div class="wrap read">')
+    if it.get("pic"):
+        out.append(learn_pic(it["pic"]))
     out.append('<div class="shortbox"><p class="small"><strong>%s</strong></p><p>%s</p></div>'
                % (bi("In short", "باختصار"), bi(esc(it["short"]["en"]), esc(it["short"]["ar"]))))
     out.append('<p class="qmeta small muted">%s %s</p>' % (bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),
@@ -179,8 +199,8 @@ def learn_page(it):
         out.append('<li>%s <a href="%s" target="_blank" rel="noopener">Link</a></li>' % (esc(text), url))
     out.append("</ol>")
     out.append('<p class="fine">%s</p>' % bi(
-        "Last updated %s. Based on international guidelines and those of the Middle East and North Africa. Education only: it does not replace your doctor. <a href=\"../legal.html#disclaimer\">Read the disclaimer</a>." % L.UPDATED,
-        "آخر تحديث %s. مبني على الإرشادات الدولية وإرشادات الشرق الأوسط وشمال أفريقيا. للتثقيف فقط ولا يغني عن طبيبك. <a href=\"../legal.html#disclaimer\">اقرأ إخلاء المسؤولية</a>." % L.UPDATED))
+        "Last updated %s. Based on international guidelines and those of the Middle East and North Africa. Education only: it does not replace your doctor. <a href=\"../legal.html#disclaimer\">Read the disclaimer</a>." % upd(L, it["slug"]),
+        "آخر تحديث %s. مبني على الإرشادات الدولية وإرشادات الشرق الأوسط وشمال أفريقيا. للتثقيف فقط ولا يغني عن طبيبك. <a href=\"../legal.html#disclaimer\">اقرأ إخلاء المسؤولية</a>." % upd(L, it["slug"])))
     out.append(page_record(L, it["slug"], "content/learn.py"))
     out.append("</div></article>")
     out.append(FOOT.format(up="../"))
@@ -301,7 +321,7 @@ def ref_page(pg):
     meta = [
         (("For", "موجّه إلى"), ("Healthcare professionals", "العاملون في المجال الصحي")),
         (("Author", "المؤلف"), (FOUNDER["en"], FOUNDER["ar"])),
-        (("Version", "الإصدار"), ("%s, updated %s" % (ver, R.UPDATED), "%s، حُدّث في %s" % (ver, R.UPDATED))),
+        (("Version", "الإصدار"), ("%s, updated %s" % (ver, upd(R, pg["slug"])), "%s، حُدّث في %s" % (ver, upd(R, pg["slug"])))),
     ]
     if rev:  # the review row appears only once a page has been signed off
         meta.insert(2, (("Author check", "تدقيق المؤلف"), ("Checked by the author " + rev, "دقّقها المؤلف " + rev)))
@@ -355,7 +375,7 @@ def ref_page(pg):
     out.append("</ol>")
     url = SITE + "ref/%s.html" % pg["slug"]
     out.append('<div class="cite-box"><h2 class="h-small">%s</h2><p lang="en" dir="ltr">Desoky M. %s. Metabolic Liver Academy quick reference, version %s. Updated %s. Available from: <a href="%s">%s</a></p></div>'
-               % (bi("How to cite this page", "كيفية الاستشهاد بهذه الصفحة"), esc(pg["title"]["en"]), ver, R.UPDATED, url, url))
+               % (bi("How to cite this page", "كيفية الاستشهاد بهذه الصفحة"), esc(pg["title"]["en"]), ver, upd(R, pg["slug"]), url, url))
     out.append('<p class="fine">%s</p>' % bi(
         "A summary of published guidelines for healthcare professionals. It does not replace clinical judgement, the full guidelines or local drug labels. <a href=\"../legal.html#disclaimer\">Disclaimer</a>.",
         "ملخص للإرشادات المنشورة موجّه للعاملين في المجال الصحي، ولا يغني عن التقدير السريري أو الإرشادات الكاملة أو نشرات الأدوية المحلية. <a href=\"../legal.html#disclaimer\">إخلاء المسؤولية</a>."))
@@ -792,7 +812,7 @@ def structured_data(soup, rel, lang):
     if rel.startswith(("learn/", "ref/", "modules/")):
         lib = L if rel.startswith("learn/") else (R if rel.startswith("ref/") else M)
         page.update({"@type": "MedicalWebPage", "author": {"@id": SITE + "#founder"},
-                     "dateModified": lib.UPDATED,
+                     "dateModified": upd(lib, rel.rsplit("/", 1)[-1][:-5]),
                      "audience": {"@type": "PeopleAudience", "audienceType": "Patients and families"}
                      if rel.startswith("learn/") else {"@type": "MedicalAudience", "audienceType": "Clinician"},
                      "about": {"@type": "MedicalCondition", "name": "Metabolic dysfunction-associated steatotic liver disease (MASLD)"}})
