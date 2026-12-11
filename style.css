@@ -905,3 +905,40 @@ html[dir="rtl"] .ask-btn { padding-left: 14px; padding-right: 6px; }
 .ask-msg.bot { position: relative; margin-inline-start: 44px; }
 .ask-msg.bot::before { content: ""; position: absolute; top: 2px; inset-inline-start: -44px; width: 34px; height: 34px; border-radius: 50%; background: var(--white) url("images/livo/mr-livo-face-96.webp") center / cover no-repeat; border: 1px solid var(--line); }
 @media (max-width: 480px) { .ask-btn, html[dir="rtl"] .ask-btn { padding: 4px 6px; } }
+
+/* ---- Evidence & Reference Library (evidence.html) ---- */
+.ev-covers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+@media (max-width: 880px) { .ev-covers { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .ev-covers { grid-template-columns: 1fr; } }
+.ev-cover { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; text-decoration: none; color: var(--ink); }
+.ev-cover:hover { border-color: var(--pine); color: var(--ink); }
+.ev-cover svg { display: block; width: 100%; height: auto; background: linear-gradient(135deg, var(--pine-tint), var(--paper)); }
+.ev-cover-t { font-weight: 700; padding: 12px 16px 0; }
+.ev-cover-n { font-size: 0.86rem; color: var(--muted); padding: 0 16px 14px; }
+.ev-search { margin: 8px 0 20px; max-width: 460px; }
+.ev-search label { display: block; margin-bottom: 4px; color: var(--muted); }
+.ev-search input { width: 100%; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--white); color: var(--ink); font: inherit; }
+.ev-cat { margin-top: 34px; scroll-margin-top: 90px; }
+.ev-cat-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.ev-mini { flex: 0 0 150px; width: 150px; height: auto; border-radius: var(--radius); background: linear-gradient(135deg, var(--pine-tint), var(--paper)); border: 1px solid var(--line); }
+@media (max-width: 620px) { .ev-mini { display: none; } }
+.ev-cat-head p { margin: 0; }
+.ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ev-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; }
+.ev-ref { margin: 0 0 8px; }
+.ev-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ev-link { margin-inline-start: auto; font-weight: 600; font-size: 0.92rem; }
+.ev-doi { color: var(--muted); font-size: 0.8rem; }
+.ev-none { color: var(--muted); }
+/* cover picture colours (SVG classes) */
+.ev-a { fill: var(--line-strong); } .ev-b { fill: var(--pine); } .ev-c { fill: var(--amber); } .ev-w { fill: var(--white); stroke: var(--line-strong); stroke-width: 2; }
+.ev-cover .ev-b, .ev-mini .ev-b { stroke: var(--white); stroke-width: 2; }
+.ev-line, .ev-axis { fill: none; stroke: var(--muted); stroke-width: 3; stroke-linecap: round; }
+.ev-axis { stroke-width: 2; }
+.ev-tick { fill: none; stroke: var(--white); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ev-curve-a, .ev-curve-b { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.ev-curve-a { stroke: var(--amber); } .ev-curve-b { stroke: var(--pine); }
+.ev-globe { fill: var(--pine-tint); stroke: var(--pine); stroke-width: 3; }
+.ev-drop { fill: var(--pine); }
+.ev-f0 { fill: var(--f0); } .ev-f1 { fill: var(--f1); } .ev-f2 { fill: var(--f2); } .ev-f3 { fill: var(--f3); } .ev-f4 { fill: var(--f4); }
+.ev-needle { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; } .ev-pivot { fill: var(--ink); }

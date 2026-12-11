@@ -41,6 +41,7 @@ Fonts are self-hosted in `fonts/` (IBM Plex, SIL Open Font License), so pages ma
 | `src/patients.html` | Patient Portal: plain guide, risk check, liver journey, questions, urgent care |
 | `content/learn.py` | Patient Q&A: `learn.html` plus one page per question |
 | `content/ref.py` | Doctors' reference: `ref.html` plus 11 topic pages |
+| `content/evidence.py` | Evidence & Reference Library: `evidence.html`, papers in six categories (year, journal, evidence type, DOI). Add a paper to `SOURCES` in `ref.py` first, then one line in `evidence.py` |
 | `src/academy.html` | Professional Portal: hubs, learning by role, FIB-4 and NFS calculators, lectures |
 | `src/calculators.html` + `calc.js` | Calculator hub: Agile 3+, Agile 4, FAST, FibroScan explainer, FLI, HSI, HOMA-IR, BMI and waist-to-height (each with its original paper) |
 | `src/guidance.html` | Fibrosis pathway, lifestyle, drugs, surgery, heart risk, special groups, sources |

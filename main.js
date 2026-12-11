@@ -736,4 +736,24 @@
   }
   initModule(document);
   document.addEventListener('mla:unlocked', function (e) { initModule((e.detail && e.detail.root) || document); });
+
+  /* Evidence library: filter the papers as the visitor types */
+  var evQ = document.querySelector('[data-ev-search]');
+  if (evQ) {
+    var evNone = document.querySelector('[data-ev-none]');
+    evQ.addEventListener('input', function () {
+      var q = evQ.value.trim().toLowerCase(), shown = 0;
+      document.querySelectorAll('[data-ev-cat]').forEach(function (cat) {
+        var n = 0;
+        cat.querySelectorAll('[data-ev-item]').forEach(function (li) {
+          var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1;
+          li.hidden = !hit;
+          if (hit) n++;
+        });
+        cat.hidden = n === 0;
+        shown += n;
+      });
+      if (evNone) evNone.hidden = shown !== 0;
+    });
+  }
 })();

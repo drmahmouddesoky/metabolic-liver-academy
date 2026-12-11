@@ -32,6 +32,7 @@ import ref as R  # noqa: E402
 import modules as M  # noqa: E402
 import gi_modules as G  # noqa: E402  GI & Microbiome series
 import courses as C  # noqa: E402  newer courses (lipids, bowel health, obesity); see content/courses.py
+import evidence as E  # noqa: E402  Evidence & Reference Library (content/evidence.py)
 sys.path.insert(0, ROOT)
 import chrome  # noqa: E402  header, menu and footer (chrome.py)
 
@@ -403,6 +404,63 @@ def ref_index():
     out.append('<p class="fine">%s</p>' % bi(
         "Last updated %s. Summaries only; they do not replace clinical judgement or the full guidelines." % R.UPDATED,
         "آخر تحديث %s. ملخصات فقط، ولا تغني عن التقدير السريري أو الإرشادات الكاملة." % R.UPDATED))
+    out.append("</div></section>")
+    out.append(FOOT.format(up=""))
+    return "".join(out)
+
+
+def evidence_index():
+    """Evidence & Reference Library: papers grouped in six categories, each with a cover drawn in code."""
+    src = all_sources()
+    out = [HEAD.format(
+        t_en="Evidence &amp; Reference Library on MASLD and MASH | Metabolic Liver Academy",
+        t_ar="مكتبة الأدلة والمراجع عن الكبد الدهني | أكاديمية الكبد والتمثيل الغذائي",
+        d_en="Guidelines, landmark trials, systematic reviews, epidemiology, treatment guidance and diagnostic evidence on MASLD and MASH, each with its journal, year, evidence type and DOI link.",
+        d_ar="الإرشادات والتجارب المفصلية والمراجعات المنهجية والوبائيات وتوجيهات العلاج والأدلة التشخيصية في الكبد الدهني الأيضي، مع المجلة والسنة ونوع الدليل ورابط DOI لكل مرجع.",
+        up="", page="evidence", extra_head="")]
+    out.append('<header class="page-head"><div class="wrap">')
+    out.append("<h1>%s</h1>" % bi("Evidence &amp; Reference Library", "مكتبة الأدلة والمراجع"))
+    out.append("<p>%s</p>" % bi(
+        "The key papers behind MLA, sorted by type of evidence. Each entry shows the journal, the year, what kind of study it is and a link to the original publication. For healthcare professionals.",
+        "أهم الأبحاث التي تقوم عليها الأكاديمية، مرتبة بحسب نوع الدليل. يعرض كل مرجع المجلة والسنة ونوع الدراسة ورابطاً إلى النشر الأصلي. للعاملين في المجال الصحي."))
+    out.append("</div></header>")
+    out.append('<section class="section"><div class="wrap">')
+    # cover cards: jump to each category
+    out.append('<div class="ev-covers">')
+    for cat in E.CATEGORIES:
+        out.append(
+            '<a class="ev-cover" href="#%s"><svg viewBox="0 0 320 170" role="img" aria-hidden="true" focusable="false">%s</svg>'
+            '<span class="ev-cover-t">%s</span><span class="ev-cover-n">%s</span></a>'
+            % (cat["key"], E.COVERS[cat["key"]], pair(cat["title"]),
+               bi("%d papers" % len(cat["items"]), "%d مرجعاً" % len(cat["items"]))))
+    out.append("</div>")
+    out.append('<div class="ev-search"><label for="ev-q" class="small">%s</label>'
+               '<input id="ev-q" type="search" data-ev-search autocomplete="off" placeholder="%s"></div>'
+               % (bi("Search the library", "ابحث في المكتبة"), "Author, topic, journal or year"))
+    out.append('<p class="ev-none" data-ev-none hidden>%s</p>' % bi("No paper matches your search.", "لا يوجد مرجع يطابق بحثك."))
+    for cat in E.CATEGORIES:
+        out.append('<section class="ev-cat" id="%s" data-ev-cat><div class="ev-cat-head"><svg class="ev-mini" viewBox="0 0 320 170" aria-hidden="true" focusable="false">%s</svg>'
+                   '<div><h2 class="h-small">%s</h2><p class="muted">%s</p></div></div><ul class="ev-list">'
+                   % (cat["key"], E.COVERS[cat["key"]], pair(cat["title"]), pair(cat["lead"])))
+        for key, year, journal, kind in sorted(cat["items"], key=lambda r: -r[1]):
+            text, url = src[key]
+            doi = url.split("doi.org/", 1)[1] if "doi.org/" in url else ""
+            kn = E.KINDS[kind]
+            out.append(
+                '<li class="ev-item" data-ev-item><p class="ev-ref" lang="en" dir="ltr">%s</p>'
+                '<p class="ev-meta"><span class="chip c-aud">%s</span><span class="chip">%d</span><span class="chip" lang="en" dir="ltr">%s</span>'
+                '<a class="ev-link" href="%s" target="_blank" rel="noopener">%s%s</a></p></li>'
+                % (esc(text), pair(kn), year, esc(journal), esc(url),
+                   bi("Open the publication", "افتح المنشور"),
+                   (' <span class="ev-doi" lang="en" dir="ltr">DOI %s</span>' % esc(doi)) if doi else ""))
+        out.append("</ul></section>")
+    out.append('<div class="panel mt-32"><h2 class="h-small">%s</h2><p class="muted small">%s</p></div>' % (
+        bi("How to read this library", "كيف تقرأ هذه المكتبة"),
+        bi("Guidelines and consensus statements summarise many studies. Randomised trials give the strongest answer on whether a treatment works. Cohort and diagnostic studies show what happens in real patients and how well a test performs. Always read the original paper before changing practice. The Academy lists these papers for education and is not affiliated with the journals or authors.",
+           "تلخّص الإرشادات وبيانات الإجماع نتائج دراسات كثيرة. وتعطي التجارب العشوائية أقوى إجابة عن فعالية العلاج. أما الدراسات الأترابية والتشخيصية فتبيّن ما يحدث للمرضى فعلاً ومدى دقة الفحص. اقرأ البحث الأصلي دائماً قبل تغيير الممارسة. تعرض الأكاديمية هذه الأبحاث للتعليم، وهي غير تابعة للمجلات أو المؤلفين.")))
+    out.append('<p class="fine">%s</p>' % bi(
+        "Last updated %s. Every entry was checked against its DOI. To see the short clinical summaries, open the <a href=\"ref.html\">Doctors&#39; reference library</a>." % E.UPDATED,
+        "آخر تحديث %s. روجع كل مرجع مقابل رابط DOI الخاص به. للملخصات السريرية القصيرة افتح <a href=\"ref.html\">مرجع الأطباء</a>." % E.UPDATED))
     out.append("</div></section>")
     out.append(FOOT.format(up=""))
     return "".join(out)
@@ -1057,6 +1115,7 @@ def main():
             n_course += 1
     pages["academy.html"] = pages["academy.html"].replace("%%COURSES%%", courses_listing(live))
     pages["ref.html"] = ref_index()
+    pages["evidence.html"] = evidence_index()
     for pg in R.PAGES:
         pages["ref/%s.html" % pg["slug"]] = ref_page(pg)
 

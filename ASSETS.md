@@ -22,6 +22,7 @@ Status: **Cleared** = ownership or licence is documented. **Confirm** = the foun
 | Item | Origin | Licence | Status |
 | --- | --- | --- | --- |
 | Figures in teaching modules (`content/modules*.py`, `FIGURES`) | Drawn in code (SVG) for the Academy, from published guidelines | Owned by the Academy. The guideline is cited under each figure | Cleared |
+| Cover pictures on the Evidence & Reference Library (`content/evidence.py`, `COVERS`) | Drawn in code (SVG) for the Academy, 12 Dec 2026 | Owned by the Academy | Cleared |
 | IBM Plex fonts (`fonts/`) | IBM | SIL Open Font License 1.1 | Cleared |
 
 ## Rules for new images

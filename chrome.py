@@ -36,6 +36,7 @@ MENU = [
         ("Professional Portal", "بوابة المهنيين الصحيين", "academy.html"),
         ("Teaching modules", "الوحدات التعليمية", "academy.html#modules"),
         ("Reference library", "المكتبة المرجعية", "ref.html"),
+        ("Evidence library", "مكتبة الأدلة", "evidence.html"),
         ("Guidance", "الإرشادات", "guidance.html"),
         ("Calculators", "الحاسبات", "calculators.html"),
         ("Useful links", "روابط مفيدة", "links.html"),
@@ -58,7 +59,7 @@ MENU = [
 SECTION = {
     "index.html": "home", "ask.html": "ask",
     "patients.html": "patients", "learn.html": "patients", "learn/": "patients", "guides.html": "patients",
-    "academy.html": "physicians", "modules/": "physicians", "ref.html": "physicians", "ref/": "physicians",
+    "academy.html": "physicians", "modules/": "physicians", "ref.html": "physicians", "ref/": "physicians", "evidence.html": "physicians",
     "guidance.html": "physicians", "calculators.html": "physicians", "links.html": "physicians",
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",
     "radar.html": "radar", "news.html": "news",
