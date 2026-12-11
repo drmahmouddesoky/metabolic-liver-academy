@@ -25,6 +25,10 @@ NEXT_REVIEW = "2027-11"
 REVIEWED = {
     "cirrhosis": "2026-11-11",
 }
+# Pages updated after the library date above show their own date here.
+PAGE_UPDATED = {
+    "ramadan-clinic": "2026-12-11",
+}
 # Version per page (default "1.0"). Raise it when the medical meaning of a page changes.
 VERSIONS = {
     "drugs": "1.1", "guidelines-compared": "1.1", "cirrhosis": "1.1",
@@ -586,6 +590,60 @@ PAGES = [
  ],
  "see": ["follow-up", "nit-reference", "surgery"],
  "src": ["baveno8", "baveno7", "easl2024", "aasld2023", "global2025", "saudi2026", "nit2021"],
+},
+{
+ "slug": "ramadan-clinic", "group": "follow",
+ "title": {"en": "Ramadan clinic: fasting with MASLD", "ar": "عيادة رمضان: الصيام مع MASLD"},
+ "lead": {"en": "Who can fast, who should not, and the medicine changes to plan 4 to 6 weeks before Ramadan.",
+          "ar": "من يستطيع الصيام، ومن لا ينبغي له، وتعديلات الأدوية التي يُخطَّط لها قبل رمضان بـ 4 إلى 6 أسابيع."},
+ "key": [
+  ("Simple MASLD and compensated, stable disease: fasting is usually possible after a pre-Ramadan review.", "MASLD البسيط والمرض المستقر المعاوَض: الصيام ممكن عادةً بعد مراجعة قبل رمضان."),
+  ("Decompensated cirrhosis (Child–Pugh B/C): advise against fasting.", "التشمّع غير المعاوَض (Child–Pugh B/C): يُنصح بعدم الصيام."),
+  ("Stratify diabetes risk with the IDF–DAR 2021 score and adjust glucose-lowering drugs.", "صنّف خطر السكري بأداة IDF–DAR 2021 وعدّل أدوية خفض السكر."),
+  ("Ramadan-focused education lowers hypoglycaemia and emergency visits.", "التثقيف الموجّه لرمضان يقلّل نوبات انخفاض السكر وزيارات الطوارئ."),
+ ],
+ "sections": [
+  {"h": ("Pre-Ramadan review (4 to 6 weeks before)", "مراجعة ما قبل رمضان (قبله بـ 4 إلى 6 أسابيع)"),
+   "ul": [
+    ("Stage the liver: FIB-4, then VCTE or ELF if indeterminate; look for signs of cirrhosis.", "حدّد مرحلة الكبد: FIB-4، ثم الفيبروسكان أو ELF إن كانت النتيجة غير حاسمة، وابحث عن علامات التشمّع."),
+    ("In cirrhosis, record Child–Pugh class, ascites, encephalopathy, varices and bleeding history.", "في التشمّع: سجّل فئة Child–Pugh، والاستسقاء، والاعتلال الدماغي، والدوالي، وتاريخ النزيف."),
+    ("Diabetes: apply the IDF–DAR risk score (low, moderate, high).", "السكري: طبّق أداة تقييم الخطر IDF–DAR (منخفض، متوسط، مرتفع)."),
+    ("Review kidney function, heart failure, pregnancy and all medicines, including herbs.", "راجع وظائف الكلى، وقصور القلب، والحمل، وكل الأدوية بما فيها الأعشاب."),
+    ("Agree a written plan: medicine timing, glucose checks, and when to break the fast.", "اتفق على خطة مكتوبة: مواعيد الأدوية، وقياسات السكر، ومتى يُفطر المريض."),
+   ]},
+  {"h": ("Liver disease: who may fast", "أمراض الكبد: من يمكنه الصيام"),
+   "table": {"head": [("Group", "الفئة"), ("Advice", "النصيحة")],
+             "rows": [
+              [("MASLD without advanced fibrosis", "MASLD دون تليّف متقدّم"), ("Can usually fast; use Ramadan for diet and weight goals.", "يستطيع الصيام عادةً، ويُستفاد من رمضان لأهداف الغذاء والوزن.")],
+              [("Advanced fibrosis or compensated (Child–Pugh A) cirrhosis", "تليّف متقدّم أو تشمّع معاوَض (Child–Pugh A)"), ("May fast after assessment, with close follow-up.", "قد يصوم بعد التقييم ومع متابعة قريبة.")],
+              [("Decompensated (Child–Pugh B/C) cirrhosis", "تشمّع غير معاوَض (Child–Pugh B/C)"), ("Advise against fasting: risk of ascites, encephalopathy and bleeding.", "يُنصح بعدم الصيام لخطر الاستسقاء والاعتلال الدماغي والنزيف.")],
+              [("HCC on treatment; recent or complicated liver transplant", "سرطان كبد تحت العلاج؛ زراعة كبد حديثة أو مع مضاعفات"), ("Individual decision with the treating team; often advised not to fast.", "قرار فردي مع الفريق المعالج، وغالبًا يُنصح بعدم الصيام.")],
+              [("Stable liver transplant", "زراعة كبد مستقرة"), ("May fast with assessment; keep immunosuppressant timing and levels stable.", "قد يصوم بعد التقييم، مع ثبات مواعيد مثبطات المناعة ومستوياتها.")],
+             ]},
+   "note": ("Evidence is mostly observational; no randomised trials of Ramadan fasting in liver disease.", "الأدلة في معظمها رصدية، ولا توجد تجارب عشوائية عن صيام رمضان في أمراض الكبد.")},
+  {"h": ("Medicines in Ramadan", "الأدوية في رمضان"),
+   "ul": [
+    ("Metformin: continue; move doses to iftar and suhoor.", "الميتفورمين: يُستمر عليه مع نقل الجرعات إلى الإفطار والسحور."),
+    ("Sulfonylureas: highest hypoglycaemia risk; prefer newer agents (for example gliclazide), move to iftar and reduce the dose as the guidelines advise.", "السلفونيل يوريا: الخطر الأعلى لانخفاض السكر؛ تُفضّل الأدوية الأحدث (مثل جليكلازيد)، وتُنقل إلى الإفطار مع خفض الجرعة وفق الإرشادات."),
+    ("Insulin: adjust basal and prandial doses using the IDF–DAR schedule; check glucose during the fast.", "الإنسولين: تُعدَّل الجرعات القاعدية والوجبية وفق جدول IDF–DAR، مع قياس السكر أثناء الصيام."),
+    ("SGLT2 inhibitors: take at iftar; stress hydration; avoid starting just before Ramadan.", "مثبطات SGLT2: تؤخذ عند الإفطار مع التشديد على الترطيب، ويُتجنّب البدء بها قبيل رمضان."),
+    ("GLP-1 and GIP/GLP-1 agonists: low hypoglycaemia risk; finish dose titration well before Ramadan to limit nausea and dehydration.", "ناهضات GLP-1 وGIP/GLP-1: خطر منخفض لانخفاض السكر؛ يُستكمل رفع الجرعة قبل رمضان بوقت كافٍ لتقليل الغثيان والجفاف."),
+    ("Diuretics in cirrhosis: review need and dose; watch for dehydration and kidney injury.", "مدرّات البول في التشمّع: راجع الحاجة والجرعة، وراقب الجفاف وإصابة الكلى."),
+    ("Resmetirom, statins and once-daily drugs: usually move to iftar or suhoor.", "الريسمتيروم والستاتينات والأدوية مرة يوميًا: تُنقل عادةً إلى الإفطار أو السحور."),
+   ]},
+  {"h": ("When to break the fast", "متى يُفطر المريض"),
+   "ul": [
+    ("Glucose below 70 mg/dL (3.9 mmol/L) or above 300 mg/dL (16.6 mmol/L), or symptoms of hypo- or hyperglycaemia.", "سكر أقل من 70 ملغ/دل (3.9 مليمول/لتر) أو أعلى من 300 ملغ/دل (16.6 مليمول/لتر)، أو أعراض انخفاض أو ارتفاع السكر."),
+    ("Confusion, fainting, vomiting blood, black stools or rapid abdominal swelling: break the fast and seek urgent care.", "التشوّش، أو الإغماء، أو تقيؤ الدم، أو البراز الأسود، أو انتفاخ البطن السريع: يُفطر المريض ويطلب رعاية عاجلة."),
+   ]},
+  {"h": ("After Ramadan", "بعد رمضان"),
+   "ul": [
+    ("Restore usual medicine timing and doses.", "أعد الأدوية إلى مواعيدها وجرعاتها المعتادة."),
+    ("Recheck weight, glucose and liver tests; use the momentum for a longer lifestyle plan.", "أعد قياس الوزن والسكر وفحوص الكبد، واستثمر الحماس لخطة نمط حياة أطول."),
+   ]},
+ ],
+ "see": ["cirrhosis", "drugs", "lifestyle", "special-groups"],
+ "src": ["idfdar2021", "emara2021", "khalifa2026", "ahmed2025", "kamrul2025"],
 },
 {
  "slug": "special-groups", "group": "follow",

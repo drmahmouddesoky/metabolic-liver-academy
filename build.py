@@ -93,6 +93,11 @@ REPO = "https://github.com/drmahmouddesoky/metabolic-liver-academy"
 FOUNDER = dict(chrome.FOUNDER, same_as=[chrome.ORCID, chrome.LINKEDIN])
 
 
+def upd(mod, slug):
+    """Last-updated date: a page's own date in PAGE_UPDATED, else the library's UPDATED."""
+    return getattr(mod, "PAGE_UPDATED", {}).get(slug, mod.UPDATED)
+
+
 def page_record(mod, slug, src_file):
     rev = mod.REVIEWED.get(slug)
     ver = mod.VERSIONS.get(slug, "1.0")
@@ -100,7 +105,7 @@ def page_record(mod, slug, src_file):
     rows = [
         (("Written by", "إعداد"), ("%s, Founder" % FOUNDER["en"], "%s، المؤسس" % FOUNDER["ar"])),
         (("Version", "الإصدار"), (ver, ver)),
-        (("Last updated", "آخر تحديث"), (mod.UPDATED, mod.UPDATED)),
+        (("Last updated", "آخر تحديث"), (upd(mod, slug), upd(mod, slug))),
         (("Next review due", "موعد المراجعة القادمة"), (mod.NEXT_REVIEW, mod.NEXT_REVIEW)),
     ]
     if rev:  # the author-check row appears only once the author has signed the page off
@@ -179,8 +184,8 @@ def learn_page(it):
         out.append('<li>%s <a href="%s" target="_blank" rel="noopener">Link</a></li>' % (esc(text), url))
     out.append("</ol>")
     out.append('<p class="fine">%s</p>' % bi(
-        "Last updated %s. Based on international guidelines and those of the Middle East and North Africa. Education only: it does not replace your doctor. <a href=\"../legal.html#disclaimer\">Read the disclaimer</a>." % L.UPDATED,
-        "آخر تحديث %s. مبني على الإرشادات الدولية وإرشادات الشرق الأوسط وشمال أفريقيا. للتثقيف فقط ولا يغني عن طبيبك. <a href=\"../legal.html#disclaimer\">اقرأ إخلاء المسؤولية</a>." % L.UPDATED))
+        "Last updated %s. Based on international guidelines and those of the Middle East and North Africa. Education only: it does not replace your doctor. <a href=\"../legal.html#disclaimer\">Read the disclaimer</a>." % upd(L, it["slug"]),
+        "آخر تحديث %s. مبني على الإرشادات الدولية وإرشادات الشرق الأوسط وشمال أفريقيا. للتثقيف فقط ولا يغني عن طبيبك. <a href=\"../legal.html#disclaimer\">اقرأ إخلاء المسؤولية</a>." % upd(L, it["slug"])))
     out.append(page_record(L, it["slug"], "content/learn.py"))
     out.append("</div></article>")
     out.append(FOOT.format(up="../"))
@@ -301,7 +306,7 @@ def ref_page(pg):
     meta = [
         (("For", "موجّه إلى"), ("Healthcare professionals", "العاملون في المجال الصحي")),
         (("Author", "المؤلف"), (FOUNDER["en"], FOUNDER["ar"])),
-        (("Version", "الإصدار"), ("%s, updated %s" % (ver, R.UPDATED), "%s، حُدّث في %s" % (ver, R.UPDATED))),
+        (("Version", "الإصدار"), ("%s, updated %s" % (ver, upd(R, pg["slug"])), "%s، حُدّث في %s" % (ver, upd(R, pg["slug"])))),
     ]
     if rev:  # the review row appears only once a page has been signed off
         meta.insert(2, (("Author check", "تدقيق المؤلف"), ("Checked by the author " + rev, "دقّقها المؤلف " + rev)))
@@ -355,7 +360,7 @@ def ref_page(pg):
     out.append("</ol>")
     url = SITE + "ref/%s.html" % pg["slug"]
     out.append('<div class="cite-box"><h2 class="h-small">%s</h2><p lang="en" dir="ltr">Desoky M. %s. Metabolic Liver Academy quick reference, version %s. Updated %s. Available from: <a href="%s">%s</a></p></div>'
-               % (bi("How to cite this page", "كيفية الاستشهاد بهذه الصفحة"), esc(pg["title"]["en"]), ver, R.UPDATED, url, url))
+               % (bi("How to cite this page", "كيفية الاستشهاد بهذه الصفحة"), esc(pg["title"]["en"]), ver, upd(R, pg["slug"]), url, url))
     out.append('<p class="fine">%s</p>' % bi(
         "A summary of published guidelines for healthcare professionals. It does not replace clinical judgement, the full guidelines or local drug labels. <a href=\"../legal.html#disclaimer\">Disclaimer</a>.",
         "ملخص للإرشادات المنشورة موجّه للعاملين في المجال الصحي، ولا يغني عن التقدير السريري أو الإرشادات الكاملة أو نشرات الأدوية المحلية. <a href=\"../legal.html#disclaimer\">إخلاء المسؤولية</a>."))
@@ -792,7 +797,7 @@ def structured_data(soup, rel, lang):
     if rel.startswith(("learn/", "ref/", "modules/")):
         lib = L if rel.startswith("learn/") else (R if rel.startswith("ref/") else M)
         page.update({"@type": "MedicalWebPage", "author": {"@id": SITE + "#founder"},
-                     "dateModified": lib.UPDATED,
+                     "dateModified": upd(lib, rel.rsplit("/", 1)[-1][:-5]),
                      "audience": {"@type": "PeopleAudience", "audienceType": "Patients and families"}
                      if rel.startswith("learn/") else {"@type": "MedicalAudience", "audienceType": "Clinician"},
                      "about": {"@type": "MedicalCondition", "name": "Metabolic dysfunction-associated steatotic liver disease (MASLD)"}})
