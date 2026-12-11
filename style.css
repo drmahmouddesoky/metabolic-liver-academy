@@ -942,3 +942,15 @@ html[dir="rtl"] .ask-btn { padding-left: 14px; padding-right: 6px; }
 .ev-drop { fill: var(--pine); }
 .ev-f0 { fill: var(--f0); } .ev-f1 { fill: var(--f1); } .ev-f2 { fill: var(--f2); } .ev-f3 { fill: var(--f3); } .ev-f4 { fill: var(--f4); }
 .ev-needle { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; } .ev-pivot { fill: var(--ink); }
+
+/* ---- Photos (Dec 2026) ---- */
+.door .door-photo { display: block; width: calc(100% + 44px); max-width: none; height: 150px; object-fit: cover; margin: -20px -22px 14px; border-radius: calc(var(--radius-l) - 2px) calc(var(--radius-l) - 2px) 0 0; }
+.page-head.has-photo .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.ph-fig { margin: 0; }
+.ph-fig img, .guide-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); border: 1px solid var(--line); }
+@media (max-width: 900px) { .page-head.has-photo .wrap { grid-template-columns: 1fr; gap: 22px; } }
+.guide-photo { margin: 16px 0 22px; }
+.guide-photo img { max-height: 340px; object-fit: cover; }
+.guide-photo.wide img { max-height: none; object-fit: contain; }
+.guide-photo.narrow { max-width: 520px; }
+.guide-photo.narrow img { max-height: none; }
