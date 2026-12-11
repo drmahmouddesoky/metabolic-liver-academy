@@ -45,6 +45,20 @@ VERSIONS = {
     "ramadan": "2.0",
 }
 
+# Pictures shown under the title of some pages (images/learn/<name>-800.webp and -1200.webp).
+# name: (width, height of the 1200 file, alt English, alt Arabic). Every file needs a row in ASSETS.md.
+# Only pictures without people (founder's choice, 11 Dec 2026).
+PICS = {
+    "ramadan-banner-en": (1200, 675, "Illustration: an iftar table with dates, water, soup, salad and grilled fish beside a Ramadan lantern, with the words Ramadan and Liver Health.",
+                          "رسم توضيحي: مائدة إفطار عليها تمر وماء وشوربة وسلطة وسمك مشوي بجانب فانوس رمضان، مع عبارة رمضان وصحة الكبد."),
+    "ramadan-iftar": (1200, 800, "Illustration: a balanced iftar table with dates, lentil soup, salad, grilled chicken with brown rice, yoghurt, nuts and water with lemon, beside a Ramadan lantern.",
+                      "رسم توضيحي: مائدة إفطار متوازنة عليها تمر وشوربة عدس وسلطة ودجاج مشوي مع أرز بني ولبن ومكسّرات وماء بالليمون، بجانب فانوس رمضان."),
+    "healthy-plate": (1200, 655, "Illustration: healthy foods on a table: vegetables, fruit, berries, oats, nuts, seeds, olive oil and a piece of grilled salmon.",
+                      "رسم توضيحي: أطعمة صحية على طاولة: خضار وفواكه وتوت وشوفان ومكسّرات وبذور وزيت زيتون وقطعة سلمون مشوية."),
+    "liver": (1200, 600, "Illustration: a healthy-looking liver with the gallbladder below it, on a green background.",
+              "رسم توضيحي: كبد سليم المظهر وتحته المرارة، على خلفية خضراء."),
+}
+
 CATEGORIES = [
     ("basics",    {"en": "The basics",            "ar": "الأساسيات"}),
     ("tests",     {"en": "Symptoms and tests",    "ar": "الأعراض والفحوص"}),
@@ -96,6 +110,7 @@ ITEMS = [
 # ---------------------------------------------------------------- BASICS
 {
  "slug": "what-is-fatty-liver", "cat": "basics",
+ "pic": {"en": "liver", "ar": "liver"},
  "q": {"en": "What is fatty liver (MASLD)?", "ar": "ما هو الكبد الدهني (MASLD)؟"},
  "short": {"en": "Fatty liver means extra fat is stored inside the liver cells. When it is linked to weight, blood sugar, blood pressure or blood fats, doctors call it MASLD.",
            "ar": "الكبد الدهني يعني تراكم دهون زائدة داخل خلايا الكبد. وعندما يرتبط بالوزن أو سكر الدم أو ضغط الدم أو دهون الدم، يسمّيه الأطباء MASLD."},
@@ -282,6 +297,7 @@ ITEMS = [
 },
 {
  "slug": "what-to-eat", "cat": "living",
+ "pic": {"en": "healthy-plate", "ar": "healthy-plate"},
  "q": {"en": "What should I eat?", "ar": "ماذا آكل؟"},
  "short": {"en": "A Mediterranean-style diet works best: lots of vegetables, legumes, whole grains, fish and olive oil, with fewer sugary and processed foods.",
            "ar": "النظام الغذائي على طريقة حوض المتوسط هو الأفضل: كثير من الخضروات والبقوليات والحبوب الكاملة والسمك وزيت الزيتون، مع تقليل السكريات والأطعمة المصنّعة."},
@@ -426,6 +442,7 @@ ITEMS = [
 },
 {
  "slug": "ramadan", "cat": "ramadan",
+ "pic": {"en": "ramadan-banner-en", "ar": "ramadan-iftar"},
  "q": {"en": "Can I fast in Ramadan with fatty liver?", "ar": "هل يمكنني صيام رمضان مع الكبد الدهني؟"},
  "short": {"en": "Most people with simple fatty liver can fast safely. Have a check with your doctor a few weeks before Ramadan, especially if you have diabetes, cirrhosis or kidney disease, or take several medicines.",
            "ar": "يستطيع معظم مرضى الكبد الدهني البسيط الصيام بأمان. راجع طبيبك قبل رمضان ببضعة أسابيع، خاصة إن كنت مصابًا بالسكري أو التشمّع أو مرض الكلى، أو تتناول أدوية متعددة."},
@@ -480,6 +497,7 @@ ITEMS = [
 },
 {
  "slug": "ramadan-plate", "cat": "ramadan",
+ "pic": {"en": "ramadan-iftar", "ar": "ramadan-iftar"},
  "q": {"en": "What should I eat at suhoor and iftar?", "ar": "ماذا آكل في السحور والإفطار؟"},
  "short": {"en": "Break the fast gently, build a balanced plate, drink water through the night, and keep sweets, fried food and sugary drinks small.",
            "ar": "افطر بهدوء، واجعل طبقك متوازنًا، واشرب الماء على مدار الليل، وقلّل الحلويات والمقليات والمشروبات السكرية."},

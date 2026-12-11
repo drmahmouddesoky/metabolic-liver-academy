@@ -138,6 +138,19 @@ def share_btn(href, title_en, title_ar):
             '%s</button>') % (href, H.escape(title_en), H.escape(title_ar), bi("Share", "مشاركة"))
 
 
+def learn_pic(pic):
+    """Picture under a patient page title; each language may use its own file."""
+    figs = []
+    for lang in ("en", "ar"):
+        name = pic[lang]
+        w, h, alt_en, alt_ar = L.PICS[name]
+        alt = alt_en if lang == "en" else alt_ar
+        figs.append('<img data-lang="%s" src="../images/learn/%s-1200.webp" srcset="../images/learn/%s-800.webp 800w, '
+                    '../images/learn/%s-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 720px" width="%d" height="%d" '
+                    'loading="lazy" decoding="async" alt="%s">' % (lang, name, name, name, w, h, esc(alt)))
+    return '<figure class="learn-pic">%s</figure>' % "".join(figs)
+
+
 def learn_page(it):
     by = item_by_slug()
     c = cat_name(it["cat"])
@@ -151,6 +164,8 @@ def learn_page(it):
     out.append("<h1>%s</h1>" % bi(esc(it["q"]["en"]), esc(it["q"]["ar"])))
     out.append("</div></header>")
     out.append('<article class="section"><div class="wrap read">')
+    if it.get("pic"):
+        out.append(learn_pic(it["pic"]))
     out.append('<div class="shortbox"><p class="small"><strong>%s</strong></p><p>%s</p></div>'
                % (bi("In short", "باختصار"), bi(esc(it["short"]["en"]), esc(it["short"]["ar"]))))
     out.append('<p class="qmeta small muted">%s %s</p>' % (bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),

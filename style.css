@@ -964,3 +964,7 @@ html[dir="rtl"] .ask-btn { padding-left: 14px; padding-right: 6px; }
 @media (max-width: 480px) {
   .board-facts, .board-steps { grid-template-columns: 1fr; }
 }
+
+/* Patient Q&A: picture under the page title */
+.learn-pic { margin: 0 0 1.4em; }
+.learn-pic img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
