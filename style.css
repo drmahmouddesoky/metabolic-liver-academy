@@ -968,3 +968,9 @@ html[dir="rtl"] .ask-btn { padding-left: 14px; padding-right: 6px; }
 /* Patient Q&A: picture under the page title */
 .learn-pic { margin: 0 0 1.4em; }
 .learn-pic img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+
+/* Infographics: full width, never cropped; click opens the full-size file */
+.infographic { margin: 24px 0 0; }
+.infographic img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.infographic-link { display: block; cursor: zoom-in; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.infographic figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; padding: 0 4px; }
