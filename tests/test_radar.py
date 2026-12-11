@@ -95,3 +95,54 @@ assert [x["p"] for x in small["items"]] == ["1", "3"], small["items"]
 assert small["counts"] == {"global": 2, "mena": 2}, small["counts"]
 assert len(payload["items"]) == 3   # the full list is not changed
 print("Radar recent file: all checks passed")
+
+# Regression (December 2026): records shown on the live feed that the Radar says it leaves out.
+# PubMed's search matched them before their publication types and MeSH terms were added,
+# so the Radar must check relevance and type itself. These are general rules, not a PMID list.
+import json  # noqa: E402
+import tempfile  # noqa: E402
+
+with open(os.path.join(HERE, "radar_regression.xml"), "rb") as f:
+    reg = {x["p"]: x for x in R.parse_xml(f.read())}
+bean, case, masld = reg["43163690"], reg["43164538"], reg["43163768"]
+assert bean["_rel"] == "none", bean         # "weight loss" only in the abstract (a plant's roots)
+assert case["_rel"] == "obesity" and case.get("_x") == 1, case   # case report, named only in the title
+assert masld["_rel"] == "liver" and "_x" not in masld, masld
+assert R.relevance("Liver outcomes in adults", "Patients with NAFLD were followed.") == "liver"   # disease named in abstract
+assert R.relevance("Exercise in adults", "Participants lost weight; weight loss and obesity were measured.") == "none"
+
+# The same rules catch a case report once PubMed has typed it, whatever the title says
+typed = R.parse_xml(b"<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>44444444</PMID><Article>"
+                    b"<Journal><Title>T</Title></Journal><ArticleTitle>Semaglutide in severe obesity and MASLD</ArticleTitle>"
+                    b"<PublicationTypeList><PublicationType>Case Reports</PublicationType></PublicationTypeList>"
+                    b"</Article></MedlineCitation><PubmedData></PubmedData></PubmedArticle></PubmedArticleSet>")[0]
+assert typed.get("_x") == 1, typed
+
+# As PubMed's searches returned them: the bean study and the case report in MENA, the MASLD study in Global
+kept = R.mark_lists([dict(x) for x in reg.values()] + [typed],
+                    g_set={"43163768", "44444444"}, m_set={"43163690", "43164538", "44444444"})
+assert [(x["p"], x.get("w"), x.get("m")) for x in kept] == [("43163768", 1, None)], kept
+assert all(not k.startswith("_") for x in kept for k in x), kept
+
+# An obesity paper without the liver stays in MENA but not in Global
+ob = R.mark_lists([{"p": "5", "_rel": "obesity", "m": 1}], g_set={"5"}, m_set={"5"})
+assert [(x["p"], x.get("w"), x.get("m")) for x in ob] == [("5", None, 1)], ob
+
+# Both data files (full list and the small "recent" file) are written from the same filtered list,
+# so a left-out paper cannot come back when a reader changes the date range.
+with tempfile.TemporaryDirectory() as tmp:
+    out, out_recent = R.OUT, R.OUT_RECENT
+    R.OUT, R.OUT_RECENT = os.path.join(tmp, "radar.js"), os.path.join(tmp, "radar-recent.js")
+    try:
+        R.save(kept)
+        for path in (R.OUT, R.OUT_RECENT):
+            with open(path, encoding="utf-8") as f:
+                body = f.read()
+            data = json.loads(body[body.index("{"):body.rindex(";")])
+            pmids = {x["p"] for x in data["items"]}
+            assert not pmids & {"43163690", "43164538", "44444444"}, (path, pmids)
+        with open(R.OUT, encoding="utf-8") as f:
+            assert '"p":"43163768"' in f.read()
+    finally:
+        R.OUT, R.OUT_RECENT = out, out_recent
+print("Radar relevance and excluded types: all checks passed")

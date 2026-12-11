@@ -192,6 +192,35 @@ TOPICS = [
 ]
 TOPICS = [(k, re.compile(p, re.I)) for k, p in TOPICS]
 
+# ---------------------------------------------------------------- what is left out
+# PubMed's search already excludes these publication types, but a new record
+# is often listed before PubMed adds its types (it shows only "Journal Article"),
+# so the same rules are applied again here, to the types and to the title.
+EXCLUDED_TYPES = {"case reports", "comment", "letter", "erratum", "editorial", "published erratum",
+                  "retracted publication", "preprint"}
+EXCLUDED_TITLE = re.compile(r"\b(case reports?|case series)\b", re.I)
+
+# Relevance. The disease's own names (LIVER_RX) count anywhere, abstract included.
+# General words (OBESITY_RX, HEPATIC_RX) count only in the title, keywords and
+# MeSH terms: PubMed's search also matches them in the abstract, where e.g.
+# "weight loss" can mean a plant's root weight loss.
+LIVER_RX = re.compile(r"\b(masld|mash|nafld|nash|mafld|metald|steatotic|steatohepatitis|steatosis|"
+                      r"hepatosteatosis|fatty liver|resmetirom|metabolic dysfunction-associated|"
+                      r"fib-4|fib4|fibroscan|elastograph\w*|liver fibrosis|hepatic fibrosis|liver stiffness)\b", re.I)
+OBESITY_RX = re.compile(r"\b(obes\w*|anti-obesity|bariatric|weight loss|weight-loss|weight management|"
+                        r"semaglutide|tirzepatide|incretin\w*|glp-1\w*|glucagon-like peptide)", re.I)
+HEPATIC_RX = re.compile(r"\b(liver|hepat\w*)", re.I)
+
+
+def relevance(hay, abstract=""):
+    """'liver' fits both lists (Global: MASLD, or obesity drugs with the liver);
+    'obesity' fits only the MENA list; 'none' fits neither."""
+    if LIVER_RX.search(hay + " " + abstract) or (OBESITY_RX.search(hay) and HEPATIC_RX.search(hay)):
+        return "liver"
+    if OBESITY_RX.search(hay):
+        return "obesity"
+    return "none"
+
 
 def text(el):
     return re.sub(r"\s+", " ", "".join(el.itertext())).strip() if el is not None else ""
@@ -340,6 +369,10 @@ def parse_article(art):
     topics = [k for k, rx in TOPICS if rx.search(hay)]
 
     item = {"p": pmid, "d": date, "t": title, "j": journal, "a": first, "k": kind, "g": topics}
+    abstract = " ".join(text(x) for x in a.findall("Abstract/AbstractText"))
+    item["_rel"] = relevance(hay, abstract)                         # used by mark_lists(), not saved
+    if pts & EXCLUDED_TYPES or EXCLUDED_TITLE.search(title):
+        item["_x"] = 1                                              # used by mark_lists(), not saved
     if doi:
         item["doi"] = doi
     if countries:
@@ -437,8 +470,16 @@ def save(items):
 
 
 def mark_lists(items, g_set, m_set):
-    """Mark which list each paper belongs to; drop papers in neither."""
+    """Mark which list each paper belongs to; drop papers in neither,
+    and papers of an excluded type (see EXCLUDED_TYPES)."""
     for it in items:
+        rel = it.pop("_rel", "liver")
+        if it.pop("_x", None):
+            rel = "none"
+        if rel != "liver":
+            g_set = g_set - {it["p"]}
+        if rel == "none":
+            m_set = m_set - {it["p"]}
         if it["p"] in g_set:
             it["w"] = 1  # belongs to the Global (worldwide) list
         # MENA list: PubMed's MENA address search, confirmed by our tagger.
@@ -457,9 +498,8 @@ def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--from-xml":
         with open(sys.argv[2], "rb") as f:
             items = parse_xml(f.read())
-        for it in items:
-            it["w"] = 1
-            it.pop("_u", None)
+        ids = {it["p"] for it in items}
+        items = mark_lists(items, ids, {it["p"] for it in items if it.get("m")})
         save(items)
         return
 

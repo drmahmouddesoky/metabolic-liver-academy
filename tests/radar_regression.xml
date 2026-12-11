@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<!-- Records from the live MENA/Global feed, December 2026, with the metadata PubMed
+     held when they were listed (types: "Journal Article" only, no MeSH yet).
+     Text is shortened to the parts the Radar reads. -->
+<PubmedArticleSet>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID>43163690</PMID>
+    <Article>
+      <Journal><Title>Plant direct</Title><ISOAbbreviation>Plant Direct</ISOAbbreviation></Journal>
+      <ArticleTitle>Dose-Dependent Responses of Common Bean to a Copper Hydroxide Nanopesticide Formulation and Their Modulation by Exogenous Salicylic Acid.</ArticleTitle>
+      <Abstract><AbstractText>Salicylic acid recovered 95.8% of the root fresh weight loss and 85.4% of the total chlorophyll loss.</AbstractText></Abstract>
+      <AuthorList>
+        <Author><LastName>Akcay</LastName><Initials>M</Initials><AffiliationInfo><Affiliation>Department of Chemistry and Chemical Processing Technologies, Kars Vocational School Kafkas University Kars Türkiye.</Affiliation></AffiliationInfo></Author>
+        <Author><LastName>Kaya</LastName><Initials>O</Initials><AffiliationInfo><Affiliation>Department of Life Sciences Western Caspian University Baku Azerbaijan.</Affiliation></AffiliationInfo></Author>
+      </AuthorList>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+    <KeywordList><Keyword>Phaseolus vulgaris</Keyword><Keyword>antioxidant defense</Keyword><Keyword>hormesis</Keyword><Keyword>microRNA expression</Keyword><Keyword>oxidative stress</Keyword></KeywordList>
+  </MedlineCitation>
+  <PubmedData><History><PubMedPubDate PubStatus="pubmed"><Year>2026</Year><Month>12</Month><Day>10</Day></PubMedPubDate></History>
+    <ArticleIdList><ArticleId IdType="doi">10.1002/pld3.70221</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID>43164538</PMID>
+    <Article>
+      <Journal><Title>Hormone research in paediatrics</Title><ISOAbbreviation>Horm Res Paediatr</ISOAbbreviation></Journal>
+      <ArticleTitle>Semaglutide Treatment in Two Very Young Children With Severe Early-Onset Obesity: A Case Report.</ArticleTitle>
+      <AuthorList>
+        <Author><LastName>Canbaz</LastName><Initials>AT</Initials><AffiliationInfo><Affiliation>Department of Paediatric Endocrinology and Diabetology, Marmara University, School of Medicine, Istanbul, Turkey.</Affiliation></AffiliationInfo></Author>
+        <Author><LastName>Haliloglu</LastName><Initials>B</Initials><AffiliationInfo><Affiliation>Department of Paediatric Endocrinology and Diabetology, Marmara University, School of Medicine, Istanbul, Turkey.</Affiliation></AffiliationInfo></Author>
+      </AuthorList>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+    <KeywordList><Keyword>ADCY3</Keyword><Keyword>GLP-1RA</Keyword><Keyword>Monogenic obesity</Keyword><Keyword>Semaglutide</Keyword><Keyword>Very young children</Keyword></KeywordList>
+  </MedlineCitation>
+  <PubmedData><History><PubMedPubDate PubStatus="pubmed"><Year>2026</Year><Month>12</Month><Day>10</Day></PubMedPubDate></History>
+    <ArticleIdList><ArticleId IdType="doi">10.1159/hrp/adaag048</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+<PubmedArticle>
+  <MedlineCitation>
+    <PMID>43163768</PMID>
+    <Article>
+      <Journal><Title>Frontiers in nutrition</Title><ISOAbbreviation>Front Nutr</ISOAbbreviation></Journal>
+      <ArticleTitle>Food-based diet quality and mortality across FIB-4 risk categories in adults with probable MASLD.</ArticleTitle>
+      <AuthorList>
+        <Author><LastName>Ryu</LastName><Initials>T</Initials><AffiliationInfo><Affiliation>Department of Internal Medicine, Digestive Disease Center, Soonchunhyang University College of Medicine, Seoul, Republic of Korea.</Affiliation></AffiliationInfo></Author>
+        <Author><LastName>Yang</LastName><Initials>K</Initials><AffiliationInfo><Affiliation>Division of Gastroenterology and Hepatology, College of Medicine, The Catholic University of Korea, Seoul, Republic of Korea.</Affiliation></AffiliationInfo></Author>
+      </AuthorList>
+      <PublicationTypeList><PublicationType>Journal Article</PublicationType></PublicationTypeList>
+    </Article>
+    <KeywordList><Keyword>FIB-4</Keyword><Keyword>cohort studies</Keyword><Keyword>diet</Keyword><Keyword>metabolic dysfunction-associated steatotic liver disease</Keyword><Keyword>mortality</Keyword></KeywordList>
+  </MedlineCitation>
+  <PubmedData><History><PubMedPubDate PubStatus="pubmed"><Year>2026</Year><Month>12</Month><Day>10</Day></PubMedPubDate></History>
+    <ArticleIdList><ArticleId IdType="doi">10.3389/fnut.2026.2016904</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle>
+</PubmedArticleSet>
