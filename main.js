@@ -95,8 +95,8 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Share buttons (Q&A cards and pages) ----------
-     Every share button offers the same three choices: WhatsApp, LinkedIn
-     and Instagram. Instagram has no web link for sharing a page, so on a
+     Every share button offers the same four choices: WhatsApp, LinkedIn,
+     X and Instagram. Instagram has no web link for sharing a page, so on a
      phone it opens the phone's own share sheet (where the Instagram app is);
      on a computer it copies the link and opens Instagram's messages. */
   document.addEventListener('click', function (e) {
@@ -114,6 +114,7 @@
     pop.innerHTML =
       '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + tt + '%20' + u + '">' + t('WhatsApp', 'واتساب') + '</a>' +
       '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">' + t('LinkedIn', 'لينكدإن') + '</a>' +
+      '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + tt + '&url=' + u + '">X</a>' +
       '<button type="button" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>';
     b.insertAdjacentElement('afterend', pop);
     pop.querySelector('.share-ig').addEventListener('click', function () {
