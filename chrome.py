@@ -211,7 +211,7 @@ def footer(rel):
 
     return stay_in_touch(up) + (
         '<footer class="site-footer"><div class="wrap"><div class="foot-grid">'
-        '<div class="foot-about"><p class="foot-brand">%s<strong>%s</strong></p>'
+        '<div class="foot-about"><p class="foot-brand">%s<span class="foot-brand-text"><strong>%s</strong><span class="foot-tag">%s</span></span></p>'
         '<p class="note">%s</p></div>'
         '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s%s%s%s</ul></div>'
         '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s</ul></div>'
@@ -221,6 +221,7 @@ def footer(rel):
         '</div></footer>\n'
     ) % (
         mark(up, dark_only=True), bi("Metabolic Liver Academy", "أكاديمية الكبد والتمثيل الغذائي"),
+        bi("Healthy liver. Healthy life.", "كبد سليم. حياة صحية."),
         bi("Independent, free education on fatty liver disease (MASLD and MASH). Education only: this site does not give "
            "medical advice, diagnosis or treatment. Always talk to your own doctor about your health. In an emergency, "
            "call your local emergency number.",
