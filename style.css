@@ -1149,3 +1149,21 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
 }
 @media (min-width: 1101px) { .door-media { aspect-ratio: 2 / 1; } }
 @media (min-width: 1101px) and (min-height: 640px) { .hero-first::before { content: ""; display: block; } }
+
+/* ---------- Header brand in a smooth-edged badge (Dec 2026) ---------- */
+.site-header .brand {
+  padding: 4px 16px 4px 8px; border-radius: 16px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, var(--white), var(--pine-tint)) padding-box,
+    linear-gradient(135deg, var(--coral), var(--pine) 60%, var(--coral)) border-box;
+  box-shadow: 0 4px 14px rgba(10, 37, 64, 0.10);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.site-header .brand:hover { box-shadow: 0 6px 20px rgba(10, 37, 64, 0.16); transform: translateY(-1px); }
+.site-header .brand-mark { height: 40px; }
+.site-header .brand-name { color: var(--pine); font-weight: 700; }
+.site-header .brand-tag { color: var(--coral-ink); font-style: italic; }
+@media (max-width: 600px) { .site-header .brand { padding: 3px 10px 3px 6px; border-radius: 12px; } .site-header .brand-mark { height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .site-header .brand { transition: none; } .site-header .brand:hover { transform: none; } }
+html[lang="ar"] .site-header .brand-tag { font-style: normal; }
