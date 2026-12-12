@@ -220,7 +220,8 @@ def footer(rel):
         '<div class="bottom">© <span class="year">2026</span> %s</div>'
         '</div></footer>\n'
     ) % (
-        mark(up, dark_only=True), bi("Metabolic Liver Academy", "أكاديمية الكبد والتمثيل الغذائي"),
+        '<img class="brand-mark foot-mark" src="%simages/brand/mla-logo-160.webp" alt="" width="79" height="46">' % up,
+        bi("Metabolic Liver Academy", "أكاديمية الكبد والتمثيل الغذائي"),
         bi("Healthy liver. Healthy life.", "كبد سليم. حياة صحية."),
         bi("Independent, free education on fatty liver disease (MASLD and MASH). Education only: this site does not give "
            "medical advice, diagnosis or treatment. Always talk to your own doctor about your health. In an emergency, "
