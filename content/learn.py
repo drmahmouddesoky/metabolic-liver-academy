@@ -57,7 +57,17 @@ PICS = {
                       "رسم توضيحي: أطعمة صحية على طاولة: خضار وفواكه وتوت وشوفان ومكسّرات وبذور وزيت زيتون وقطعة سلمون مشوية."),
     "liver": (1200, 600, "Illustration: a healthy-looking liver with the gallbladder below it, on a green background.",
               "رسم توضيحي: كبد سليم المظهر وتحته المرارة، على خلفية خضراء."),
+    "ramadan-banner-bi": (1200, 675, "Illustration: an iftar table with dates, water, lentil soup, salad and grilled fish beside a Ramadan lantern and a liver, with the words Ramadan and Liver Health in English and Arabic.",
+                          "رسم توضيحي: مائدة إفطار عليها تمر وماء وشوربة عدس وسلطة وسمك مشوي بجانب فانوس رمضان وصورة كبد، مع عبارة رمضان وصحة الكبد بالعربية والإنجليزية."),
+    "balanced-plate": (1200, 800, "Illustration: a balanced plate with grilled salmon, quinoa, beans and chickpeas, salad leaves, cucumber, tomatoes, peppers and broccoli.",
+                       "رسم توضيحي: طبق متوازن فيه سلمون مشوي وكينوا وفاصوليا وحمّص وأوراق سلطة وخيار وطماطم وفلفل وبروكلي."),
+    "liver-scan": (1200, 675, "Illustration: four views of a liver: a normal liver, a liver being scanned, a liver with patches of fat, and a fatty, yellow liver with one area of normal tissue.",
+                   "رسم توضيحي: أربع صور لكبد: كبد طبيعي، وكبد أثناء الفحص، وكبد فيه بقع من الدهون، وكبد دهني أصفر فيه منطقة واحدة من نسيج طبيعي."),
+    "masld-infographic-en": (1200, 800, "Infographic, Metabolic Liver Academy: MASLD (metabolic dysfunction-associated steatotic liver disease). What it is: excess fat in the liver linked to overweight, insulin resistance, high blood pressure and abnormal blood fats. From a healthy liver to MASLD (fat build-up), MASH (fat, inflammation and liver cell injury), fibrosis (scar tissue, which can be reversible in early stages) and cirrhosis (advanced scarring). Main risk factors: overweight or obesity, especially around the waist; insulin resistance, prediabetes or type 2 diabetes; abnormal blood fats; high blood pressure; family history and an inactive lifestyle. Possible signs: often none early on; tiredness; heaviness in the right upper abdomen; abnormal liver enzymes. How it is diagnosed: blood tests, liver ultrasound, non-invasive tests such as FibroScan, and a clinical assessment. Key actions: a Mediterranean-style diet; at least 150 minutes of activity a week; losing even 5 to 10% of body weight; controlling diabetes, blood pressure and blood fats; and regular follow-up with your doctor.",
+                             "إنفوجرافيك باللغة الإنجليزية عن الكبد الدهني MASLD."),
 }
+# Pictures with small text inside: the page links to a larger copy (images/learn/<name>-1536.webp).
+PICS_FULL = {"masld-infographic-en"}
 
 CATEGORIES = [
     ("basics",    {"en": "The basics",            "ar": "الأساسيات"}),
@@ -110,7 +120,7 @@ ITEMS = [
 # ---------------------------------------------------------------- BASICS
 {
  "slug": "what-is-fatty-liver", "cat": "basics",
- "pic": {"en": "liver", "ar": "liver"},
+ "pic": {"en": "masld-infographic-en", "ar": "liver"},
  "q": {"en": "What is fatty liver (MASLD)?", "ar": "ما هو الكبد الدهني (MASLD)؟"},
  "short": {"en": "Fatty liver means extra fat is stored inside the liver cells. When it is linked to weight, blood sugar, blood pressure or blood fats, doctors call it MASLD.",
            "ar": "الكبد الدهني يعني تراكم دهون زائدة داخل خلايا الكبد. وعندما يرتبط بالوزن أو سكر الدم أو ضغط الدم أو دهون الدم، يسمّيه الأطباء MASLD."},
@@ -208,6 +218,7 @@ ITEMS = [
 },
 {
  "slug": "ultrasound-says-fatty", "cat": "tests",
+ "pic": {"en": "liver-scan", "ar": "liver-scan"},
  "q": {"en": "My ultrasound says \"fatty liver\". What now?", "ar": "تقرير الأشعة الصوتية يقول \"كبد دهني\". ماذا أفعل الآن؟"},
  "short": {"en": "Don't panic and don't ignore it. The next step is to find out if there is scarring, starting with a simple blood-test score called FIB-4.",
            "ar": "لا تقلق ولا تتجاهل الأمر. الخطوة التالية هي معرفة ما إذا كان هناك تليّف، بدءًا بحساب بسيط من تحليل الدم اسمه FIB-4."},
@@ -283,6 +294,7 @@ ITEMS = [
 # ---------------------------------------------------------------- LIVING
 {
  "slug": "how-much-weight", "cat": "living",
+ "pic": {"en": "balanced-plate", "ar": "balanced-plate"},
  "q": {"en": "How much weight do I need to lose?", "ar": "كم يجب أن أخسر من وزني؟"},
  "short": {"en": "Even 5% of your body weight helps. Losing 7–10% can calm inflammation, and 10% or more can improve scarring.",
            "ar": "حتى 5% من وزنك تفيد. خسارة 7–10% قد تهدّئ الالتهاب، و10% أو أكثر قد تحسّن التليّف."},
@@ -442,7 +454,7 @@ ITEMS = [
 },
 {
  "slug": "ramadan", "cat": "ramadan",
- "pic": {"en": "ramadan-banner-en", "ar": "ramadan-iftar"},
+ "pic": {"en": "ramadan-banner-en", "ar": "ramadan-banner-bi"},
  "q": {"en": "Can I fast in Ramadan with fatty liver?", "ar": "هل يمكنني صيام رمضان مع الكبد الدهني؟"},
  "short": {"en": "Most people with simple fatty liver can fast safely. Have a check with your doctor a few weeks before Ramadan, especially if you have diabetes, cirrhosis or kidney disease, or take several medicines.",
            "ar": "يستطيع معظم مرضى الكبد الدهني البسيط الصيام بأمان. راجع طبيبك قبل رمضان ببضعة أسابيع، خاصة إن كنت مصابًا بالسكري أو التشمّع أو مرض الكلى، أو تتناول أدوية متعددة."},
