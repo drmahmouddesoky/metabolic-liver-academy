@@ -1130,3 +1130,24 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
   .hero-first .door > span:last-child { min-height: 4.5em; }
   .door[href="about.html"] .door-pic { object-position: 18% 50%; }
 }
+/* Home hero: less compact text (photos absorb the space instead) */
+@media (min-width: 1101px) {
+  .hero { padding-top: 34px; }
+  .hero .hero-title { font-size: clamp(2.1rem, 0.4rem + 2.85vw, 3.1rem); line-height: 1.15; }
+  html[lang="ar"] .hero .hero-title { font-size: clamp(2.2rem, 0.6rem + 2.9vw, 3.2rem); line-height: 1.4; }
+  .hero-facts { margin: 18px 0 10px; gap: 14px; }
+  .hero-facts li { font-size: 1rem; line-height: 1.5; padding-block: 4px; }
+  .hero-facts strong { font-size: 1.05rem; }
+  .hero-card { padding: 16px 18px; }
+  .hero-card-h { font-size: 1.05rem; }
+  .hero-card-s { font-size: 0.92rem; }
+  .hero-card-btns .btn { padding: 9px 14px; font-size: 0.95rem; }
+  .hero .hero-lead { margin: 6px 0 0; }
+  .door { padding: 16px 20px 18px; }
+  .door-media { width: calc(100% + 40px); margin: -16px -20px 14px; }
+  .door strong { font-size: 1.2rem; }
+  .door > span { font-size: 0.95rem; line-height: 1.55; }
+}
+@media (min-width: 1101px) and (min-height: 640px) {
+  .hero-first { min-height: calc(100vh - var(--bar-h) - 34px); min-height: calc(100svh - var(--bar-h) - 34px); }
+}
