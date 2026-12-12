@@ -63,6 +63,24 @@ PICS = {
                                   "رسم توضيحي: طبيب يستخدم نموذجًا للكبد ليشرح لرجل وامرأة يجلسان حول طاولة مستديرة."),
     "doctor-liver-model": (720, 540, "Illustration: a doctor holds a model of the liver and explains test results to a patient, with a picture of the liver on a screen.",
                            "رسم توضيحي: طبيب يمسك نموذجًا للكبد ويشرح نتائج الفحوص لمريض، وعلى الشاشة صورة للكبد."),
+    "liver-stages-en": (1200, 800, 'Illustration: a normal liver; a yellow fatty liver (MASLD, fat build-up); an inflamed fatty liver (MASH: fat, inflammation and liver cell injury), which is a form of MASLD. Below, five livers show fibrosis stages F0 no scarring, F1 mild, F2 moderate, F3 advanced and F4 cirrhosis, where the liver surface is lumpy.',
+                       'رسم توضيحي: كبد طبيعي؛ كبد دهني أصفر (MASLD، تراكم الدهون)؛ كبد دهني ملتهب (MASH: دهون والتهاب وإصابة خلايا الكبد)، وهو أحد أشكال MASLD. وفي الأسفل خمسة أكباد تمثّل مراحل التليّف: F0 لا تليّف، F1 خفيف، F2 متوسط، F3 متقدّم، F4 تشمّع، حيث يصبح سطح الكبد غير منتظم ومتكتّلًا.'),
+    "liver-stages-ar": (1200, 800, 'Illustration: a normal liver; a yellow fatty liver (MASLD, fat build-up); an inflamed fatty liver (MASH: fat, inflammation and liver cell injury), which is a form of MASLD. Below, five livers show fibrosis stages F0 no scarring, F1 mild, F2 moderate, F3 advanced and F4 cirrhosis, where the liver surface is lumpy.',
+                       'رسم توضيحي: كبد طبيعي؛ كبد دهني أصفر (MASLD، تراكم الدهون)؛ كبد دهني ملتهب (MASH: دهون والتهاب وإصابة خلايا الكبد)، وهو أحد أشكال MASLD. وفي الأسفل خمسة أكباد تمثّل مراحل التليّف: F0 لا تليّف، F1 خفيف، F2 متوسط، F3 متقدّم، F4 تشمّع، حيث يصبح سطح الكبد غير منتظم ومتكتّلًا.'),
+    "cover-fibrosis-assessment": (1200, 480, 'Illustration: a row of livers, from a healthy liver to a scarred one, with an ultrasound probe.',
+                                 'رسم توضيحي: صف من الأكباد، من كبد سليم إلى كبد متليّف، مع مسبار جهاز الموجات فوق الصوتية.'),
+    "cover-cirrhosis-care": (1200, 480, 'Illustration: a liver beside a stethoscope, an ultrasound probe and a calendar with check marks.',
+                            'رسم توضيحي: كبد بجانب سماعة طبيب ومسبار الموجات فوق الصوتية وتقويم عليه علامات صح.'),
+    "cover-diabetes-clinic": (1200, 480, 'Illustration: a liver beside a blood glucose meter, a drop of blood and an injection pen.',
+                             'رسم توضيحي: كبد بجانب جهاز قياس السكر وقطرة دم وقلم حقن.'),
+    "cover-drug-treatment": (1200, 480, 'Illustration: a liver beside an injection pen, a tablet and a target.',
+                            'رسم توضيحي: كبد بجانب قلم حقن وقرص دواء وهدف.'),
+    "cover-lifestyle-prescription": (1200, 480, 'Illustration: healthy food, a liver, dumbbells and a bottle of water.',
+                                    'رسم توضيحي: طعام صحي وكبد وأثقال رياضية وزجاجة ماء.'),
+    "cover-gi-probiotics": (1200, 480, 'Illustration: a supplement bottle labelled Probiotics under a magnifying glass.',
+                           'رسم توضيحي: علبة مكمّل غذائي مكتوب عليها بروبيوتيك تحت عدسة مكبّرة.'),
+    "gulf-couple-walking": (1200, 800, 'Illustration: a man in a white thobe and a woman in a pink abaya walk and laugh together in a park.',
+                           'رسم توضيحي: رجل بثوب أبيض وامرأة بعباءة وردية يمشيان ويضحكان معًا في حديقة.'),
     "ramadan-banner-bi": (1200, 675, "Illustration: an iftar table with dates, water, lentil soup, salad and grilled fish beside a Ramadan lantern and a liver, with the words Ramadan and Liver Health in English and Arabic.",
                           "رسم توضيحي: مائدة إفطار عليها تمر وماء وشوربة عدس وسلطة وسمك مشوي بجانب فانوس رمضان وصورة كبد، مع عبارة رمضان وصحة الكبد بالعربية والإنجليزية."),
     "balanced-plate": (1200, 800, "Illustration: a balanced plate with grilled salmon, quinoa, beans and chickpeas, salad leaves, cucumber, tomatoes, peppers and broccoli.",
@@ -155,6 +173,7 @@ ITEMS = [
 },
 {
  "slug": "what-is-mash", "cat": "basics",
+ "pic": {"en": "liver-stages-en", "ar": "liver-stages-ar"},
  "q": {"en": "What is MASH, and how is it different?", "ar": "ما هو MASH، وما الفرق بينه وبين MASLD؟"},
  "short": {"en": "MASH is the active, inflamed form of MASLD. The fat is now harming liver cells, and over years this can cause scarring.",
            "ar": "MASH هو الشكل النشط الملتهب من MASLD، حيث تبدأ الدهون بإيذاء خلايا الكبد، وقد يؤدي ذلك مع السنين إلى التندّب."},
@@ -197,6 +216,7 @@ ITEMS = [
 },
 {
  "slug": "is-fatty-liver-serious", "cat": "basics",
+ "pic": {"en": "cover-fibrosis-assessment", "ar": "cover-fibrosis-assessment"},
  "q": {"en": "Is fatty liver serious?", "ar": "هل الكبد الدهني خطير؟"},
  "short": {"en": "For most people it stays mild. But in some it leads to scarring, cirrhosis or liver cancer, and it raises the risk of heart disease in everyone.",
            "ar": "لدى معظم الناس يبقى بسيطًا، لكنه لدى بعضهم يؤدي إلى التليّف أو التشمّع أو سرطان الكبد، كما يرفع خطر أمراض القلب لدى الجميع."},
@@ -268,6 +288,7 @@ ITEMS = [
 },
 {
  "slug": "fibroscan", "cat": "tests",
+ "pic": {"en": "liver-scan", "ar": "liver-scan"},
  "q": {"en": "What is a FibroScan, and how do I prepare?", "ar": "ما هو فحص فيبروسكان، وكيف أستعد له؟"},
  "short": {"en": "FibroScan is a quick, painless scan that measures how stiff your liver is. A stiffer liver may indicate scarring (fibrosis), which your care team then interprets with your other results.",
            "ar": "فيبروسكان فحص سريع غير مؤلم يقيس صلابة الكبد. قد تشير زيادة الصلابة إلى وجود تليّف، ويفسّرها فريقك الطبي مع نتائجك الأخرى."},
@@ -341,6 +362,7 @@ ITEMS = [
 },
 {
  "slug": "exercise", "cat": "living",
+ "pic": {"en": "cover-lifestyle-prescription", "ar": "cover-lifestyle-prescription"},
  "q": {"en": "What exercise helps fatty liver?", "ar": "ما الرياضة التي تفيد الكبد الدهني؟"},
  "short": {"en": "Any activity you can keep doing. Aim for 150 minutes a week of brisk walking or similar, plus some strength exercise.",
            "ar": "أي نشاط تستطيع الاستمرار عليه. استهدف 150 دقيقة أسبوعيًا من المشي السريع أو ما يشابهه، مع بعض تمارين القوة."},
@@ -355,6 +377,7 @@ ITEMS = [
 },
 {
  "slug": "gulf-saudi-food", "cat": "food",
+ "pic": {"en": "ramadan-iftar", "ar": "ramadan-iftar"},
  "q": {"en": "How do I eat for my liver with Gulf and Saudi food?", "ar": "كيف آكل بما يناسب كبدي مع الأكل الخليجي والسعودي؟"},
  "short": {"en": "You do not need to give up kabsa, mandi or dates. Keep the rice portion small, add salad, choose lean meat, and keep coffee and tea unsweetened.",
            "ar": "لا تحتاج إلى ترك الكبسة أو المندي أو التمر. صغّر حصة الأرز، وأضف السلطة، واختر اللحم قليل الدهن، واشرب القهوة والشاي بلا سكر."},
@@ -572,6 +595,7 @@ ITEMS = [
 },
 {
  "slug": "ramadan-activity-weight", "cat": "ramadan",
+ "pic": {"en": "gulf-couple-walking", "ar": "gulf-couple-walking"},
  "q": {"en": "How can I stay active and lose weight in Ramadan?", "ar": "كيف أبقى نشيطًا وأخسر الوزن في رمضان؟"},
  "short": {"en": "Walk after iftar, keep your sleep regular, and watch the night-time eating. Many people lose a little weight in Ramadan; the goal is to keep it off afterwards.",
            "ar": "امشِ بعد الإفطار، وانتظم في نومك، وانتبه للأكل الليلي. يخسر كثيرون قليلًا من الوزن في رمضان، والهدف هو المحافظة على ذلك بعده."},
@@ -628,6 +652,7 @@ ITEMS = [
 },
 {
  "slug": "herbs-and-supplements", "cat": "living",
+ "pic": {"en": "cover-gi-probiotics", "ar": "cover-gi-probiotics"},
  "q": {"en": "Do herbs, \"detox\" or supplements help?", "ar": "هل تفيد الأعشاب أو \"تنظيف الكبد\" أو المكمّلات؟"},
  "short": {"en": "No herb, detox or supplement is proven to treat fatty liver. Some herbal products can even harm the liver.",
            "ar": "لا توجد أعشاب أو برامج \"تنظيف\" أو مكمّلات ثبت أنها تعالج الكبد الدهني، وبعض المنتجات العشبية قد تضرّ الكبد."},
@@ -641,6 +666,7 @@ ITEMS = [
 # ---------------------------------------------------------------- TREATMENT
 {
  "slug": "is-there-a-medicine", "cat": "treatment",
+ "pic": {"en": "cover-drug-treatment", "ar": "cover-drug-treatment"},
  "q": {"en": "Is there a medicine for fatty liver?", "ar": "هل يوجد دواء للكبد الدهني؟"},
  "short": {"en": "Yes, for some people. Two medicines are now approved in several countries for MASH with moderate or advanced scarring. They work alongside lifestyle change, not instead of it.",
            "ar": "نعم، لبعض المرضى. يوجد اليوم دواءان معتمدان في عدة دول لالتهاب الكبد الدهني مع تليّف متوسط أو متقدّم، ويعملان إلى جانب تغيير نمط الحياة لا بديلًا عنه."},
@@ -667,6 +693,7 @@ ITEMS = [
 },
 {
  "slug": "glp1-medicines", "cat": "treatment",
+ "pic": {"en": "cover-drug-treatment", "ar": "cover-drug-treatment"},
  "q": {"en": "What should I know about GLP-1 injections (semaglutide, tirzepatide)?", "ar": "ماذا يجب أن أعرف عن حقن GLP-1 (سيماجلوتايد وتيرزيباتايد)؟"},
  "short": {"en": "They are weekly injections that lower weight and blood sugar, and can reduce liver fat and inflammation. Semaglutide is approved for MASH with moderate or advanced scarring in several countries.",
            "ar": "هي حقن أسبوعية تخفض الوزن وسكر الدم، وقد تقلّل دهون الكبد والتهابه. والسيماجلوتايد معتمد لعلاج MASH مع التليّف المتوسط أو المتقدّم في عدة دول."},
@@ -721,6 +748,7 @@ ITEMS = [
 },
 {
  "slug": "diabetes-medicines-and-liver", "cat": "treatment",
+ "pic": {"en": "cover-diabetes-clinic", "ar": "cover-diabetes-clinic"},
  "q": {"en": "Which diabetes medicines are good for my liver?", "ar": "ما أدوية السكري المفيدة لكبدي؟"},
  "short": {"en": "Most diabetes medicines are safe with fatty liver. Some, such as GLP-1 injections and pioglitazone, can also help the liver itself. Your doctor will choose what fits you.",
            "ar": "معظم أدوية السكري آمنة مع الكبد الدهني، وبعضها مثل حقن GLP-1 والبيوجليتازون قد يفيد الكبد نفسه أيضًا، وسيختار طبيبك ما يناسبك."},
@@ -806,6 +834,7 @@ ITEMS = [
 # ---------------------------------------------------------------- RISKS
 {
  "slug": "cirrhosis-and-cancer", "cat": "risks",
+ "pic": {"en": "cover-cirrhosis-care", "ar": "cover-cirrhosis-care"},
  "q": {"en": "Can fatty liver turn into cirrhosis or cancer?", "ar": "هل يمكن أن يتحوّل الكبد الدهني إلى تشمّع أو سرطان؟"},
  "short": {"en": "It can, in a small share of people, usually over many years. The risk is mainly in people who already have advanced scarring.",
            "ar": "نعم لدى نسبة صغيرة من المرضى، وعادةً على مدى سنوات طويلة. ويتركّز الخطر أساسًا لدى من لديهم تليّف متقدّم."},
