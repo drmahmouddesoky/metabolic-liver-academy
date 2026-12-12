@@ -261,6 +261,30 @@ html[lang="ar"] .hero-title .hl { font-family: "Noto Naskh Arabic", var(--sans-a
 .door:hover { border-color: var(--coral-ink); color: var(--ink); }
 .door.primary:hover { background: var(--deep-2); border-color: var(--deep-2); }
 @media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
+.door { overflow: hidden; }
+.door-media { display: block; position: relative; overflow: hidden; width: calc(100% + 44px); margin: -20px -22px 16px; aspect-ratio: 2 / 1; }
+.door-pic { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.door-pic-2, .door-pic-3 { opacity: 0; }
+/* Three pictures per home page box: each shows for about 4 s, then cross-fades to the next
+   (a 15 s cycle). Still on the first picture for visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .door-pic { animation: door-fade 15s ease-in-out infinite, door-zoom 15s ease-in-out infinite alternate; }
+  .door-pic-2 { animation-delay: -10s, -5s; }
+  .door-pic-3 { animation-delay: -5s, -10s; }
+  .door:nth-child(2) .door-pic { animation-delay: -12.5s, 0s; }
+  .door:nth-child(2) .door-pic-2 { animation-delay: -7.5s, -5s; }
+  .door:nth-child(2) .door-pic-3 { animation-delay: -2.5s, -10s; }
+}
+@keyframes door-fade { 0%, 26.7% { opacity: 1; } 33.3%, 93.3% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes door-zoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+/* Hub pages: a row of pictures under the title that slides by itself and can be swiped (main.js) */
+.slider { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 28px calc((100% - min(72%, 720px)) / 2) 4px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slider::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 min(72%, 720px); aspect-ratio: 2 / 1; scroll-snap-align: center; border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(14, 34, 56, 0.12); opacity: 0.55; transform: scale(0.93); transition: opacity 0.6s ease, transform 0.6s ease; }
+.slide.is-active { opacity: 1; transform: none; }
+.slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .slider { gap: 12px; padding-left: 8%; padding-right: 8%; } .slide { flex-basis: 84%; } }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 
 /* ---------- The fibrosis scale (signature element) ---------- */
 .scale-block { padding: 8px 0 40px; }

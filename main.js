@@ -736,4 +736,46 @@
   }
   initModule(document);
   document.addEventListener('mla:unlocked', function (e) { initModule((e.detail && e.detail.root) || document); });
+
+  /* ---------- Picture sliders on the hub pages ----------
+     A row of pictures (div[data-slider]) that can be swiped. Every few seconds
+     it moves to the next picture, but only while it is on screen, and never
+     while the visitor touches or points at it, or prefers reduced motion. */
+  document.querySelectorAll('[data-slider]').forEach(function (el) {
+    var slides = Array.prototype.slice.call(el.children);
+    if (slides.length < 2) return;
+    var current = 0, paused = false, visible = false, timer = null, settle = null;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function mark(n) {
+      current = n;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === n); });
+    }
+    function go(n, smooth) {
+      var a = slides[n].getBoundingClientRect(), b = el.getBoundingClientRect();
+      el.scrollBy({ left: (a.left + a.width / 2) - (b.left + b.width / 2), behavior: smooth && !still ? 'smooth' : 'auto' });
+      mark(n);
+    }
+    function nearest() {
+      var b = el.getBoundingClientRect(), mid = b.left + b.width / 2, best = 0, gap = Infinity;
+      slides.forEach(function (s, k) {
+        var r = s.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < gap) { gap = d; best = k; }
+      });
+      return best;
+    }
+    el.addEventListener('scroll', function () {
+      clearTimeout(settle);
+      settle = setTimeout(function () { mark(nearest()); }, 120);
+    }, { passive: true });
+    ['pointerenter', 'touchstart', 'focusin'].forEach(function (t) { el.addEventListener(t, function () { paused = true; }, { passive: true }); });
+    ['pointerleave', 'touchend', 'focusout'].forEach(function (t) { el.addEventListener(t, function () { paused = false; }, { passive: true }); });
+    go(0, false);
+    if (still) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(el);
+    } else { visible = true; }
+    timer = setInterval(function () {
+      if (!paused && visible && !document.hidden) go((current + 1) % slides.length, true);
+    }, 4500);
+  });
 })();
