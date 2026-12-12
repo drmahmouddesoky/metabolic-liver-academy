@@ -95,15 +95,16 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Share buttons (Q&A cards and pages) ----------
-     Uses the phone's own share sheet when there is one; otherwise
-     shows WhatsApp, X, LinkedIn, Telegram and copy-link options. */
+     Every share button offers the same three choices: WhatsApp, LinkedIn
+     and Instagram. Instagram has no web link for sharing a page, so on a
+     phone it opens the phone's own share sheet (where the Instagram app is);
+     on a computer it copies the link and opens Instagram's messages. */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.share-btn');
     if (!b) return;
     e.preventDefault();
     var url = new URL(b.getAttribute('data-share'), location.href).href;
     var title = b.getAttribute('data-title-' + html.lang) || document.title;
-    if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
     var old = document.querySelector('.share-pop');
     if (old) { old.remove(); if (old._for === b) return; }
     var u = encodeURIComponent(url), tt = encodeURIComponent(title);
@@ -111,17 +112,18 @@
     pop.className = 'share-pop';
     pop._for = b;
     pop.innerHTML =
-      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + tt + '%20' + u + '">WhatsApp</a>' +
-      '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + tt + '&url=' + u + '">X</a>' +
-      '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">LinkedIn</a>' +
-      '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=' + u + '&text=' + tt + '">Telegram</a>' +
-      '<button type="button" class="share-copy">' + t('Copy link', 'نسخ الرابط') + '</button>';
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + tt + '%20' + u + '">' + t('WhatsApp', 'واتساب') + '</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">' + t('LinkedIn', 'لينكدإن') + '</a>' +
+      '<button type="button" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>';
     b.insertAdjacentElement('afterend', pop);
-    pop.querySelector('.share-copy').addEventListener('click', function () {
+    pop.querySelector('.share-ig').addEventListener('click', function () {
       var btn = this;
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (phone && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
-        btn.textContent = t('Link copied', 'تم نسخ الرابط');
-      }, function () { window.prompt(t('Copy this link', 'انسخ هذا الرابط'), url); });
+        btn.textContent = t('Link copied: paste it in Instagram', 'تم نسخ الرابط: الصقه في إنستغرام');
+        window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
+      }, function () { window.prompt(t('Copy this link, then paste it in Instagram', 'انسخ هذا الرابط ثم الصقه في إنستغرام'), url); });
     });
   });
 
