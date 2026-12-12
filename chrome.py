@@ -34,7 +34,7 @@ MENU = [
     ]},
     {"en": "Healthcare professionals", "ar": "العاملون في الصحة", "key": "physicians", "icon": "steth", "items": [
         ("Professional Portal", "بوابة المهنيين الصحيين", "academy.html"),
-        ("Teaching modules", "الوحدات التعليمية", "academy.html#modules"),
+        ("Education Hub", "المركز التعليمي", "academy.html#modules"),
         ("Reference library", "المكتبة المرجعية", "ref.html"),
         ("Guidance", "الإرشادات", "guidance.html"),
         ("Calculators", "الحاسبات", "calculators.html"),
