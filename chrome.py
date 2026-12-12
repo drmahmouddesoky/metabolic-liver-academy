@@ -52,7 +52,7 @@ MENU = [
         ("Join us: volunteers", "انضم إلينا: المتطوعون", "join.html"),
         ("Policies", "السياسات", "legal.html"),
     ]},
-    {"en": "Advisory board", "ar": "المجلس الاستشاري", "href": "about.html#advisory", "key": "advisory", "icon": "board"},
+    {"en": "Advisory board", "ar": "المجلس الاستشاري", "href": "advisory.html", "key": "advisory", "icon": "board"},
     {"en": "Contact", "ar": "تواصل معنا", "href": "contact.html", "key": "contact", "icon": "mail"},
 ]
 
@@ -65,7 +65,7 @@ SECTION = {
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",
     "radar.html": "radar", "news.html": "news",
     "about.html": "about", "partners.html": "about", "join.html": "about", "legal.html": "about",
-    "contact.html": "contact",
+    "contact.html": "contact", "advisory.html": "advisory",
 }
 
 
