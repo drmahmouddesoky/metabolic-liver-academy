@@ -1069,3 +1069,18 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
 .read-side .side-cta { background: linear-gradient(135deg, var(--pine-tint), var(--amber-tint)); border-color: transparent; }
 .read-side .side-cta p { margin: 0 0 10px; font-size: 0.95rem; }
 .read-side .side-cta .btn { margin-top: 0; }
+
+/* ---------- Advisory board page (Dec 2026) ---------- */
+.adv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 40px; align-items: start; }
+.adv-head .adv-lead { max-width: 62ch; color: var(--muted); font-size: 1.1rem; margin: 0; }
+.adv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
+.adv-actions .btn { margin-top: 10px; }
+.adv-summary { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 20px 22px; box-shadow: 0 10px 30px rgba(10, 37, 64, 0.08); }
+.adv-summary .board-facts { margin: 12px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.adv-summary .board-facts li { padding: 12px 14px; }
+.jseat-cta { display: flex; flex-direction: column; justify-content: center; gap: 8px; background: linear-gradient(135deg, var(--pine-tint), transparent); border-style: solid; }
+.jseat-cta .seat-tag { text-decoration: none; align-self: flex-start; }
+.adv-teaser { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.adv-teaser .btn { margin-top: 0; }
+@media (max-width: 960px) { .adv-head { grid-template-columns: 1fr; gap: 24px; } }
+.wrap > .board-fig:first-child { margin-top: 0; }
