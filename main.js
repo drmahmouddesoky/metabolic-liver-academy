@@ -100,9 +100,10 @@
      never cover it; it opens upwards when there is no room underneath.
      Facebook and LinkedIn do not accept ready-made text, so for them the
      message is copied first and the person pastes it into the post.
-     Instagram has no web link for sharing a page: on a phone it opens the
-     phone's own share sheet; on a computer it copies the message and opens
-     Instagram's messages. "More apps" (phones and some browsers) opens the
+     "Share as picture" sends the question's picture card (made by
+     scripts/make_question_cards.js) through the phone's share sheet; on a
+     computer it saves the picture and copies the text. Instagram does the
+     same, since Instagram posts need a picture. "More apps" (phones and some browsers) opens the
      device's own share sheet with every app installed. */
   function closeShare(back) {
     var old = document.querySelector('.share-pop');
@@ -148,6 +149,8 @@
     var answer = b.getAttribute('data-text-' + html.lang) || '';
     var lead = answer ? title + '\n\n' + answer : title;
     var message = lead + '\n\n' + t('Read more: ', 'اقرأ المزيد: ') + url;
+    var slug = b.getAttribute('data-card');
+    var card = slug ? '/images/cards/' + slug + '-' + html.lang + '.jpg' : '';
     var u = encodeURIComponent(url), L = encodeURIComponent(lead), M = encodeURIComponent(message);
     var items = [
       ['WhatsApp', 'واتساب', 'https://wa.me/?text=' + M],
@@ -167,6 +170,7 @@
       return '<a role="menuitem" href="' + it[2] + '"' + (mail ? '' : ' target="_blank" rel="noopener"') +
         (it[3] ? ' data-paste' : '') + '>' + t(it[0], it[1]) + '</a>';
     }).join('') +
+      (card ? '<button type="button" role="menuitem" class="share-pic">' + t('Share as picture', 'مشاركة كصورة') + '</button>' : '') +
       '<button type="button" role="menuitem" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>' +
       '<button type="button" role="menuitem" class="share-copy">' + t('Copy question and answer', 'نسخ السؤال والإجابة') + '</button>' +
       (navigator.share ? '<button type="button" role="menuitem" class="share-more">' + t('More apps…', 'تطبيقات أخرى…') + '</button>' : '') +
@@ -186,12 +190,46 @@
       copyText(message).then(function () { say(t('Copied. You can paste it anywhere.', 'تم النسخ. يمكنك لصقه في أي مكان.')); },
         function () { window.prompt(t('Copy this text', 'انسخ هذا النص'), message); });
     });
-    pop.querySelector('.share-ig').addEventListener('click', function () {
-      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (phone && navigator.share) { navigator.share({ title: title, text: lead, url: url }).catch(function () {}); return; }
+    /* The picture is fetched as soon as the menu opens, so that a tap can
+       hand it to the phone's share sheet at once (phones refuse to share
+       if there is a wait between the tap and the share). */
+    var picFile = null;
+    if (card && window.File && window.fetch) {
+      fetch(card).then(function (r) { return r.ok ? r.blob() : null; }).then(function (bl) {
+        if (bl) picFile = new File([bl], slug + '.jpg', { type: 'image/jpeg' });
+      }).catch(function () {});
+    }
+    function savePic() {
+      var a = document.createElement('a');
+      a.href = card; a.download = slug + '.jpg';
+      pop.appendChild(a); a.click(); a.remove(); // inside the menu, so the click does not close it
+    }
+    /* Shares the picture through the phone's share sheet; returns false where
+       the device cannot share files (most computers). */
+    function sharePic() {
+      if (!picFile || !navigator.canShare || !navigator.canShare({ files: [picFile] })) return false;
+      navigator.share({ files: [picFile], text: message }).catch(function () {});
+      return true;
+    }
+    var pic = pop.querySelector('.share-pic');
+    if (pic) pic.addEventListener('click', function () {
+      if (sharePic()) return;
+      savePic();
       copyText(message).then(function () {
-        say(t('Copied: paste it in Instagram.', 'تم النسخ: الصقه في إنستغرام.'));
-        window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
+        say(t('Picture saved, and the text is copied: post the picture and paste the text with it.',
+              'تم حفظ الصورة ونسخ النص: انشر الصورة والصق النص معها.'));
+      }, function () { say(t('Picture saved. You can post it anywhere.', 'تم حفظ الصورة. يمكنك نشرها في أي مكان.')); });
+    });
+    pop.querySelector('.share-ig').addEventListener('click', function () {
+      if (card && sharePic()) return;
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!card && phone && navigator.share) { navigator.share({ title: title, text: lead, url: url }).catch(function () {}); return; }
+      if (card) savePic();
+      copyText(message).then(function () {
+        say(card ? t('Picture saved and text copied: post the picture on Instagram and paste the text as the caption.',
+                     'تم حفظ الصورة ونسخ النص: انشر الصورة على إنستغرام والصق النص كتعليق.')
+                 : t('Copied: paste it in Instagram.', 'تم النسخ: الصقه في إنستغرام.'));
+        window.open('https://www.instagram.com/', '_blank', 'noopener');
       }, function () { window.prompt(t('Copy this text, then paste it in Instagram', 'انسخ هذا النص ثم الصقه في إنستغرام'), message); });
     });
     var more = pop.querySelector('.share-more');
