@@ -1084,3 +1084,15 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
 .adv-teaser .btn { margin-top: 0; }
 @media (max-width: 960px) { .adv-head { grid-template-columns: 1fr; gap: 24px; } }
 .wrap > .board-fig:first-child { margin-top: 0; }
+
+/* ---------- Home hero: side card + one-line lead (Dec 2026) ---------- */
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: start; }
+.hero-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 18px 20px 20px; box-shadow: 0 12px 32px rgba(10, 37, 64, 0.10); text-align: center; }
+.hero-livo { width: 104px; height: 104px; border-radius: 50%; display: block; margin: 0 auto 8px; }
+.hero-card-h { font-weight: 700; color: var(--ink); font-size: 1.1rem; margin: 0 0 4px; }
+.hero-card-s { color: var(--muted); font-size: 0.95rem; margin: 0 0 6px; }
+.hero-card .btn { display: block; margin-top: 10px; }
+.hero .hero-lead { max-width: none; font-size: 1.05rem; margin-top: 4px; }
+@media (max-width: 1100px) { .hero-top { grid-template-columns: 1fr; } .hero-card { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; text-align: start; align-items: center; } .hero-livo { grid-row: span 2; width: 96px; height: 96px; margin: 0; } .hero-card .btn { grid-column: 1 / -1; } }
+@media (min-width: 1200px) { .hero .hero-lead { font-size: 1rem; } }
+.hero-top { margin-bottom: 14px; }
