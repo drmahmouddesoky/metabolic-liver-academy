@@ -1167,3 +1167,15 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
 @media (max-width: 600px) { .site-header .brand { padding: 3px 10px 3px 6px; border-radius: 12px; } .site-header .brand-mark { height: 32px; } }
 @media (prefers-reduced-motion: reduce) { .site-header .brand { transition: none; } .site-header .brand:hover { transform: none; } }
 html[lang="ar"] .site-header .brand-tag { font-style: normal; }
+
+/* ---------- Footer logo in the same smooth-edged badge as the header: white fill (Dec 2026) ---------- */
+.foot-brand { display: inline-flex; padding: 6px 18px 6px 10px; border-radius: 16px; border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, #FFFFFF, #E4EEF9) padding-box,
+    linear-gradient(135deg, #E07A3F, #0F5FA8 60%, #E07A3F) border-box;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+.foot-brand .brand-mark { height: 40px; display: block; }
+.foot-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.foot-brand strong { color: #0F5FA8; font-weight: 700; }
+.foot-tag { color: #B04E1A; font-size: 0.8rem; font-style: italic; letter-spacing: 0.02em; }
+html[lang="ar"] .foot-tag { font-style: normal; }
