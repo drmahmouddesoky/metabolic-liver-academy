@@ -47,7 +47,7 @@ VERSIONS = {
 
 # Pictures shown under the title of some pages (images/learn/<name>-800.webp and -1200.webp).
 # name: (width, height of the 1200 file, alt English, alt Arabic). Every file needs a row in ASSETS.md.
-# Only pictures without people (founder's choice, 11 Dec 2026).
+# AI-made pictures only; never a real photograph of any person (founder's rule, 12 Dec 2026).
 PICS = {
     "ramadan-banner-en": (1200, 675, "Illustration: an iftar table with dates, water, soup, salad and grilled fish beside a Ramadan lantern, with the words Ramadan and Liver Health.",
                           "رسم توضيحي: مائدة إفطار عليها تمر وماء وشوربة وسلطة وسمك مشوي بجانب فانوس رمضان، مع عبارة رمضان وصحة الكبد."),

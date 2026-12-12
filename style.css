@@ -261,6 +261,13 @@ html[lang="ar"] .hero-title .hl { font-family: "Noto Naskh Arabic", var(--sans-a
 .door:hover { border-color: var(--coral-ink); color: var(--ink); }
 .door.primary:hover { background: var(--deep-2); border-color: var(--deep-2); }
 @media (max-width: 560px) { .doors { grid-template-columns: 1fr; } }
+.door { overflow: hidden; }
+.door-pic { display: block; width: calc(100% + 44px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -20px -22px 16px; }
+/* Hub pages: picture beside the title (below it on narrow screens) */
+.head-with-pic { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.head-pic { margin: 0; }
+.head-pic img { display: block; width: 100%; height: auto; border-radius: var(--radius-l); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(14, 34, 56, 0.12); }
+@media (max-width: 880px) { .head-with-pic { grid-template-columns: 1fr; gap: 22px; } }
 
 /* ---------- The fibrosis scale (signature element) ---------- */
 .scale-block { padding: 8px 0 40px; }
