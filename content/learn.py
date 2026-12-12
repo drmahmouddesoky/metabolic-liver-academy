@@ -57,6 +57,12 @@ PICS = {
                       "رسم توضيحي: أطعمة صحية على طاولة: خضار وفواكه وتوت وشوفان ومكسّرات وبذور وزيت زيتون وقطعة سلمون مشوية."),
     "liver": (1200, 600, "Illustration: a healthy-looking liver with the gallbladder below it, on a green background.",
               "رسم توضيحي: كبد سليم المظهر وتحته المرارة، على خلفية خضراء."),
+    "doctor-gulf-clinic": (1200, 840, "Illustration: a smiling doctor in a white coat and hijab talks with a patient in a bright clinic, with palm trees outside the window.",
+                           "رسم توضيحي: طبيبة مبتسمة بمعطف أبيض وحجاب تتحدث مع مريض في عيادة مشرقة، وخارج النافذة أشجار نخيل."),
+    "doctor-liver-model-couple": (980, 653, "Illustration: a doctor uses a model of the liver to explain to a man and a woman sitting at a round table.",
+                                  "رسم توضيحي: طبيب يستخدم نموذجًا للكبد ليشرح لرجل وامرأة يجلسان حول طاولة مستديرة."),
+    "doctor-liver-model": (720, 540, "Illustration: a doctor holds a model of the liver and explains test results to a patient, with a picture of the liver on a screen.",
+                           "رسم توضيحي: طبيب يمسك نموذجًا للكبد ويشرح نتائج الفحوص لمريض، وعلى الشاشة صورة للكبد."),
     "ramadan-banner-bi": (1200, 675, "Illustration: an iftar table with dates, water, lentil soup, salad and grilled fish beside a Ramadan lantern and a liver, with the words Ramadan and Liver Health in English and Arabic.",
                           "رسم توضيحي: مائدة إفطار عليها تمر وماء وشوربة عدس وسلطة وسمك مشوي بجانب فانوس رمضان وصورة كبد، مع عبارة رمضان وصحة الكبد بالعربية والإنجليزية."),
     "balanced-plate": (1200, 800, "Illustration: a balanced plate with grilled salmon, quinoa, beans and chickpeas, salad leaves, cucumber, tomatoes, peppers and broccoli.",
@@ -231,6 +237,7 @@ ITEMS = [
 },
 {
  "slug": "liver-enzymes", "cat": "tests",
+ "pic": {"en": "doctor-liver-model", "ar": "doctor-liver-model"},
  "q": {"en": "What are liver enzymes (ALT and AST)?", "ar": "ما هي إنزيمات الكبد (ALT وAST)؟"},
  "short": {"en": "ALT and AST are proteins that leak into the blood when liver cells are irritated. They are clues, not a full answer.",
            "ar": "ALT وAST بروتينات تتسرّب إلى الدم عند تهيّج خلايا الكبد. هي مؤشرات وليست إجابة كاملة."},
@@ -536,6 +543,7 @@ ITEMS = [
 },
 {
  "slug": "ramadan-medicines", "cat": "ramadan",
+ "pic": {"en": "doctor-gulf-clinic", "ar": "doctor-gulf-clinic"},
  "q": {"en": "What about my medicines in Ramadan?", "ar": "ماذا عن أدويتي في رمضان؟"},
  "short": {"en": "Many medicines need a new time or dose in Ramadan. Never change them on your own. Plan the changes with your doctor or pharmacist before Ramadan starts.",
            "ar": "تحتاج أدوية كثيرة إلى توقيت أو جرعة جديدة في رمضان. لا تغيّرها بنفسك أبدًا، وخطّط للتغيير مع طبيبك أو الصيدلي قبل بداية رمضان."},
@@ -824,6 +832,7 @@ ITEMS = [
 },
 {
  "slug": "how-often-checked", "cat": "risks",
+ "pic": {"en": "doctor-liver-model-couple", "ar": "doctor-liver-model-couple"},
  "q": {"en": "How often should I be checked?", "ar": "كم مرة يجب أن أُفحص؟"},
  "short": {"en": "It depends on your scarring stage. Low-risk people are usually re-checked every 1 to 3 years; people with more scarring are seen more often.",
            "ar": "يعتمد ذلك على مرحلة التليّف. يُعاد فحص منخفضي الخطر عادةً كل سنة إلى ثلاث سنوات، ويُتابع من لديهم تليّف أكبر بشكل أقرب."},
