@@ -416,7 +416,7 @@ def ref_index():
     out.append("</div></header>")
     out.append('<section class="section"><div class="wrap">')
     out.append('<div class="panel modules-panel"><h2 class="h-small">%s</h2><p class="muted small">%s</p><ol class="plain">%s</ol></div>' % (
-        bi("Teaching modules", "الوحدات التعليمية"),
+        bi("Education Hub", "المركز التعليمي"),
         bi("Chapter-length modules with graded recommendations, a clinical case and self-test questions.", "وحدات بطول فصل دراسي مع توصيات مصنّفة وحالة سريرية وأسئلة للتقييم الذاتي."),
         "".join('<li><a href="modules/%s.html">%s</a></li>' % (m["slug"], bi("Module %d. %s" % (m["number"], esc(m["title"]["en"])), "الوحدة %d. %s" % (m["number"], esc(m["title"]["ar"])))) for m in M.MODULES)))
     out.append('<h2 class="h-small mt-28">%s</h2><div class="grid three">' % bi("Quick reference pages", "صفحات المرجع السريع"))
@@ -704,8 +704,8 @@ def module_page(mod, locked=False):
             body.append('<p class="muted small">%s</p>%s' % (A("Choose an answer to see the explanation. Nothing is recorded.", "اختر إجابة لترى الشرح. لا يُسجَّل أي شيء."), "".join(items)))
 
     out = [HEAD.format(
-        t_en=esc(mod["title"]["en"]) + " | MLA Teaching module",
-        t_ar=esc(mod["title"]["ar"]) + " | وحدة تعليمية من أكاديمية الكبد والتمثيل الغذائي",
+        t_en=esc(mod["title"]["en"]) + " | MLA Education Hub",
+        t_ar=esc(mod["title"]["ar"]) + " | المركز التعليمي، أكاديمية الكبد والتمثيل الغذائي",
         d_en=esc(mod["subtitle"]["en"]), d_ar=esc(mod["subtitle"]["ar"]), up="../", page="academy",
         extra_head='<link rel="stylesheet" href="../fonts/serif.css">\n')]
     ver = mod.get("version") or S.VERSIONS.get(mod["slug"], "1.0")
