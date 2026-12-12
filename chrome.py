@@ -52,6 +52,7 @@ MENU = [
         ("Join us: volunteers", "انضم إلينا: المتطوعون", "join.html"),
         ("Policies", "السياسات", "legal.html"),
     ]},
+    {"en": "Advisory board", "ar": "المجلس الاستشاري", "href": "about.html#advisory", "key": "advisory", "icon": "board"},
     {"en": "Contact", "ar": "تواصل معنا", "href": "contact.html", "key": "contact", "icon": "mail"},
 ]
 
@@ -92,6 +93,7 @@ ICONS = {
     "radar": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/>',
     "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    "board": '<circle cx="12" cy="7" r="2.6"/><circle cx="5.5" cy="10" r="2.1"/><circle cx="18.5" cy="10" r="2.1"/><path d="M7.5 20c.5-3.4 2.3-5.4 4.5-5.4s4 2 4.5 5.4M2.5 19c.4-2.3 1.6-3.7 3.2-3.9M21.5 19c-.4-2.3-1.6-3.7-3.2-3.9"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 }
 
@@ -132,8 +134,9 @@ def header(rel):
     for i, m in enumerate(MENU):
         active = " is-active" if m["key"] == here else ""
         if "items" not in m:
-            items.append('<li class="nav-item%s"><a class="nav-top%s" href="%s%s"%s>%s%s</a></li>' % (
-                active, " " + m["cls"] if m.get("cls") else "", up, m["href"], ' aria-current="page"' if m["href"] == page else "", icon(m["icon"]), bi(m["en"], m["ar"])))
+            items.append('<li class="nav-item%s%s"><a class="nav-top%s" href="%s%s"%s>%s%s</a></li>' % (
+                active, " nav-item-ai" if m.get("cls") == "nav-ai" else "", " " + m["cls"] if m.get("cls") else "", up, m["href"],
+                ' aria-current="page"' if m["href"] == page else "", icon(m["icon"]), bi(m["en"], m["ar"])))
             continue
         sub = "".join("<li>%s</li>" % link(en, ar, href) for en, ar, href in m["items"])
         items.append(

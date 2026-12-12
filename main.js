@@ -45,7 +45,8 @@
      The header, menu and footer are written into every page by build.py
      (see chrome.py). This script only makes them interactive:
      - phones and tablets: the menu button slides the menu in
-     - Patients / Physicians / About open in place (the current one starts open)
+     - Patients / Physicians / About open in place (the current one starts open);
+       on computers the menu is a bar across the top and these open as dropdowns
      - the moon/sun button switches dark mode (remembered in this browser) */
   var nav = document.getElementById('site-nav');
   var menuBtn = document.querySelector('.menu-btn');
@@ -68,6 +69,17 @@
         b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
       });
     });
+    /* Computers: the menu is a bar across the top and the groups are dropdowns.
+       They start closed, only one is open at a time, and a click elsewhere or
+       Escape closes them. */
+    var wide = window.matchMedia('(min-width: 1200px)');
+    var toggles = Array.prototype.slice.call(nav.querySelectorAll('.nav-toggle'));
+    function closeAll(except) { toggles.forEach(function (x) { if (x !== except) x.setAttribute('aria-expanded', 'false'); }); }
+    if (wide.matches) closeAll();
+    if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) closeAll(); });
+    toggles.forEach(function (b) { b.addEventListener('click', function () { if (wide.matches) closeAll(b); }); });
+    document.addEventListener('click', function (e) { if (wide.matches && !e.target.closest('.nav-item.has-sub')) closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wide.matches) closeAll(); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setMenu(false); menuBtn.focus(); }
