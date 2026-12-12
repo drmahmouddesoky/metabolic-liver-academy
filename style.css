@@ -1121,3 +1121,12 @@ html[dir="rtl"] .site-nav .nav-top.nav-ai { background: rgba(224, 122, 63, 0.16)
   .door > span { font-size: 0.88rem; line-height: 1.5; }
 }
 @media (max-width: 1100px) { .hero { padding-top: 30px; } .hero-top { margin-bottom: 18px; } }
+/* Home hero fills the first screen exactly: the view ends just below the photo captions */
+@media (min-width: 1101px) and (min-height: 640px) {
+  .hero-first { min-height: calc(100vh - var(--bar-h) - 26px); min-height: calc(100svh - var(--bar-h) - 26px); display: flex; flex-direction: column; }
+  .hero-first .doors { flex: 1; margin: 16px 0 20px; grid-auto-rows: 1fr; }
+  .hero-first .door { display: flex; flex-direction: column; }
+  .hero-first .door-media { aspect-ratio: auto; flex: 1; min-height: 140px; }
+  .hero-first .door > span:last-child { min-height: 4.5em; }
+  .door[href="about.html"] .door-pic { object-position: 18% 50%; }
+}
