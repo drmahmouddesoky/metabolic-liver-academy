@@ -168,7 +168,7 @@ def learn_page(it):
                % (bi("Patient Q&amp;A", "أسئلة وأجوبة للمرضى"), it["cat"], bi(esc(c["en"]), esc(c["ar"]))))
     out.append("<h1>%s</h1>" % bi(esc(it["q"]["en"]), esc(it["q"]["ar"])))
     out.append("</div></header>")
-    out.append('<article class="section"><div class="wrap read">')
+    out.append('<article class="section"><div class="wrap learn-grid"><div class="wrap read">')
     if it.get("pic"):
         out.append(learn_pic(it["pic"]))
     out.append('<div class="shortbox"><p class="small"><strong>%s</strong></p><p>%s</p></div>'
@@ -207,6 +207,17 @@ def learn_page(it):
         "Last updated %s. Based on international guidelines and those of the Middle East and North Africa. Education only: it does not replace your doctor. <a href=\"../legal.html#disclaimer\">Read the disclaimer</a>." % upd(L, it["slug"]),
         "آخر تحديث %s. مبني على الإرشادات الدولية وإرشادات الشرق الأوسط وشمال أفريقيا. للتثقيف فقط ولا يغني عن طبيبك. <a href=\"../legal.html#disclaimer\">اقرأ إخلاء المسؤولية</a>." % upd(L, it["slug"])))
     out.append(page_record(L, it["slug"], "content/learn.py"))
+    out.append("</div>")
+    # side panel (wide screens): the other questions of this topic, and the risk check
+    same = [x for x in L.ITEMS if x["cat"] == it["cat"]]
+    out.append('<aside class="read-side" aria-label="%s"><div class="side-card"><h2>%s</h2><ul>' % (
+        "More in this topic", bi("More in %s" % esc(c["en"]).lower(), "المزيد في %s" % esc(c["ar"]))))
+    for x in same:
+        cur = ' aria-current="page"' if x["slug"] == it["slug"] else ""
+        out.append('<li><a href="%s.html"%s>%s</a></li>' % (x["slug"], cur, bi(esc(x["q"]["en"]), esc(x["q"]["ar"]))))
+    out.append('</ul></div><div class="side-card side-cta"><p>%s</p><a class="btn" href="../patients.html#risk">%s</a></div></aside>' % (
+        bi("Not sure if this applies to you? A one-minute check of your risk.", "لست متأكدًا إن كان هذا يخصّك؟ فحص سريع لعوامل الخطر في دقيقة."),
+        bi("Am I at risk?", "هل أنا معرّض للخطر؟")))
     out.append("</div></article>")
     out.append(FOOT.format(up="../"))
     return "".join(out)
