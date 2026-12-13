@@ -358,3 +358,95 @@ FIGS["pregnancy"] = fig(
             ("stop", "cross", "Not used in pregnancy", "لا تُستخدم في الحمل",
              [("The new MASH medicines: tell your doctor if you are pregnant or planning to be", "أدوية MASH الجديدة: أخبري طبيبك إن كنتِ حاملًا أو تخططين للحمل")])]),
     "Before pregnancy, plan with your doctor; losing weight helps. During pregnancy, aim for healthy eating and safe activity, not weight loss. Fatty liver raises the risk of diabetes and high blood pressure in pregnancy. The new MASH medicines are not used in pregnancy.")
+
+
+
+# ---------- Doctors' reference pages (ref/<slug>.html): REF_FIGS, shown after "Key points" ----------
+
+def scale(label_en, label_ar, segs, unit=""):
+    """A cut-off scale: segs = [(tone, range_text, meaning_en, meaning_ar), ...] left to right."""
+    cells = "".join('<li class="%s"><b dir="ltr">%s</b><span>%s</span></li>' % (t, r, b(en, ar)) for t, r, en, ar in segs)
+    return ('<div class="lf-scale"><p class="lf-scale-h">%s%s</p><ol class="n%d">%s</ol></div>'
+            % (b(label_en, label_ar), (" <small>%s</small>" % b("(%s)" % unit, "(كيلوباسكال)")) if unit else "", len(segs), cells))
+
+
+def pct_row(en, ar, n, tone="ok"):
+    return ('<li class="%s"><span class="lf-bl">%s</span><span class="lf-track"><b class="lf-w%d"></b></span><span class="lf-bv">%d%%</span></li>'
+            % (tone, b(en, ar), round(n / 5) * 5, n))
+
+
+REF_FIGS = {}
+
+REF_FIGS["fibrosis-pathway"] = fig(
+    "The two-step pathway at a glance", "المسار ذو الخطوتين في لمحة",
+    scale("Step 1: FIB-4", "الخطوة 1: FIB-4", [
+        ("ok", "&lt;1.3", "Low risk: primary care, repeat in 1–3 years", "خطر منخفض: رعاية أولية، وإعادة بعد 1–3 سنوات"),
+        ("mid", "1.3–2.67", "Indeterminate: second test", "غير حاسم: فحص ثانٍ"),
+        ("stop", "&ge;2.67", "High risk: second test, usually refer", "خطر مرتفع: فحص ثانٍ، وغالبًا الإحالة")])
+    + '<p class="lf-down" aria-hidden="true">%s</p>' % ico("arrow")
+    + scale("Step 2: liver stiffness (VCTE)", "الخطوة 2: صلابة الكبد (VCTE)", [
+        ("ok", "&lt;8", "Low risk: primary care", "خطر منخفض: رعاية أولية"),
+        ("mid", "8–12", "Indeterminate: specialist, or add ELF / MRE", "غير حاسم: مختص، أو إضافة ELF / MRE"),
+        ("stop", "&ge;12", "Advanced fibrosis likely: refer", "تليّف متقدّم مرجّح: أحِل"),
+        ("dark", "&ge;15", "cACLD likely: assess portal hypertension", "مرض متقدّم معاوَض مرجّح: قيّم ضغط الوريد البابي")], "kPa")
+    + '<p class="lf-note">%s</p>' % b("Use &lt;2.0 as the low FIB-4 cut-off from age 65. FIB-4 is not validated under 35. Or use ELF: &lt;7.7 low, &ge;9.8 high.", "استخدم الحد &lt;2.0 لـ FIB-4 من عمر 65. ولا يُعتمد FIB-4 تحت 35. أو استخدم ELF: &lt;7.7 منخفض، و&ge;9.8 مرتفع."),
+    "Step 1 FIB-4: below 1.3 low risk, 1.3 to 2.67 indeterminate, 2.67 or more high risk. Step 2 liver stiffness: below 8 kPa low, 8 to 12 indeterminate, 12 or more advanced fibrosis likely, 15 or more compensated advanced chronic liver disease likely.")
+
+REF_FIGS["nit-reference"] = fig(
+    "Cut-offs on one page", "الحدود في صفحة واحدة",
+    scale("FIB-4", "FIB-4", [("ok", "&lt;1.3", "Rule out (&lt;2.0 if &ge;65)", "نفي (&lt;2.0 لمن &ge;65)"), ("mid", "1.3–2.67", "Grey zone", "منطقة رمادية"), ("stop", "&ge;2.67", "Rule in", "إثبات")])
+    + scale("NFS", "NFS", [("ok", "&lt;−1.455", "Rule out (&lt;0.12 if &ge;65)", "نفي (&lt;0.12 لمن &ge;65)"), ("mid", "−1.455–0.676", "Grey zone", "منطقة رمادية"), ("stop", "&gt;0.676", "Rule in", "إثبات")])
+    + scale("ELF", "ELF", [("ok", "&lt;7.7", "Low risk", "خطر منخفض"), ("mid", "7.7–9.8", "Grey zone", "منطقة رمادية"), ("stop", "&ge;9.8", "High risk", "خطر مرتفع")])
+    + scale("VCTE liver stiffness", "صلابة الكبد VCTE", [("ok", "&lt;8", "Low", "منخفض"), ("mid", "8–12", "Grey zone", "منطقة رمادية"), ("stop", "&ge;12", "High", "مرتفع"), ("dark", "&ge;15", "cACLD likely", "مرض متقدّم مرجّح")], "kPa")
+    + '<p class="lf-note">%s</p>' % b("Fast 3 hours before VCTE. A recent meal, high ALT, heart failure, biliary obstruction or heavy recent alcohol can falsely raise stiffness.", "صيام 3 ساعات قبل VCTE. الوجبة الحديثة وارتفاع ALT وقصور القلب وانسداد القنوات المرارية والكحول الكثير مؤخرًا قد ترفع الصلابة كذبًا."),
+    "FIB-4 rule out below 1.3, rule in 2.67 or more. NFS rule out below minus 1.455, rule in above 0.676. ELF low below 7.7, high 9.8 or more. VCTE below 8 kPa low, 8 to 12 grey zone, 12 or more high, 15 or more cACLD likely.")
+
+REF_FIGS["case-finding"] = fig(
+    "Who to test with FIB-4", "من يُفحص بـ FIB-4",
+    tiles([("drop", "Type 2 diabetes or prediabetes", "السكري من النوع الثاني أو مقدماته"),
+           ("weight", "Abdominal obesity plus one more metabolic risk factor", "السمنة البطنية مع عامل خطر أيضي آخر"),
+           ("flask", "Persistently raised ALT or AST", "ارتفاع مستمر في ALT أو AST"),
+           ("scan", "Steatosis found by chance on imaging", "تشحّم يُكتشف صدفة في التصوير"),
+           ("dna", "First-degree relative with MASLD cirrhosis", "قريب من الدرجة الأولى لديه تشمّع من MASLD"),
+           ("cup", "Moderate alcohol on top of metabolic risk", "كحول متوسط مع خطر أيضي")], "three")
+    + '<p class="lf-centre">%s%s</p>' % (ico("pulse", "big"), b("Target fibrosis, not fat: fibrosis stage predicts liver events and death. Build FIB-4 into lab reports to raise testing rates.", "الهدف هو التليّف لا الدهون: مرحلة التليّف تتنبأ بالمضاعفات والوفاة. وأدرج FIB-4 في تقارير المختبر لزيادة الفحص.")),
+    "Test with FIB-4: type 2 diabetes or prediabetes, abdominal obesity with another metabolic risk, raised ALT or AST, incidental steatosis, a first-degree relative with MASLD cirrhosis, moderate alcohol with metabolic risk. Fibrosis, not fat, predicts outcomes.")
+
+REF_FIGS["lifestyle"] = fig(
+    "Weight loss and liver histology", "خسارة الوزن ونسيج الكبد",
+    '<ul class="lf-bars pct">%s</ul>' % "".join([
+        pct_row("5% weight loss: NASH resolution", "خسارة 5%: زوال NASH", 58),
+        pct_row("&ge;10% weight loss: NASH resolution", "خسارة &ge;10%: زوال NASH", 90),
+        pct_row("&ge;10% weight loss: fibrosis regression", "خسارة &ge;10%: تراجع التليّف", 45)])
+    + '<p class="lf-note">%s</p>' % b("Prospective study of 293 patients with biopsy-proven NASH. Exercise lowers liver fat even without weight loss.", "دراسة استباقية على 293 مريضًا مصابًا بـ NASH مؤكدًا بالخزعة. والرياضة تقلل دهون الكبد حتى دون خسارة الوزن."),
+    "In 293 patients with biopsy-proven NASH: 5 percent weight loss gave NASH resolution in 58 percent; 10 percent or more gave NASH resolution in 90 percent and fibrosis regression in 45 percent.")
+
+REF_FIGS["cardiometabolic"] = fig(
+    "Treat the whole patient", "عالج المريض كاملًا",
+    tiles([("pulse", "Blood pressure", "ضغط الدم"), ("fat", "Lipid profile", "دهون الدم"),
+           ("drop", "HbA1c or fasting glucose", "HbA1c أو سكر الصيام"), ("flask", "Kidney function and urine albumin in diabetes", "وظائف الكلى وألبومين البول في السكري"),
+           ("nosmoke", "Smoking and sleep apnoea symptoms", "التدخين وأعراض انقطاع النفس النومي"), ("heart", "10-year cardiovascular risk score", "مؤشر الخطر القلبي لعشر سنوات")], "three")
+    + cols([("ok", "check", "Statins", "الستاتينات", [("Safe with raised enzymes and in compensated cirrhosis", "آمنة مع ارتفاع الإنزيمات وفي التشمّع المعاوَض"), ("Care in decompensated cirrhosis", "حذر في التشمّع غير المعاوَض")]),
+            ("ok", "pill", "Diabetes drugs", "أدوية السكري", [("GLP-1 RA and pioglitazone: improve histology", "منبّهات GLP-1 والبيوغليتازون: تحسّن النسيج"), ("SGLT2i: heart and kidney", "مثبطات SGLT2: القلب والكلى"), ("Metformin: safe, not a liver treatment", "الميتفورمين: آمن، لا يعالج الكبد")])]),
+    "Check blood pressure, lipids, HbA1c, kidney function and urine albumin, smoking, sleep apnoea and 10-year cardiovascular risk. Statins are safe with raised enzymes and in compensated cirrhosis. GLP-1 receptor agonists and pioglitazone improve histology; SGLT2 inhibitors protect heart and kidney.")
+
+REF_FIGS["surgery"] = fig(
+    "Bariatric surgery: the liver checklist", "جراحة السمنة: قائمة الكبد",
+    cols([("mid", "scan", "Before", "قبل",
+           [("Stage fibrosis first", "حدّد مرحلة التليّف أولًا"), ("Cirrhosis likely: assess portal hypertension (Baveno VIII)", "تشمّع مرجّح: قيّم ضغط الوريد البابي (Baveno VIII)"),
+            ("Compensated cirrhosis: sleeve often preferred", "تشمّع معاوَض: يُفضّل غالبًا التكميم")]),
+          ("ok", "calendar", "After", "بعد",
+           [("No alcohol", "لا كحول"), ("Very fast weight loss: watch liver function in the first months", "خسارة وزن سريعة جدًا: راقب وظائف الكبد في الأشهر الأولى"),
+            ("Keep up fibrosis follow-up", "استمر في متابعة التليّف")])]),
+    "Before surgery, stage fibrosis, assess portal hypertension if cirrhosis is likely, and sleeve is often preferred in compensated cirrhosis. After surgery, no alcohol, watch liver function during very fast weight loss, and keep up fibrosis follow-up.")
+
+REF_FIGS["follow-up"] = fig(
+    "Where the patient belongs", "أين يُتابَع المريض",
+    cols([("ok", "check", "Primary care", "الرعاية الأولية",
+           [("Low-risk results", "نتائج منخفضة الخطر"), ("Every visit: weight, waist, BP, diabetes and lipids, alcohol, smoking, new medicines", "كل زيارة: الوزن والخصر والضغط والسكري والدهون والكحول والتدخين والأدوية الجديدة")]),
+          ("mid", "arrow", "Refer to hepatology", "الإحالة إلى طبيب الكبد",
+           [("LSM &ge;12 kPa or ELF &ge;9.8", "الصلابة &ge;12 أو ELF &ge;9.8"), ("FIB-4 &ge;2.67 with no second test", "FIB-4 &ge;2.67 دون فحص ثانٍ"),
+            ("Signs of cirrhosis, doubt about the diagnosis, MASH drug candidate, ALT &gt;3× normal", "علامات تشمّع، أو شك في التشخيص، أو مرشّح لعلاج MASH، أو ALT &gt;3 أضعاف")]),
+          ("stop", "alert", "Same-day care", "رعاية في اليوم نفسه",
+           [("Jaundice", "اليرقان"), ("Confusion", "التشوّش"), ("Vomiting blood or black stools", "تقيؤ الدم أو البراز الأسود"), ("Rapid abdominal swelling", "انتفاخ البطن السريع")])]),
+    "Primary care for low-risk results with checks every visit. Refer to hepatology for LSM 12 kPa or more, ELF 9.8 or more, FIB-4 2.67 or more without a second test, signs of cirrhosis, diagnostic doubt, MASH drug candidates or ALT over 3 times normal. Same-day care for jaundice, confusion, GI bleeding or rapid abdominal swelling.")

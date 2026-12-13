@@ -1376,3 +1376,36 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 .lf-tiles.three { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 640px) { .lf-tiles.three { grid-template-columns: repeat(2, 1fr); } }
 .lf-tiles + .lf-centre { margin: 12px 0 0; }
+/* cut-off scales (doctors' pages) */
+.lf-scale { margin: 0 0 14px; }
+.lf-scale-h { margin: 0 0 6px; font-weight: 700; font-size: 0.92rem; }
+.lf-scale-h small { color: var(--muted); font-weight: 600; }
+.lf-scale ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.lf-scale ol.n3 { grid-template-columns: repeat(3, 1fr); }
+.lf-scale ol.n4 { grid-template-columns: repeat(4, 1fr); }
+.lf-scale li { display: flex; flex-direction: column; gap: 3px; padding: 0 0 8px; background: var(--lf-bg); font-size: 0.82rem; line-height: 1.35; }
+.lf-scale li:first-child { border-radius: 8px 0 0 8px; } .lf-scale li:last-child { border-radius: 0 8px 8px 0; }
+[dir="rtl"] .lf-scale li:first-child { border-radius: 0 8px 8px 0; } [dir="rtl"] .lf-scale li:last-child { border-radius: 8px 0 0 8px; }
+.lf-scale li b { display: block; padding: 5px 8px; background: var(--lf-c); color: #fff; font-size: 0.9rem; }
+.lf-scale li:first-child b { border-radius: 8px 0 0 0; } .lf-scale li:last-child b { border-radius: 0 8px 0 0; }
+[dir="rtl"] .lf-scale li:first-child b { border-radius: 0 8px 0 0; } [dir="rtl"] .lf-scale li:last-child b { border-radius: 8px 0 0 0; }
+.lf-scale li > span { padding: 0 8px; }
+.lf-scale li.ok { --lf-c: var(--lf-ok); --lf-bg: var(--ok-tint); }
+.lf-scale li.mid { --lf-c: var(--lf-mid); --lf-bg: var(--amber-tint); }
+.lf-scale li.stop { --lf-c: var(--lf-stop); --lf-bg: var(--danger-tint); }
+.lf-scale li.dark { --lf-c: #6B2A27; --lf-bg: var(--danger-tint); }
+:root[data-theme="dark"] .lf-scale li b { color: #0B1622; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lf-scale li b { color: #0B1622; } }
+:root[data-theme="dark"] .lf-scale li.dark { --lf-c: #F7B2AD; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lf-scale li.dark { --lf-c: #F7B2AD; } }
+@media (max-width: 560px) { .lf-scale ol.n3, .lf-scale ol.n4 { grid-template-columns: 1fr; } .lf-scale li, .lf-scale li b, [dir="rtl"] .lf-scale li, [dir="rtl"] .lf-scale li b { border-radius: 6px !important; } }
+.lf-down { margin: -6px 0 6px; text-align: center; color: var(--muted); }
+.lf-down .lf-ico { transform: rotate(90deg); }
+.lf-bars.pct li { grid-template-columns: minmax(160px, 44%) 1fr 52px; }
+.lf-bars.pct .lf-track b { background: var(--lf-ok); }
+.lf-w45 { width: 45%; } .lf-w55 { width: 55%; } .lf-w90 { width: 90%; }
+.mod-body .lf { margin: 1.6em 0; }
+.mod-body .lf, .mod-body .lf * { font-family: var(--sans); }
+html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: var(--sans-ar); }
+.lf-scale li.mid b { color: #0E2238; }
+.lf-bars + .lf-note { margin-top: 14px; }

@@ -397,6 +397,8 @@ def ref_page(pg):
             'For the evidence, graded recommendations, a case and self-test questions, read <a href="../modules/%s.html">Module %d: %s</a>.' % (ms, m["number"], esc(m["title"]["en"])),
             'للاطلاع على الأدلة والتوصيات المصنّفة وحالة سريرية وأسئلة للتقييم الذاتي، اقرأ <a href="../modules/%s.html">الوحدة %d: %s</a>.' % (ms, m["number"], esc(m["title"]["ar"]))))
     out.append("</section>")
+    if pg["slug"] in FG.REF_FIGS:  # drawn infographic, see content/figures.py
+        out.append(FG.REF_FIGS[pg["slug"]])
     for n, sec in enumerate(pg["sections"], 1):
         out.append('<h2 id="s%d"><span class="num">%d</span>%s</h2>' % (n, n, pair(sec["h"])))
         for p in sec.get("p", []):
