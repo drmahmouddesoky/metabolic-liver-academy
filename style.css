@@ -1447,3 +1447,37 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf-step.stop { background: var(--danger-tint); }
 .lf-step.stop .lf-ico { color: var(--danger); }
 .lf-flow + .lf-centre { margin: 12px 0 0; }
+
+/* Meet the Expert: coloured specialty cards */
+.expert-card.is-upcoming[class*="exc-"] { border-style: solid; border-top: 5px solid var(--exc); }
+.expert-card.is-upcoming[class*="exc-"] .ex-photo { background: var(--exc-tint); color: var(--exc); }
+.expert-card.is-upcoming[class*="exc-"] .ex-photo svg { width: 58%; height: 58%; }
+.expert-card.is-upcoming[class*="exc-"] .soon-badge { background: var(--exc-tint); color: var(--exc); }
+.expert-card.is-upcoming[class*="exc-"] .ex-name { color: var(--exc); }
+.ex-bio { font-size: 0.9rem; line-height: 1.5; color: var(--ink); margin-top: 6px; }
+.exc-hepatology { --exc: #0F5FA8; --exc-tint: #E3EEF8; }
+.exc-obesity { --exc: #B5541C; --exc-tint: #FCEDE3; }
+.exc-endocrinology { --exc: #6A4BA8; --exc-tint: #EFE9F7; }
+.exc-cardiometabolic { --exc: #B03A35; --exc-tint: #F8E9E7; }
+.exc-nutrition { --exc: #2E7D61; --exc-tint: #E2F2EB; }
+.exc-pharmacy { --exc: #0B7C7C; --exc-tint: #DFF3F2; }
+.exc-primary-care { --exc: #8A6410; --exc-tint: #FBF1D9; }
+.exc-research { --exc: #3949AB; --exc-tint: #E6E8F7; }
+:root[data-theme="dark"] .exc-hepatology { --exc: #6CB4F0; --exc-tint: #142B44; }
+:root[data-theme="dark"] .exc-obesity { --exc: #F2A574; --exc-tint: #33231A; }
+:root[data-theme="dark"] .exc-endocrinology { --exc: #B9A1E8; --exc-tint: #261F38; }
+:root[data-theme="dark"] .exc-cardiometabolic { --exc: #F0908A; --exc-tint: #3A1F1E; }
+:root[data-theme="dark"] .exc-nutrition { --exc: #6FCFA5; --exc-tint: #173229; }
+:root[data-theme="dark"] .exc-pharmacy { --exc: #6FD3D0; --exc-tint: #12302F; }
+:root[data-theme="dark"] .exc-primary-care { --exc: #E8C46A; --exc-tint: #33291A; }
+:root[data-theme="dark"] .exc-research { --exc: #A3ADEF; --exc-tint: #1D2240; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .exc-hepatology { --exc: #6CB4F0; --exc-tint: #142B44; }
+  :root:not([data-theme="light"]) .exc-obesity { --exc: #F2A574; --exc-tint: #33231A; }
+  :root:not([data-theme="light"]) .exc-endocrinology { --exc: #B9A1E8; --exc-tint: #261F38; }
+  :root:not([data-theme="light"]) .exc-cardiometabolic { --exc: #F0908A; --exc-tint: #3A1F1E; }
+  :root:not([data-theme="light"]) .exc-nutrition { --exc: #6FCFA5; --exc-tint: #173229; }
+  :root:not([data-theme="light"]) .exc-pharmacy { --exc: #6FD3D0; --exc-tint: #12302F; }
+  :root:not([data-theme="light"]) .exc-primary-care { --exc: #E8C46A; --exc-tint: #33291A; }
+  :root:not([data-theme="light"]) .exc-research { --exc: #A3ADEF; --exc-tint: #1D2240; }
+}
