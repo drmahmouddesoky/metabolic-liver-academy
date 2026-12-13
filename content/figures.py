@@ -633,3 +633,28 @@ MOD_FIGS[("cirrhosis-care", "pain")] = fig(
            [("NSAIDs: ibuprofen, diclofenac, naproxen", "مضادات الالتهاب: إيبوبروفين، ديكلوفيناك، نابروكسين"), ("Kidney injury, hepatorenal syndrome, GI bleeding", "إصابة الكلى، والمتلازمة الكبدية الكلوية، والنزيف الهضمي")])])
     + '<p class="lf-note">%s</p>' % b("Ask about over-the-counter anti-inflammatory drugs at every visit.", "اسأل عن مضادات الالتهاب التي تُشترى دون وصفة في كل زيارة."),
     "First choice paracetamol, 2 to 3 grams a day long term. Use opioids at low doses with a laxative; gabapentin or pregabalin for nerve pain. Avoid NSAIDs because of kidney injury, hepatorenal syndrome and bleeding.")
+
+
+# Lipids Module 1 is English-only (the Arabic page shows it in English too), so its figures are English on both.
+def _e(x):
+    return (x, x)
+
+
+MOD_FIGS[("lipids-language", "particle")] = fig(
+    *_e("From the gut and the liver to the artery wall"),
+    flow([("bowl", *_e("Chylomicron"), *_e("Gut, apoB-48. Too large for the artery wall; very high: pancreatitis"), "mid"),
+          ("liver", *_e("VLDL"), *_e("Liver, apoB-100. Triglyceride-rich"), ""),
+          ("arrow", *_e("IDL"), *_e("apoB-100, apoE"), ""),
+          ("alert", *_e("LDL"), *_e("apoB-100. The main driver of atherosclerosis"), "stop")])
+    + '<p class="lf-centre">%s%s</p>' % (ico("heart", "big heart"), b(*_e("Particles smaller than about 70 nm (remnants, IDL, LDL, Lp(a)) can cross the endothelium and be trapped. One apoB per particle, so apoB counts them."))),
+    "Chylomicrons from the gut carry apoB-48 and are too large for the artery wall but cause pancreatitis when very high. The liver makes VLDL with apoB-100, which becomes IDL and then LDL, the main driver of atherosclerosis. Particles under about 70 nm can be trapped in the artery wall.")
+
+MOD_FIGS[("lipids-language", "report")] = fig(
+    *_e("Reading a lipid report: the rules"),
+    tiles([("flask", *_e("Cholesterol: mmol/L &times; 38.67 = mg/dL")),
+           ("flask", *_e("Triglycerides: mmol/L &times; 88.6 = mg/dL")),
+           ("fat", *_e("Non-HDL-C = total cholesterol &minus; HDL-C")),
+           ("pulse", *_e("Friedewald LDL-C = TC &minus; HDL-C &minus; TG/5 (mg/dL)")),
+           ("alert", *_e("TG &gt;400 mg/dL: use non-HDL-C, apoB or direct LDL-C")),
+           ("dna", *_e("Lp(a): measure at least once in adult life"))], "three"),
+    "Cholesterol in mmol/L times 38.67 gives mg/dL; triglycerides times 88.6. Non-HDL-C is total cholesterol minus HDL-C. Friedewald LDL-C is total cholesterol minus HDL-C minus triglycerides over 5. Above 400 mg/dL triglycerides use non-HDL-C, apoB or direct LDL-C. Measure Lp(a) at least once.")

@@ -1444,3 +1444,6 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lf-stairs .s1 { background: #8FC3EE; } :root:not([data-theme="light"]) .lf-stairs .s2 { background: #6CB4F0; } }
 .fig + .lf, .lf + .fig { margin-top: 1.4em; }
 .lf-stairs + .lf-note { margin-top: 14px; }
+.lf-step.stop { background: var(--danger-tint); }
+.lf-step.stop .lf-ico { color: var(--danger); }
+.lf-flow + .lf-centre { margin: 12px 0 0; }
