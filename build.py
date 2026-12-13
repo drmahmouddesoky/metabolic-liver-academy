@@ -132,10 +132,16 @@ def read_min(it, lang):
     return max(1, round(words / (200 if lang == "en" else 150)))
 
 
-def share_btn(href, title_en, title_ar):
-    return ('<button type="button" class="share-btn" data-share="%s" data-title-en="%s" data-title-ar="%s">'
+def share_btn(href, title_en, title_ar, text_en="", text_ar="", card=""):
+    """Share button. The shared message is the question, its short answer, then the link.
+    card: the question's slug, when it has a picture (images/cards/<slug>-<lang>.jpg)."""
+    if card and not os.path.exists(os.path.join(ROOT, "images/cards/%s-en.jpg" % card)):
+        card = ""
+    return ('<button type="button" class="share-btn" data-share="%s" data-title-en="%s" data-title-ar="%s"'
+            ' data-text-en="%s" data-text-ar="%s"%s>'
             '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>'
-            '%s</button>') % (href, H.escape(title_en), H.escape(title_ar), bi("Share", "مشاركة"))
+            '%s</button>') % (href, H.escape(title_en), H.escape(title_ar), H.escape(text_en), H.escape(text_ar),
+                                       ' data-card="%s"' % card if card else "", bi("Share", "مشاركة"))
 
 
 def learn_pic(pic):
@@ -174,7 +180,7 @@ def learn_page(it):
     out.append('<div class="shortbox"><p class="small"><strong>%s</strong></p><p>%s</p></div>'
                % (bi("In short", "باختصار"), bi(esc(it["short"]["en"]), esc(it["short"]["ar"]))))
     out.append('<p class="qmeta small muted">%s %s</p>' % (bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),
-               share_btn("%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"])))
+               share_btn("%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"], it["short"]["en"], it["short"]["ar"], it["slug"])))
     for en, ar in zip(it["body"]["en"], it["body"]["ar"]):
         out.append("<p>%s</p>" % bi(esc(en), esc(ar)))
     if it.get("bullets"):
@@ -251,7 +257,7 @@ def learn_index():
                        % (it["slug"], bi(esc(name["en"]), esc(name["ar"])), bi(esc(it["q"]["en"]), esc(it["q"]["ar"])),
                           bi(esc(it["short"]["en"]), esc(it["short"]["ar"])),
                           bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),
-                          share_btn("learn/%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"])))
+                          share_btn("learn/%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"], it["short"]["en"], it["short"]["ar"], it["slug"])))
         out.append("</div></section>")
     out.append("</div>")
     out.append('<div class="panel mt-32"><h2 class="h-small">%s</h2><p class="muted small">%s</p><ul class="plain" lang="en" dir="ltr">'

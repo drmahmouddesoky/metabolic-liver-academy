@@ -716,8 +716,9 @@ html[dir="rtl"] .qcard-foot { padding: 8px 18px 10px 12px; }
 .share-btn:hover { background: var(--pine-tint); }
 .share-btn svg { width: 15px; height: 15px; }
 .qmeta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; }
-.share-pop { position: absolute; z-index: 15; inset-inline-end: 8px; top: calc(100% + 4px); display: flex; flex-direction: column; min-width: 160px; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(14, 34, 56, .15); padding: 6px; }
-.qmeta .share-pop { inset-inline-end: auto; inset-inline-start: 0; }
+.share-pop { position: fixed; z-index: 60; top: 0; left: 0; display: flex; flex-direction: column; width: 230px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(14, 34, 56, .18); padding: 6px; }
+.share-note { margin: 4px 10px 2px; font-size: 0.82rem; color: var(--pine); }
+.share-note:empty { display: none; }
 .share-pop a, .share-pop button { font: inherit; font-size: 0.92rem; text-align: start; padding: 8px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; background: none; border: 0; cursor: pointer; }
 .share-pop a:hover, .share-pop button:hover { background: var(--pine-tint); }
 

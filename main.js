@@ -95,38 +95,157 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Share buttons (Q&A cards and pages) ----------
-     Every share button offers the same four choices: WhatsApp, LinkedIn,
-     X and Instagram. Instagram has no web link for sharing a page, so on a
-     phone it opens the phone's own share sheet (where the Instagram app is);
-     on a computer it copies the link and opens Instagram's messages. */
+     The message shared is the question, its short answer, then the link.
+     The menu floats above the page (fixed position), so cards below can
+     never cover it; it opens upwards when there is no room underneath.
+     Facebook and LinkedIn do not accept ready-made text, so for them the
+     message is copied first and the person pastes it into the post.
+     "Share as picture" sends the question's picture card (made by
+     scripts/make_question_cards.js) through the phone's share sheet; on a
+     computer it saves the picture and copies the text. Instagram does the
+     same, since Instagram posts need a picture. "More apps" (phones and some browsers) opens the
+     device's own share sheet with every app installed. */
+  function closeShare(back) {
+    var old = document.querySelector('.share-pop');
+    if (!old) return null;
+    old.remove();
+    if (back && old._for) old._for.focus();
+    return old;
+  }
+  function placeShare(pop) {
+    var r = pop._for.getBoundingClientRect(), gap = 6, edge = 8;
+    var w = pop.offsetWidth, h = pop.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var left = html.dir === 'rtl' ? r.left : r.right - w;
+    left = Math.max(edge, Math.min(left, vw - w - edge));
+    var top = r.bottom + gap;
+    if (top + h > vh - edge) top = r.top - gap - h >= edge ? r.top - gap - h : Math.max(edge, vh - h - edge);
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, fail) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { /* not allowed */ }
+      ta.remove();
+      if (done) ok(); else fail();
+    });
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.share-btn');
-    if (!b) return;
+    if (!b) {
+      var open = document.querySelector('.share-pop');
+      if (open && !open.contains(e.target)) closeShare(false);
+      return;
+    }
     e.preventDefault();
+    var old = closeShare(false);
+    if (old && old._for === b) return;
     var url = new URL(b.getAttribute('data-share'), location.href).href;
     var title = b.getAttribute('data-title-' + html.lang) || document.title;
-    var old = document.querySelector('.share-pop');
-    if (old) { old.remove(); if (old._for === b) return; }
-    var u = encodeURIComponent(url), tt = encodeURIComponent(title);
+    var answer = b.getAttribute('data-text-' + html.lang) || '';
+    var lead = answer ? title + '\n\n' + answer : title;
+    var message = lead + '\n\n' + t('Read more: ', 'اقرأ المزيد: ') + url;
+    var slug = b.getAttribute('data-card');
+    var card = slug ? '/images/cards/' + slug + '-' + html.lang + '.jpg' : '';
+    var u = encodeURIComponent(url), L = encodeURIComponent(lead), M = encodeURIComponent(message);
+    var items = [
+      ['WhatsApp', 'واتساب', 'https://wa.me/?text=' + M],
+      ['Telegram', 'تيليجرام', 'https://t.me/share/url?url=' + u + '&text=' + L],
+      ['Facebook', 'فيسبوك', 'https://www.facebook.com/sharer/sharer.php?u=' + u, 'paste'],
+      ['LinkedIn', 'لينكدإن', 'https://www.linkedin.com/sharing/share-offsite/?url=' + u, 'paste'],
+      ['X', 'X', 'https://x.com/intent/post?text=' + L + '&url=' + u],
+      ['Email', 'البريد الإلكتروني', 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + M]
+    ];
     var pop = document.createElement('div');
     pop.className = 'share-pop';
+    pop.setAttribute('role', 'menu');
+    pop.setAttribute('aria-label', t('Share', 'مشاركة'));
     pop._for = b;
-    pop.innerHTML =
-      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + tt + '%20' + u + '">' + t('WhatsApp', 'واتساب') + '</a>' +
-      '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + u + '">' + t('LinkedIn', 'لينكدإن') + '</a>' +
-      '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + tt + '&url=' + u + '">X</a>' +
-      '<button type="button" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>';
-    b.insertAdjacentElement('afterend', pop);
-    pop.querySelector('.share-ig').addEventListener('click', function () {
-      var btn = this;
-      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (phone && navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); return; }
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
-        btn.textContent = t('Link copied: paste it in Instagram', 'تم نسخ الرابط: الصقه في إنستغرام');
-        window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
-      }, function () { window.prompt(t('Copy this link, then paste it in Instagram', 'انسخ هذا الرابط ثم الصقه في إنستغرام'), url); });
+    pop.innerHTML = items.map(function (it) {
+      var mail = it[2].indexOf('mailto:') === 0;
+      return '<a role="menuitem" href="' + it[2] + '"' + (mail ? '' : ' target="_blank" rel="noopener"') +
+        (it[3] ? ' data-paste' : '') + '>' + t(it[0], it[1]) + '</a>';
+    }).join('') +
+      (card ? '<button type="button" role="menuitem" class="share-pic">' + t('Share as picture', 'مشاركة كصورة') + '</button>' : '') +
+      '<button type="button" role="menuitem" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>' +
+      '<button type="button" role="menuitem" class="share-copy">' + t('Copy question and answer', 'نسخ السؤال والإجابة') + '</button>' +
+      (navigator.share ? '<button type="button" role="menuitem" class="share-more">' + t('More apps…', 'تطبيقات أخرى…') + '</button>' : '') +
+      '<p class="share-note" aria-live="polite"></p>';
+    document.body.appendChild(pop);
+    placeShare(pop);
+    var note = pop.querySelector('.share-note');
+    function say(msg) { note.textContent = msg; placeShare(pop); }
+    pop.querySelectorAll('[data-paste]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        copyText(message).then(function () {
+          say(t('The question and answer are copied: paste them into your post.', 'تم نسخ السؤال والإجابة: الصقهما في منشورك.'));
+        }, function () {});
+      });
     });
+    pop.querySelector('.share-copy').addEventListener('click', function () {
+      copyText(message).then(function () { say(t('Copied. You can paste it anywhere.', 'تم النسخ. يمكنك لصقه في أي مكان.')); },
+        function () { window.prompt(t('Copy this text', 'انسخ هذا النص'), message); });
+    });
+    /* The picture is fetched as soon as the menu opens, so that a tap can
+       hand it to the phone's share sheet at once (phones refuse to share
+       if there is a wait between the tap and the share). */
+    var picFile = null;
+    if (card && window.File && window.fetch) {
+      fetch(card).then(function (r) { return r.ok ? r.blob() : null; }).then(function (bl) {
+        if (bl) picFile = new File([bl], slug + '.jpg', { type: 'image/jpeg' });
+      }).catch(function () {});
+    }
+    function savePic() {
+      var a = document.createElement('a');
+      a.href = card; a.download = slug + '.jpg';
+      pop.appendChild(a); a.click(); a.remove(); // inside the menu, so the click does not close it
+    }
+    /* Shares the picture through the phone's share sheet; returns false where
+       the device cannot share files (most computers). */
+    function sharePic() {
+      if (!picFile || !navigator.canShare || !navigator.canShare({ files: [picFile] })) return false;
+      navigator.share({ files: [picFile], text: message }).catch(function () {});
+      return true;
+    }
+    var pic = pop.querySelector('.share-pic');
+    if (pic) pic.addEventListener('click', function () {
+      if (sharePic()) return;
+      savePic();
+      copyText(message).then(function () {
+        say(t('Picture saved, and the text is copied: post the picture and paste the text with it.',
+              'تم حفظ الصورة ونسخ النص: انشر الصورة والصق النص معها.'));
+      }, function () { say(t('Picture saved. You can post it anywhere.', 'تم حفظ الصورة. يمكنك نشرها في أي مكان.')); });
+    });
+    pop.querySelector('.share-ig').addEventListener('click', function () {
+      if (card && sharePic()) return;
+      var phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      if (!card && phone && navigator.share) { navigator.share({ title: title, text: lead, url: url }).catch(function () {}); return; }
+      if (card) savePic();
+      copyText(message).then(function () {
+        say(card ? t('Picture saved and text copied: post the picture on Instagram and paste the text as the caption.',
+                     'تم حفظ الصورة ونسخ النص: انشر الصورة على إنستغرام والصق النص كتعليق.')
+                 : t('Copied: paste it in Instagram.', 'تم النسخ: الصقه في إنستغرام.'));
+        window.open('https://www.instagram.com/', '_blank', 'noopener');
+      }, function () { window.prompt(t('Copy this text, then paste it in Instagram', 'انسخ هذا النص ثم الصقه في إنستغرام'), message); });
+    });
+    var more = pop.querySelector('.share-more');
+    if (more) more.addEventListener('click', function () {
+      navigator.share({ title: title, text: lead, url: url }).catch(function () {});
+    });
+    pop.querySelector('[role="menuitem"]').focus({ preventScroll: true });
   });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeShare(true);
+  });
+  window.addEventListener('resize', function () { closeShare(false); });
+  window.addEventListener('scroll', function () {
+    var pop = document.querySelector('.share-pop');
+    if (pop) placeShare(pop);
+  }, { passive: true });
 
   /* ---------- Mailing list (beehiiv) ----------
      Paste the link of your beehiiv subscribe page between the quotes,
