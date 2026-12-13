@@ -28,6 +28,7 @@ SITE = "https://metabolicliveracademy.org/"
 SECURITY_TXT_EXPIRES = "2027-11-01T00:00:00.000Z"
 sys.path.insert(0, os.path.join(ROOT, "content"))
 import learn as L  # noqa: E402
+import figures as FG  # noqa: E402  (drawn infographics for patient pages)
 import ref as R  # noqa: E402
 import modules as M  # noqa: E402
 import gi_modules as G  # noqa: E402  GI & Microbiome series
@@ -204,6 +205,8 @@ def learn_page(it):
                % (bi("In short", "باختصار"), bi(esc(it["short"]["en"]), esc(it["short"]["ar"]))))
     out.append('<p class="qmeta small muted">%s %s</p>' % (bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),
                share_btn("%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"], it["short"]["en"], it["short"]["ar"], it["slug"])))
+    if it["slug"] in FG.FIGS:  # drawn infographic, see content/figures.py
+        out.append(FG.FIGS[it["slug"]])
     for en, ar in zip(it["body"]["en"], it["body"]["ar"]):
         out.append("<p>%s</p>" % bi(esc(en), esc(ar)))
     if it.get("bullets"):

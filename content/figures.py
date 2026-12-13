@@ -1,0 +1,259 @@
+# -*- coding: utf-8 -*-
+"""Drawn infographics for the patient question pages (learn/<slug>.html).
+
+Each entry in FIGS is the HTML of one figure, shown under the "In short" box.
+Every figure only repeats facts already written on its page in content/learn.py:
+when a page's facts change, change its figure too. Text is bilingual
+(data-lang spans); shapes are inline SVG or CSS, styled in style.css under
+"Patient page infographics". No inline styles: the site's security policy
+forbids them.
+"""
+
+ICONS = {
+    "person": '<circle cx="12" cy="6.5" r="3.5"/><path d="M5 21c0-4.5 3.2-7.5 7-7.5s7 3 7 7.5z"/>',
+    "weight": '<path d="M6.5 8h11l2.5 12H4z"/><path d="M9.5 8a2.5 2.5 0 0 1 5 0"/>',
+    "drop": '<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
+    "pulse": '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    "fat": '<circle cx="12" cy="12" r="7.5"/><path d="M8.5 12h7"/>',
+    "cup": '<path d="M7 5h10l-1.5 15h-7z"/><path d="M12 5l2.5-3"/><path d="M7.5 10h9"/>',
+    "couch": '<path d="M4 11v6h16v-6"/><path d="M6 11V8h12v3"/><path d="M4 17v2M20 17v2"/>',
+    "dna": '<path d="M8 3c0 6 8 6 8 12s-8 3-8 6"/><path d="M16 3c0 6-8 6-8 12s8 3 8 6"/><path d="M9.5 7h5M9.5 17h5"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    "alert": '<path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v5M12 18v.01"/>',
+    "cross": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "flask": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
+    "scan": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M6 12c1.5-3 3-3 4.5 0s3 3 4.5 0 3-3 3-3"/>',
+    "needle": '<path d="M14 4l6 6"/><path d="M17 7l-9 9-3 1 1-3 9-9"/><path d="M4 20l2-2"/>',
+    "pill": '<rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9v6"/>',
+    "leaf": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1C9.5 14.4 12 13 13 12"/>',
+    "heart": '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "nosmoke": '<path d="M3 14h13v3H3zM18.5 14v3"/><path d="M4 4l16 16"/>',
+    "walk": '<circle cx="13" cy="4" r="2"/><path d="M9 22l2-7 3 3v4M7 12l3-4 4 1 3 3M10 8l-1 6"/>',
+    "liver": '<path d="M2.5 9.5C2.5 6 6 4 11 4c5.5 0 10.5 1 10.5 4.2 0 3-3.4 5-7.2 6.8C11.5 16.3 9.6 19 7 19c-3 0-4.5-4.3-4.5-9.5z"/><path d="M12 4.5c-.6 2.6-.4 5.3 1 7.6"/>',
+    "herb": '<path d="M12 21V9"/><path d="M12 13c-4 0-6-3-6-6 4 0 6 2 6 6zM12 11c0-4 2-7 6-7 0 4-2 7-6 7z"/>',
+    "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+    "bread": '<path d="M5 10a4 4 0 0 1 2-7h10a4 4 0 0 1 2 7v10H5z"/>',
+    "tea": '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 3v2M12 3v2"/>',
+    "bowl": '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 21h8"/>',
+    "falafel": '<circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="12" cy="7" r="3"/>',
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+}
+
+
+def ico(name, cls=""):
+    return ('<svg class="lf-ico%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % (" " + cls if cls else "", ICONS[name]))
+
+
+def b(en, ar):
+    return '<span data-lang="en">%s</span><span data-lang="ar">%s</span>' % (en, ar)
+
+
+def fig(title_en, title_ar, inner, label_en, cls=""):
+    """One figure. label_en describes it for screen readers (English pages)."""
+    return ('<figure class="lf%s" role="img" aria-label="%s"><figcaption class="lf-title">%s</figcaption>%s</figure>'
+            % (" " + cls if cls else "", label_en, b(title_en, title_ar), inner))
+
+
+def people(n_on, en, ar, tone=""):
+    dots = "".join('<svg class="lf-p%s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 21c0-4.5 3.2-7.5 7-7.5s7 3 7 7.5z"/></svg>'
+                   % (" on" if i < n_on else "") for i in range(10))
+    return '<div class="lf-prow%s"><div class="lf-dots">%s</div><p>%s</p></div>' % (" " + tone if tone else "", dots, b(en, ar))
+
+
+def tiles(items, cls=""):
+    return '<ul class="lf-tiles%s">%s</ul>' % (" " + cls if cls else "", "".join(
+        '<li>%s<span>%s</span></li>' % (ico(i), b(en, ar)) for i, en, ar in items))
+
+
+def cols(columns):
+    """Traffic-light columns: (tone, icon, head_en, head_ar, [(en, ar), ...])."""
+    out = []
+    for tone, icon, hen, har, rows in columns:
+        out.append('<div class="lf-col %s"><p class="lf-colh">%s%s</p><ul>%s</ul></div>' % (
+            tone, ico(icon), b(hen, har), "".join("<li>%s</li>" % b(en, ar) for en, ar in rows)))
+    return '<div class="lf-cols n%d">%s</div>' % (len(columns), "".join(out))
+
+
+def flow(steps):
+    """Steps joined by arrows: (icon, head_en, head_ar, sub_en, sub_ar, tone)."""
+    out = []
+    for k, (icon, hen, har, sen, sar, tone) in enumerate(steps):
+        if k:
+            out.append('<li class="lf-arr" aria-hidden="true">%s</li>' % ico("arrow"))
+        out.append('<li class="lf-step %s">%s<strong>%s</strong><small>%s</small></li>' % (tone, ico(icon), b(hen, har), b(sen, sar)))
+    return '<ol class="lf-flow">%s</ol>' % "".join(out)
+
+
+FIGS = {}
+
+FIGS["how-common"] = fig(
+    "How many people have fatty liver?", "كم عدد المصابين بالكبد الدهني؟",
+    people(3, "<strong>About 1 in 3</strong> adults worldwide", "<strong>نحو 1 من كل 3</strong> بالغين حول العالم")
+    + people(4, "<strong>About 4 in 10</strong> people in the Middle East and North Africa", "<strong>نحو 4 من كل 10</strong> في الشرق الأوسط وشمال أفريقيا", "mid")
+    + people(7, "<strong>About 7 in 10</strong> people with type 2 diabetes", "<strong>نحو 7 من كل 10</strong> من مرضى السكري من النوع الثاني", "high"),
+    "About 1 in 3 adults worldwide, about 4 in 10 in the Middle East and North Africa, and about 7 in 10 people with type 2 diabetes have fatty liver.")
+
+FIGS["what-causes-it"] = fig(
+    "What raises the risk", "ما الذي يرفع الخطر",
+    '<p class="lf-centre">%s%s</p>' % (ico("liver", "big"), b("Insulin resistance: the liver stores the extra sugar and fat as fat", "مقاومة الإنسولين: يخزّن الكبد السكر والدهون الزائدة على شكل دهون"))
+    + tiles([("weight", "Extra weight, especially around the waist", "الوزن الزائد، خاصة حول الخصر"),
+             ("drop", "Type 2 diabetes or prediabetes", "السكري من النوع الثاني أو مقدّمات السكري"),
+             ("pulse", "High blood pressure", "ارتفاع ضغط الدم"),
+             ("fat", "High triglycerides or low HDL cholesterol", "ارتفاع الدهون الثلاثية أو انخفاض الكوليسترول النافع"),
+             ("cup", "Sugary drinks and processed foods", "المشروبات السكرية والأطعمة المصنّعة"),
+             ("couch", "Little physical activity", "قلة النشاط البدني"),
+             ("dna", "Genes: it can run in families", "الجينات: قد يتكرر في العائلة")]),
+    "Insulin resistance is the main cause. Risk factors: extra weight around the waist, type 2 diabetes or prediabetes, high blood pressure, high triglycerides or low HDL cholesterol, sugary drinks and processed foods, little physical activity, and genes.")
+
+FIGS["symptoms"] = fig(
+    "Symptoms: usually none", "الأعراض: غالبًا لا توجد",
+    cols([("ok", "check", "Most people", "معظم الناس",
+           [("Feel completely well, even when there is scarring", "يشعرون بأنهم بخير تمامًا، حتى مع وجود تليّف"),
+            ("Some notice tiredness or a dull ache under the right ribs", "يلاحظ بعضهم تعبًا أو ألمًا خفيفًا تحت الأضلاع اليمنى"),
+            ("So people at risk should be checked, not wait for symptoms", "لذلك يجب فحص المعرّضين للخطر، لا انتظار الأعراض")]),
+          ("stop", "alert", "Get urgent care for", "اطلب الرعاية العاجلة عند",
+           [("Vomiting blood or black stools", "تقيؤ الدم أو البراز الأسود"),
+            ("Yellow eyes", "اصفرار العينين"),
+            ("Confusion", "الارتباك"),
+            ("A fast-swelling belly", "انتفاخ البطن السريع")])]),
+    "Most people with fatty liver have no symptoms, even with scarring. Get urgent care for vomiting blood, black stools, yellow eyes, confusion or a fast-swelling belly.")
+
+FIGS["what-is-fib4"] = fig(
+    "How FIB-4 works", "كيف يعمل مؤشر FIB-4",
+    flow([("flask", "Age + 3 blood results", "العمر + 3 نتائج دم", "AST, ALT and platelets", "AST وALT والصفائح", ""),
+          ("pulse", "FIB-4 score", "مؤشر FIB-4", "Free, no extra test", "مجاني، دون فحص إضافي", "")])
+    + cols([("ok", "check", "Low score", "نتيجة منخفضة",
+             [("Below 1.3 (below 2.0 if you are 65 or older)", "أقل من 1.3 (أو أقل من 2.0 لمن عمره 65 أو أكثر)"),
+              ("Advanced scarring is unlikely", "التليّف المتقدّم غير مرجّح")]),
+            ("mid", "scan", "Higher score", "نتيجة أعلى",
+             [("Next step: a liver stiffness scan such as FibroScan", "الخطوة التالية: فحص صلابة الكبد مثل الفيبروسكان")])])
+    + '<p class="lf-note">%s</p>' % b("Not reliable under age 35. A guide for your doctor, not a diagnosis.", "غير موثوق تحت سن 35. هو دليل لطبيبك وليس تشخيصًا."),
+    "FIB-4 uses age, AST, ALT and platelets. Below 1.3, or below 2.0 at 65 or older, advanced scarring is unlikely. A higher score leads to a liver stiffness scan such as FibroScan.")
+
+FIGS["biopsy"] = fig(
+    "How the liver is usually checked", "كيف يُفحص الكبد عادة",
+    flow([("flask", "Blood-test score", "مؤشر من تحليل الدم", "Such as FIB-4", "مثل FIB-4", "ok"),
+          ("scan", "Liver scan", "فحص الكبد بالأشعة", "Such as FibroScan", "مثل الفيبروسكان", "ok"),
+          ("needle", "Biopsy", "الخزعة", "Only for unclear cases", "فقط في الحالات غير الواضحة", "mid")]),
+    "Most people are assessed with a blood-test score such as FIB-4, then a liver scan such as FibroScan. A biopsy is kept for unclear cases.")
+
+FIGS["drinks"] = fig(
+    "Drinks and your liver", "المشروبات وكبدك",
+    cols([("ok", "check", "Good", "جيد",
+           [("Water", "الماء"), ("Plain coffee", "القهوة السادة"), ("Tea without sugar", "الشاي بلا سكر"), ("Laban", "اللبن")]),
+          ("mid", "alert", "Limit", "قلّل",
+           [("Fresh juice: eat the whole fruit instead", "العصير الطازج: كُل الفاكهة كاملة بدلًا منه")]),
+          ("stop", "cross", "Avoid", "تجنّب",
+           [("Soft drinks and energy drinks", "المشروبات الغازية ومشروبات الطاقة"), ("Sweetened juices", "العصائر المحلّاة"),
+            ("Sweet tea and coffee drinks", "الشاي والقهوة المحلّاة"), ("Alcohol: the less the better", "الكحول: كلما قلّ كان أفضل")])]),
+    "Good: water, plain coffee, tea without sugar, laban. Limit: fresh juice. Avoid: soft drinks, energy drinks, sweetened juices, sweet tea and coffee drinks. Alcohol: the less the better.")
+
+
+def tsp_row(en, ar, n, tone=""):
+    return ('<li class="%s"><span class="lf-bl">%s</span><span class="lf-track"><b class="lf-w%d"></b></span><span class="lf-bv">%s</span></li>'
+            % (tone, b(en, ar), round(n / 12 * 20) * 5, (b("%d tsp" % n, "%d ملاعق" % n if n <= 10 else "%d ملعقة" % n) if n else b("None", "لا شيء"))))
+
+
+FIGS["sugar-in-drinks-and-sweets"] = fig(
+    "Teaspoons of sugar in common drinks", "ملاعق السكر في مشروبات شائعة",
+    '<ul class="lf-bars">%s</ul>' % "".join([
+        tsp_row("Soft drink, 1 can (330 ml)", "مشروب غازي، علبة (330 مل)", 9, "hi"),
+        tsp_row("Tea or coffee, 2 sugars, 4 cups a day", "شاي أو قهوة بملعقتين، 4 أكواب يوميًا", 8, "hi"),
+        tsp_row("Energy drink (250 ml)", "مشروب طاقة (250 مل)", 7, "hi"),
+        tsp_row("Packaged juice, 1 glass (250 ml)", "عصير معلّب، كوب (250 مل)", 6, "hi"),
+        tsp_row("Water, laban, tea without sugar", "ماء، لبن، شاي بلا سكر", 0, "ok")])
+    + '<div class="lf-limits"><span class="l6">%s</span><span class="l12">%s</span></div>' % (
+        b("Ideal: about 6 tsp a day", "المثالي: نحو 6 ملاعق يوميًا"), b("WHO limit: under 12 tsp a day", "حد منظمة الصحة العالمية: أقل من 12 ملعقة يوميًا"))
+    + '<p class="lf-note">%s</p>' % b("Typical values. On a label, 4 g of sugar is about 1 teaspoon.", "قيم تقريبية. على الملصق، كل 4 غرامات سكر تعادل ملعقة صغيرة تقريبًا."),
+    "Teaspoons of sugar: soft drink can about 9, tea or coffee with 2 sugars 4 cups a day about 8, energy drink about 7, packaged juice about 6. The World Health Organization advises under 12 teaspoons of added sugar a day, ideally about 6.")
+
+
+def swap(icon, from_en, from_ar, to_en, to_ar):
+    return ('<li>%s<span class="lf-from">%s</span>%s<span class="lf-to">%s</span></li>'
+            % (ico(icon), b(from_en, from_ar), ico("arrow", "lf-sw"), b(to_en, to_ar)))
+
+
+FIGS["egyptian-food"] = fig(
+    "Easy swaps, same taste", "بدائل سهلة بالطعم نفسه",
+    '<ul class="lf-swaps">%s</ul>' % "".join([
+        swap("bowl", "A big plate of koshari", "طبق كشري كبير", "A small plate with a big salad", "طبق صغير مع سلطة كبيرة"),
+        swap("falafel", "A taameya sandwich", "سندوتش طعمية", "2 to 3 baked or air-fried pieces", "2 إلى 3 قطع مخبوزة أو بالقلاية الهوائية"),
+        swap("bread", "Several loaves of white bread", "عدة أرغفة من الخبز الأبيض", "One baladi (whole-wheat) loaf", "رغيف بلدي واحد"),
+        swap("leaf", "Ful with a pour of oil", "فول مع سكب الزيت", "One spoon of olive oil, plus salad", "ملعقة زيت زيتون واحدة مع سلطة"),
+        swap("tea", "Tea with sugar", "شاي بالسكر", "Half a spoon less each week", "نصف ملعقة أقل كل أسبوع")]),
+    "Swaps: a small plate of koshari with a big salad; 2 to 3 baked taameya pieces instead of a sandwich; one baladi loaf instead of several white loaves; one spoon of olive oil on ful; half a spoon less sugar in tea each week.")
+
+FIGS["ramadan-when-not-to-fast"] = fig(
+    "Can I fast? Ask your doctor before Ramadan", "هل أستطيع الصيام؟ اسأل طبيبك قبل رمضان",
+    cols([("ok", "check", "Usually yes, after a check", "غالبًا نعم، بعد المراجعة",
+           [("Simple fatty liver, without serious scarring", "الكبد الدهني البسيط دون تليّف شديد")]),
+          ("mid", "alert", "Maybe, with close follow-up", "ربما، مع متابعة دقيقة",
+           [("Early, stable cirrhosis, after a careful check", "التشمّع المبكر المستقر، بعد فحص دقيق")]),
+          ("stop", "cross", "Your doctor may advise not to fast", "قد ينصحك طبيبك بعدم الصيام",
+           [("Cirrhosis with fluid, confusion, yellow eyes or past bleeding", "تشمّع مع تجمّع سوائل أو ارتباك أو اصفرار أو نزيف سابق"),
+            ("Liver cancer being treated", "سرطان كبد تحت العلاج"),
+            ("Recent transplant, or one with problems", "زراعة حديثة أو بها مشكلات"),
+            ("Unstable diabetes or several insulin injections a day", "سكري غير مستقر أو عدة حقن إنسولين يوميًا"),
+            ("Advanced kidney disease, or a high-risk pregnancy", "مرض كلوي متقدّم أو حمل عالي الخطورة")])]),
+    "Simple fatty liver: most people can fast after a check. Early stable cirrhosis: maybe, with close follow-up. Your doctor may advise not to fast with complicated cirrhosis, liver cancer under treatment, a recent or troubled transplant, unstable diabetes, advanced kidney disease or a high-risk pregnancy.")
+
+FIGS["medicines-to-be-careful-with"] = fig(
+    "Medicines and supplements: a quick guide", "الأدوية والمكمّلات: دليل سريع",
+    cols([("ok", "check", "Usually safe", "آمنة عادة",
+           [("Most normal medicines", "معظم الأدوية المعتادة"), ("Statins", "الستاتينات"),
+            ("Paracetamol at usual doses", "الباراسيتامول بالجرعات المعتادة")]),
+          ("mid", "alert", "If you have cirrhosis: ask first", "إن كان لديك تشمّع: اسأل أولًا",
+           [("Your daily paracetamol limit", "حدّك اليومي من الباراسيتامول"),
+            ("Ibuprofen, diclofenac and similar: avoid", "إيبوبروفين وديكلوفيناك وما يشبهها: تجنّبها"),
+            ("Sleeping pills and strong painkillers", "الحبوب المنوّمة والمسكّنات القوية")]),
+          ("stop", "cross", "Avoid", "تجنّب",
+           [("Herbal mixtures and \"liver cleanse\" products", "الخلطات العشبية ومنتجات \"تنظيف الكبد\""),
+            ("Body-building and weight-loss supplements", "مكمّلات كمال الأجسام وإنقاص الوزن"),
+            ("High-dose vitamin A, some green tea extracts", "فيتامين A بجرعات عالية وبعض خلاصات الشاي الأخضر")])])
+    + '<p class="lf-note">%s</p>' % b("Bring a list of everything you take, including herbs, to each visit.", "احمل قائمة بكل ما تتناوله، بما فيها الأعشاب، في كل زيارة."),
+    "Usually safe: most medicines, statins, paracetamol at usual doses. With cirrhosis, ask first about paracetamol limits, avoid ibuprofen-type painkillers, and use sleeping pills and strong painkillers only with advice. Avoid herbal mixtures, liver cleanse products, body-building and weight-loss supplements, high-dose vitamin A and some green tea extracts.")
+
+FIGS["name-change-nafld-masld"] = fig(
+    "The new names (2023)", "الأسماء الجديدة (2023)",
+    '<div class="lf-tree"><p class="lf-root">%s</p><ul>'
+    '<li class="ok"><strong>MASLD</strong><small>%s</small></li>'
+    '<li class="mid"><strong>MetALD</strong><small>%s</small></li>'
+    '<li class="stop"><strong>ALD</strong><small>%s</small></li></ul></div>' % (
+        b("Steatotic liver disease (SLD)", "مرض الكبد الدهني (SLD)"),
+        b("Metabolic. Almost everyone who had NAFLD", "استقلابي. تقريبًا كل من كان لديه NAFLD"),
+        b("Metabolic plus moderate alcohol", "استقلابي مع كحول معتدل"),
+        b("Alcohol-related", "مرتبط بالكحول"))
+    + '<p class="lf-note">%s</p>' % b("Old name NAFLD &rarr; now MASLD. Research done under the old name still applies.", "الاسم القديم NAFLD &larr; أصبح MASLD. والأبحاث القديمة ما زالت صالحة."),
+    "Steatotic liver disease (SLD) is the umbrella name. Under it: MASLD (metabolic, which includes almost everyone who had NAFLD), MetALD (metabolic plus moderate alcohol) and ALD (alcohol-related).")
+
+FIGS["resmetirom"] = fig(
+    "Your first year on resmetirom", "سنتك الأولى مع الريسميتيروم",
+    flow([("pill", "Start", "البداية", "One tablet a day", "قرص واحد يوميًا", ""),
+          ("flask", "3 months", "3 أشهر", "Liver tests", "تحاليل الكبد", ""),
+          ("flask", "6 months", "6 أشهر", "Liver tests", "تحاليل الكبد", ""),
+          ("calendar", "12 months", "12 شهرًا", "Is it helping?", "هل يفيد؟", "ok")])
+    + '<p class="lf-note">%s</p>' % b("For adults with MASH and F2 to F3 scarring, not cirrhosis. It works alongside healthy eating, activity and weight goals.", "للبالغين المصابين بـ MASH وتليّف F2 إلى F3، وليس للتشمّع. ويعمل مع الأكل الصحي والنشاط وأهداف الوزن."),
+    "Resmetirom: one tablet a day, liver tests at about 3, 6 and 12 months, and a decision at one year about whether it is helping. For adults with MASH and F2 to F3 fibrosis, not cirrhosis.")
+
+FIGS["why-heart-matters"] = fig(
+    "Protect your heart to protect your liver", "احمِ قلبك تحمِ كبدك",
+    '<div class="lf-pair"><span>%s%s</span><b aria-hidden="true">&harr;</b><span>%s%s</span></div><p class="lf-centre-note">%s</p>' % (
+        ico("liver", "big"), b("Fatty liver", "الكبد الدهني"), ico("heart", "big heart"), b("Heart disease", "أمراض القلب"),
+        b("Same roots. Heart disease is the most common cause of death in fatty liver.", "الجذور نفسها. أمراض القلب هي السبب الأكثر شيوعًا للوفاة لدى مرضى الكبد الدهني."))
+    + tiles([("pulse", "Know your blood pressure, HbA1c and cholesterol", "اعرف ضغطك والسكر التراكمي والكوليسترول"),
+             ("pill", "Take your heart and diabetes medicines", "تناول أدوية القلب والسكري"),
+             ("nosmoke", "Stop smoking", "أقلع عن التدخين"),
+             ("walk", "Move more every day", "تحرّك أكثر كل يوم")], "four"),
+    "Fatty liver and heart disease share the same roots, and heart disease is the most common cause of death in fatty liver. Know your numbers, take your medicines, stop smoking and move more.")
+
+FIGS["statins"] = fig(
+    "Statins and fatty liver", "الستاتينات والكبد الدهني",
+    cols([("stop", "cross", "Myth", "خرافة",
+           [("\"Stop your statin because you have fatty liver\"", "\"أوقف الستاتين لأن لديك كبدًا دهنيًا\"")]),
+          ("ok", "check", "Fact", "حقيقة",
+           [("Statins are safe in fatty liver, even with compensated cirrhosis", "الستاتينات آمنة في الكبد الدهني، حتى مع التشمّع المعاوَض"),
+            ("They protect the heart, the main danger in fatty liver", "تحمي القلب، وهو الخطر الأكبر في الكبد الدهني"),
+            ("Do not stop them for mildly raised enzymes", "لا توقفها بسبب ارتفاع بسيط في الإنزيمات")])]),
+    "Myth: stop your statin because of fatty liver. Fact: statins are safe in fatty liver, even with compensated cirrhosis, and protect the heart. Do not stop them for mildly raised enzymes.")
