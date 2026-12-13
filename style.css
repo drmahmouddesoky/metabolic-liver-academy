@@ -1192,3 +1192,21 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 .search-results { list-style: none; padding: 0; }
 .search-results li { border-bottom: 1px solid var(--line); padding: 12px 0; }
 .search-results p { margin: 4px 0 0; }
+
+.hero-free { color: var(--muted); font-size: 1.05rem; margin: 8px 0 0; }
+.hero .doors { grid-template-columns: repeat(2, 1fr); margin: 18px 0 26px; }
+@media (min-width: 901px) { .hero .door-media { aspect-ratio: 3 / 1; } }
+@media (max-width: 900px) { .hero .doors { grid-template-columns: 1fr; } }
+.print-actions { margin: 0 0 24px; }
+.fill-lines li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+@media print { .print-actions, .no-print { display: none !important; } .page-head { padding: 0 0 12px; background: none; } .print-page .section { padding: 6px 0; } .print-page { font-size: 11pt; } }
+@media print {
+  .print-page h1 { font-size: 17pt; margin: 0 0 2px; }
+  .print-page h2 { font-size: 12pt; margin: 8px 0 4px; }
+  .print-page h2::after { display: none; }
+  .print-page p, .print-page li, .print-page td, .print-page th { font-size: 9.5pt; line-height: 1.35; }
+  .print-page p, .print-page ul, .print-page .table-wrap { margin: 2px 0 4px; }
+  .print-page li { margin: 0; }
+  .print-page th, .print-page td { padding: 2px 6px; }
+  .print-page .fill-lines li { padding: 4px 0; }
+}

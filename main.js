@@ -399,7 +399,7 @@
   var PLAY = '<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M19 15l15 9-15 9z" fill="#fff"/></svg>';
   function ytId(id) { return /^[A-Za-z0-9_-]{6,20}$/.test(String(id || '')) ? String(id) : ''; }
   document.querySelectorAll('[data-videos]').forEach(function (box) {
-    var list = (window.MLA_VIDEOS || []).filter(function (v) { return v && ytId(v.id); }).slice(0, +box.getAttribute('data-limit') || 99);
+    var list = (window.MLA_VIDEOS || []).filter(function (v) { return v && ytId(v.id) && !(v.archive && box.hasAttribute('data-limit')); }).slice(0, +box.getAttribute('data-limit') || 99);
     var embed = box.hasAttribute('data-embed');
     box.innerHTML = list.map(function (v) {
       var info = '<div><strong>' + esc(v.title) + '</strong><small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
