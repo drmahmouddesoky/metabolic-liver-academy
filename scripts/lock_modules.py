@@ -181,6 +181,7 @@ def publish(source, series, out=ROOT, quiet=False):
     key, salt = unb64(acc["key"]), unb64(acc["salt"])
     build.EXTRA_SOURCES.update(getattr(course, "SOURCES", {}))
     build.EXTRA_FIGURES.update(getattr(course, "FIGURES", {}))
+    build.FG.MOD_FIGS.update(getattr(course, "MOD_FIGS", {}))  # private infographics, encrypted with the text
     updated = getattr(course, "UPDATED", datetime.date.today().isoformat())
     mods = sorted(course.MODULES, key=lambda m: m["number"])
     for m in mods:

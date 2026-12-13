@@ -1481,3 +1481,13 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
   :root:not([data-theme="light"]) .exc-primary-care { --exc: #E8C46A; --exc-tint: #33291A; }
   :root:not([data-theme="light"]) .exc-research { --exc: #A3ADEF; --exc-tint: #1D2240; }
 }
+
+/* ---------- Locked lipids module infographics: five-step scales and extra bar widths ---------- */
+.lf-scale ol.n5 { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 640px) { .lf-scale ol.n5 { grid-template-columns: repeat(3, 1fr); } .lf-scale ol.n5 li { border-radius: 8px !important; } .lf-scale ol.n5 li b { border-radius: 8px 8px 0 0 !important; } }
+.lf-scale + .lf-scale { margin-top: 10px; }
+.lf-w18 { width: 18%; } .lf-w21 { width: 21%; } .lf-w23 { width: 23%; } .lf-w24 { width: 24%; } .lf-w25 { width: 25%; }
+.lf-w52 { width: 52%; } .lf-w64 { width: 64%; } .lf-w85 { width: 85%; } .lf-w96 { width: 96%; }
+.lf.lk .lf-cols + .lf-note, .lf.lk .lf-flow + .lf-note, .lf.lk .lf-tiles + .lf-note { margin-top: 12px; }
+.lf.lk .lf-bars.pct li { grid-template-columns: minmax(150px, 40%) 1fr 88px; }
+@media (max-width: 560px) { .lf.lk .lf-bars.pct li { grid-template-columns: 1fr 88px; } }
