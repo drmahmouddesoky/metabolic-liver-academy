@@ -528,3 +528,108 @@ REF_FIGS["middle-east"] = fig(
         pct_row("Saudi adults, 2012", "البالغون في السعودية، 2012", 41, "mid"), pct_row("Saudi adults, 2019", "البالغون في السعودية، 2019", 44, "hi")])
     + '<p class="lf-note">%s</p>' % b("Pooled and modelled estimates (Younossi 2024; Alqahtani 2024). The region produced only about 3% of world MASLD research in 2014–2023.", "تقديرات مجمّعة ونمذجية (Younossi 2024؛ Alqahtani 2024). ولم تنتج المنطقة سوى نحو 3% من أبحاث MASLD عالميًا في 2014–2023."),
     "MASLD affects about 39 percent of the general population and 69 percent of people with type 2 diabetes in the Middle East and North Africa. It rose from 35 percent in 2008 to 2016 to 46 percent in 2017 to 2020. In Saudi adults it rose from 41 percent in 2012 to 44 percent in 2019.")
+
+
+
+# ---------- Learning modules: MOD_FIGS[(module slug, section id)], shown under that section's heading ----------
+
+MOD_FIGS = {}
+
+MOD_FIGS[("drug-treatment", "who")] = fig(
+    "Who can start a MASH drug: non-invasive bands (AASLD)", "من يمكنه بدء دواء MASH: الحدود غير الجراحية (AASLD)",
+    scale("VCTE liver stiffness", "صلابة الكبد VCTE", [
+        ("ok", "8–15", "Treat: F2–F3 likely", "عالِج: F2–F3 مرجّح"),
+        ("mid", "15–20", "Specialist decision, after cirrhosis is excluded", "قرار المختص بعد استبعاد التشمّع"),
+        ("stop", "&gt;20", "Do not start: cirrhosis likely", "لا تبدأ: التشمّع مرجّح")], "kPa")
+    + scale("MR elastography", "مرونة الكبد بالرنين", [
+        ("ok", "3.1–4.4", "Treat", "عالِج"), ("mid", "4.4–5.0", "Specialist decision", "قرار المختص"), ("stop", "&gt;5.0", "Do not start", "لا تبدأ")], "kPa")
+    + scale("ELF", "ELF", [
+        ("ok", "9.2–10.5", "Treat", "عالِج"), ("mid", "10.5–11.3", "Specialist decision", "قرار المختص"), ("stop", "&gt;11.3", "Do not start", "لا تبدأ")])
+    + '<p class="lf-note">%s</p>' % b("No biopsy needed. Steatosis alone or F0–F1: lifestyle and metabolic care, not a liver drug. FIB-4 alone must not decide treatment.", "لا حاجة للخزعة. التشحّم وحده أو F0–F1: نمط الحياة وعلاج الخطر الأيضي لا دواء للكبد. ولا يقرّر FIB-4 وحده العلاج."),
+    "AASLD bands for MASH drug eligibility. VCTE 8 to 15 kPa treat, 15 to 20 specialist decision, above 20 do not start. MRE 3.1 to 4.4 treat, 4.4 to 5.0 specialist, above 5.0 do not start. ELF 9.2 to 10.5 treat, 10.5 to 11.3 specialist, above 11.3 do not start.")
+
+MOD_FIGS[("drug-treatment", "choosing")] = fig(
+    "Semaglutide or resmetirom?", "سيماغلوتايد أم ريسميتيروم؟",
+    cols([("ok", "needle", "Points to semaglutide 2.4 mg", "يرجّح سيماغلوتايد 2.4 ملغ",
+           [("Obesity", "السمنة"), ("Type 2 diabetes", "السكري من النوع الثاني"), ("Established cardiovascular disease (SELECT)", "مرض قلبي وعائي قائم (SELECT)")]),
+          ("ok", "pill", "Points to resmetirom", "يرجّح ريسميتيروم",
+           [("Not overweight", "لا زيادة في الوزن"), ("Cannot tolerate a GLP-1 drug", "لا يتحمّل أدوية GLP-1"), ("Still F2–F3 despite a GLP-1 drug", "ما زال F2–F3 رغم دواء GLP-1")]),
+          ("mid", "alert", "Weighs against resmetirom", "يرجّح عدم استخدام ريسميتيروم",
+           [("Needs a high-dose statin or clopidogrel", "يحتاج ستاتين بجرعة عالية أو كلوبيدوغريل"), ("Untreated thyroid disease", "مرض درقي غير معالَج")])])
+    + '<p class="lf-note">%s</p>' % b("No head-to-head trial. Starting both together is not advised as first-line treatment (EASL–EASD–EASO 2026).", "لا توجد مقارنة مباشرة. ولا يُنصح ببدء الدواءين معًا كخط أول (EASL–EASD–EASO 2026)."),
+    "Obesity, type 2 diabetes or cardiovascular disease point to semaglutide. Not overweight, GLP-1 intolerance or persistent F2 to F3 on a GLP-1 point to resmetirom. High-dose statin, clopidogrel or untreated thyroid disease weigh against resmetirom.")
+
+MOD_FIGS[("lifestyle-prescription", "targets")] = fig(
+    "Weight-loss targets (EASL–EASD–EASO 2024)", "أهداف خسارة الوزن (EASL–EASD–EASO 2024)",
+    '<ol class="lf-stairs">%s</ol>' % "".join(
+        '<li class="s%d"><b dir="ltr">%s</b><span>%s</span></li>' % (i, pct, b(en, ar)) for i, (pct, en, ar) in enumerate([
+            ("&ge;5%", "Less liver fat", "دهون أقل في الكبد"),
+            ("7–10%", "Less inflammation (MASH)", "التهاب أقل (MASH)"),
+            ("&ge;10%", "Fibrosis improves", "تحسّن التليّف")], 1))
+    + '<p class="lf-note">%s</p>' % b("Weight regain is the rule: at most 1 in 10 reach effective weight loss at one year.", "استعادة الوزن هي القاعدة: لا يحقق خسارة فعالة بعد سنة سوى 1 من كل 10 على الأكثر."),
+    "At least 5 percent weight loss reduces liver fat, 7 to 10 percent reduces inflammation, and at least 10 percent improves fibrosis.")
+
+MOD_FIGS[("lifestyle-prescription", "activity")] = fig(
+    "The activity prescription", "وصفة النشاط البدني",
+    tiles([("walk", "&gt;150 min a week of moderate activity", "&gt;150 دقيقة أسبوعيًا من النشاط المعتدل"),
+           ("pulse", "or 75 min a week of vigorous activity", "أو 75 دقيقة أسبوعيًا من النشاط القوي"),
+           ("weight", "Add resistance work: body weight or bands", "أضف تمارين المقاومة: وزن الجسم أو الأحزمة المطاطية"),
+           ("couch", "Less sitting time", "وقت جلوس أقل")], "four")
+    + '<p class="lf-note">%s</p>' % b("Exercise lowers liver fat even without weight loss. Start from what the patient does now; walk in cool hours or indoors.", "الرياضة تقلل دهون الكبد حتى دون خسارة الوزن. ابدأ مما يفعله المريض الآن، والمشي في الساعات الباردة أو داخل المباني."),
+    "More than 150 minutes a week of moderate or 75 minutes of vigorous activity, plus resistance training and less sitting. Exercise lowers liver fat even without weight loss.")
+
+MOD_FIGS[("diabetes-clinic", "drugs")] = fig(
+    "Glucose-lowering drugs when MASLD is present (global consensus 2025)", "أدوية خفض السكر مع MASLD (الإجماع العالمي 2025)",
+    cols([("ok", "check", "Preferred", "مفضّلة",
+           [("GLP-1 receptor agonists", "منبّهات مستقبل GLP-1"), ("Co-agonists such as tirzepatide (EASL)", "المنبّهات المزدوجة مثل تيرزيباتايد (EASL)")]),
+          ("mid", "alert", "For diabetes, not as MASH treatment", "للسكري، لا كعلاج لـ MASH",
+           [("Pioglitazone", "البيوغليتازون"), ("SGLT2 inhibitors (heart and kidney)", "مثبطات SGLT2 (القلب والكلى)"), ("DPP-4 inhibitors", "مثبطات DPP-4")]),
+          ("stop", "cross", "Not preferred", "غير مفضّلة",
+           [("Metformin (do not stop it in compensated cirrhosis)", "الميتفورمين (لا توقفه في التشمّع المعاوَض)"), ("Insulin", "الإنسولين"), ("Sulfonylureas", "السلفونيل يوريا")])])
+    + '<p class="lf-note">%s</p>' % b("Guidelines disagree on pioglitazone: AASLD and the Saudi consensus support it in selected patients. GLP-1 plus insulin or a sulfonylurea: plan dose reductions.", "تختلف الإرشادات حول البيوغليتازون: تدعمه AASLD والإجماع السعودي لمرضى مختارين. ومع GLP-1 والإنسولين أو السلفونيل يوريا: خطّط لتقليل الجرعات."),
+    "Preferred: GLP-1 receptor agonists and co-agonists such as tirzepatide. For diabetes but not as MASH treatment: pioglitazone, SGLT2 inhibitors, DPP-4 inhibitors. Not preferred: metformin, insulin, sulfonylureas.")
+
+MOD_FIGS[("diabetes-clinic", "workflow")] = fig(
+    "The diabetes clinic workflow", "مسار عيادة السكري",
+    flow([("drop", "Type 2 diabetes or prediabetes", "السكري من النوع الثاني أو مقدماته", "Alcohol &le;20 g/day women, &le;30 men", "كحول &le;20 غ/يوم للنساء، و&le;30 للرجال", ""),
+          ("flask", "Yearly AST, ALT, platelets", "AST وALT والصفائح سنويًا", "Automatic FIB-4 from the lab", "FIB-4 آلي من المختبر", ""),
+          ("pulse", "Read FIB-4", "اقرأ FIB-4", "Then act on the result", "ثم تصرّف حسب النتيجة", "")])
+    + cols([("ok", "check", "&lt;1.3 (&lt;2.0 at 65+)", "&lt;1.3 (&lt;2.0 من 65)", [("Repeat in 1–2 years", "أعد بعد 1–2 سنة")]),
+            ("mid", "scan", "Indeterminate", "غير حاسم", [("VCTE or ELF", "VCTE أو ELF")]),
+            ("stop", "arrow", "&ge;2.67 or high second test", "&ge;2.67 أو فحص ثانٍ مرتفع", [("Refer to hepatology", "الإحالة إلى طبيب الكبد")])])
+    + '<p class="lf-note">%s</p>' % b("For everyone: statin, blood pressure, kidneys and drug choice. A UK pathway found five times more advanced disease and cut unnecessary referrals by 81%.", "للجميع: ستاتين، وضغط الدم، والكلى، واختيار الدواء. ووجد مسار بريطاني المرض المتقدّم بخمسة أضعاف وقلّل الإحالات غير الضرورية بنسبة 81%."),
+    "Adults with type 2 diabetes or prediabetes have yearly AST, ALT and platelets with automatic FIB-4. Below 1.3, or 2.0 at 65 and over, repeat in 1 to 2 years. Indeterminate: VCTE or ELF. 2.67 or more, or a high second test: refer to hepatology.")
+
+MOD_FIGS[("cirrhosis-care", "portal")] = fig(
+    "Portal hypertension in compensated disease", "ارتفاع ضغط الوريد البابي في المرض المعاوَض",
+    cols([("ok", "check", "Rule out CSPH", "نفي الضغط البابي الهام",
+           [("Stiffness &le;15 kPa and platelets &ge;150", "صلابة &le;15 وصفائح &ge;150")]),
+          ("ok", "scan", "Skip screening endoscopy", "تجاوز تنظير الفحص",
+           [("Stiffness &lt;20 kPa and platelets &ge;150", "صلابة &lt;20 وصفائح &ge;150"), ("Repeat TE and platelets every year", "أعد الصلابة والصفائح كل سنة")]),
+          ("stop", "alert", "Rule in CSPH", "إثبات الضغط البابي الهام",
+           [("Stiffness &ge;25 kPa, only if BMI &lt;30", "صلابة &ge;25، فقط إذا كان مؤشر الكتلة &lt;30")])])
+    + '<p class="lf-centre">%s%s</p>' % (ico("pill", "big"), b("CSPH present: a non-selective beta-blocker, carvedilol preferred. If tolerated, no endoscopy is needed first.", "عند وجود ضغط بابي هام: حاصر بيتا غير انتقائي، ويُفضّل الكارفيديلول. وإن تحمّله المريض فلا حاجة للتنظير أولًا.")),
+    "Stiffness 15 kPa or less with platelets 150 or more rules out CSPH. Below 20 kPa with platelets 150 or more, skip screening endoscopy and repeat yearly. 25 kPa or more rules in CSPH only if BMI is below 30. With CSPH, start a non-selective beta-blocker, carvedilol preferred.")
+
+MOD_FIGS[("cirrhosis-care", "drugs")] = fig(
+    "Metabolic drugs by stage of cirrhosis (EASL–EASD–EASO 2024)", "الأدوية الأيضية حسب مرحلة التشمّع (EASL–EASD–EASO 2024)",
+    cols([("ok", "check", "Compensated (Child-Pugh A)", "معاوَض (Child-Pugh A)",
+           [("Statin: per cardiovascular risk", "ستاتين: حسب الخطر القلبي"), ("Metformin: yes, if kidneys are fine", "ميتفورمين: نعم إذا كانت الكلى سليمة"),
+            ("GLP-1 RA: yes, for its indication", "منبّهات GLP-1: نعم لدواعيها"), ("SGLT2 inhibitor: yes", "مثبطات SGLT2: نعم")]),
+          ("stop", "alert", "Child-Pugh B or decompensated", "Child-Pugh B أو غير معاوَض",
+           [("Statin: caution, avoid high doses", "ستاتين: حذر، وتجنّب الجرعات العالية"), ("Metformin: no", "ميتفورمين: لا"),
+            ("SGLT2 inhibitor: yes in Child-Pugh B", "مثبطات SGLT2: نعم في Child-Pugh B"), ("Sulfonylurea: avoid", "السلفونيل يوريا: تجنّبها"),
+            ("Insulin: preferred", "الإنسولين: مفضّل")])]),
+    "Compensated cirrhosis: statin per cardiovascular risk, metformin if kidneys are fine, GLP-1 receptor agonists and SGLT2 inhibitors yes. Child-Pugh B or decompensated: statin with caution, no metformin, SGLT2 inhibitors in Child-Pugh B, avoid sulfonylureas, insulin preferred.")
+
+MOD_FIGS[("cirrhosis-care", "pain")] = fig(
+    "Painkillers in cirrhosis", "المسكّنات في التشمّع",
+    cols([("ok", "check", "First choice", "الخيار الأول",
+           [("Paracetamol, 2–3 g a day for long-term use", "الباراسيتامول، 2–3 غ يوميًا للاستخدام الطويل")]),
+          ("mid", "alert", "Use with care", "بحذر",
+           [("Opioids: low dose, immediate release, always with a laxative", "الأفيونات: جرعة منخفضة، سريعة المفعول، ومع ملين دائمًا"),
+            ("Nerve pain: gabapentin or pregabalin", "ألم الأعصاب: غابابنتين أو بريغابالين")]),
+          ("stop", "cross", "Avoid", "تجنّب",
+           [("NSAIDs: ibuprofen, diclofenac, naproxen", "مضادات الالتهاب: إيبوبروفين، ديكلوفيناك، نابروكسين"), ("Kidney injury, hepatorenal syndrome, GI bleeding", "إصابة الكلى، والمتلازمة الكبدية الكلوية، والنزيف الهضمي")])])
+    + '<p class="lf-note">%s</p>' % b("Ask about over-the-counter anti-inflammatory drugs at every visit.", "اسأل عن مضادات الالتهاب التي تُشترى دون وصفة في كل زيارة."),
+    "First choice paracetamol, 2 to 3 grams a day long term. Use opioids at low doses with a laxative; gabapentin or pregabalin for nerve pain. Avoid NSAIDs because of kidney injury, hepatorenal syndrome and bleeding.")

@@ -679,6 +679,8 @@ def module_page(mod, locked=False):
             n += 1
             toc.append('<li><a href="#%s">%s</a></li>' % (b[2], A(esc(b[1][0]), esc(b[1][1]))))
             body.append('<h2 id="%s"><span class="num">%d</span>%s</h2>' % (b[2], n, A(esc(b[1][0]), esc(b[1][1]))))
+            if (mod["slug"], b[2]) in FG.MOD_FIGS:  # drawn infographic, see content/figures.py
+                body.append(FG.MOD_FIGS[(mod["slug"], b[2])])
         elif kind == "p":
             body.append("<p>%s</p>" % pc(b[1]))
         elif kind == "ul":
