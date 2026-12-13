@@ -1107,6 +1107,22 @@ def write(path, text):
         f.write(text)
 
 
+def search_entry(html_text, rel):
+    """Title, headings and the start of the text of one built page."""
+    if rel in ("search.html", "expert.html", "ask.html"):
+        return None
+    main_el = BeautifulSoup(html_text, "html.parser").find("main")
+    h1 = main_el.find("h1") if main_el else None
+    if not h1:
+        return None
+    for el in main_el.select("script, style, noscript"):
+        el.decompose()
+    clean = lambda s: " ".join(s.split())
+    return {"u": rel, "t": clean(h1.get_text()),
+            "h": clean(" ".join(h.get_text(" ") for h in main_el.find_all(["h2", "h3"])))[:600],
+            "x": clean(main_el.get_text(" "))[:1800]}
+
+
 def main():
     pages = {}
     for name in sorted(os.listdir(os.path.join(ROOT, "src"))):
@@ -1137,16 +1153,26 @@ def main():
     counts = {"N_LEARN": len(L.ITEMS), "N_MOD": len(M.MODULES) + len(G.MODULES) + n_course, "N_REF": len(R.PAGES), "N_CALC": n_calc,
               "N_GUIDES": pages["guides.html"].count('class="guide"')}
     for k, v in counts.items():
-        pages["index.html"] = pages["index.html"].replace("%%" + k + "%%", str(v))
+        for name in ("index.html", "patients.html"):
+            pages[name] = pages[name].replace("%%" + k + "%%", str(v))
 
+    index = {"en": [], "ar": []}  # for the site search (search.html)
     for rel, src in pages.items():
         src = chrome.add_chrome(src, rel)
-        write(rel, split(src, rel, "en"))
-        write("ar/" + rel, split(src, rel, "ar"))
+        for lang, prefix in (("en", ""), ("ar", "ar/")):
+            out = split(src, rel, lang)
+            write(prefix + rel, out)
+            entry = search_entry(out, rel)
+            if entry:
+                index[lang].append(entry)
+    for entries in index.values():
+        entries.sort(key=lambda e: e["u"])
+    write("data/search-index.js", "/* made by build.py - do not edit */\nwindow.MLA_SEARCH = %s;\n"
+          % json.dumps(index, ensure_ascii=False, separators=(",", ":")))
 
     urls = []
     for rel in sorted(pages):
-        if rel in ("expert.html", "ask.html"):
+        if rel in ("expert.html", "ask.html", "search.html"):
             continue  # expert.html: a template filled from data/experts.js; ask.html: the AI helper, not content
         loc = "" if rel == "index.html" else rel
         urls.append(

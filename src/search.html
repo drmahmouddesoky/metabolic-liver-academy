@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-en="Search | Metabolic Liver Academy" data-title-ar="البحث | أكاديمية الكبد والتمثيل الغذائي">Search | Metabolic Liver Academy</title>
+<meta name="description" content="Search all pages of the Metabolic Liver Academy." data-ar="ابحث في كل صفحات أكاديمية الكبد والتمثيل الغذائي.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="search">
+<main id="main">
+
+  <header class="page-head">
+    <div class="wrap">
+      <h1><span data-lang="en">Search the site</span><span data-lang="ar">ابحث في الموقع</span></h1>
+      <p><span data-lang="en">Type one or two words, for example “FIB-4” or “Ramadan”. Your words stay on your device.</span><span data-lang="ar">اكتب كلمة أو كلمتين، مثل «FIB-4» أو «رمضان». ما تكتبه يبقى على جهازك.</span></p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap read">
+      <form id="search-form" class="field" role="search">
+        <label for="search-input"><span data-lang="en">Search words</span><span data-lang="ar">كلمات البحث</span></label>
+        <input type="search" id="search-input" maxlength="80" autocomplete="off">
+      </form>
+      <p class="muted small" id="search-count" aria-live="polite"></p>
+      <ul class="search-results" id="search-results"></ul>
+      <noscript><p><span data-lang="en">Search needs JavaScript.</span><span data-lang="ar">البحث يحتاج إلى JavaScript.</span></p></noscript>
+    </div>
+  </section>
+
+</main>
+<script src="data/search-index.js"></script>
+<script src="search.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

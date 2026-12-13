@@ -199,6 +199,15 @@ TOPICS = [(k, re.compile(p, re.I)) for k, p in TOPICS]
 EXCLUDED_TYPES = {"case reports", "comment", "letter", "erratum", "editorial", "published erratum",
                   "retracted publication", "preprint"}
 EXCLUDED_TITLE = re.compile(r"\b(case reports?|case series)\b", re.I)
+# Animal studies: new records often have no MeSH terms yet, so PubMed's own
+# "animals only" rule misses them. A title that also names people is kept.
+ANIMAL_TITLE = re.compile(r"\b(mice|mouse|murine|rats?|guinea[- ]pigs?|zebrafish|hamsters?|rabbits?|"
+                          r"piglets?|drosophila|caenorhabditis)\b", re.I)
+HUMAN_TITLE = re.compile(r"\b(patients?|humans?|adults?|children|adolescents?|participants?|people|women|men)\b", re.I)
+
+
+def animal_only(title):
+    return bool(ANIMAL_TITLE.search(title)) and not HUMAN_TITLE.search(title)
 
 # Relevance. The disease's own names (LIVER_RX) count anywhere, abstract included.
 # General words (OBESITY_RX, HEPATIC_RX) count only in the title, keywords and
@@ -371,7 +380,7 @@ def parse_article(art):
     item = {"p": pmid, "d": date, "t": title, "j": journal, "a": first, "k": kind, "g": topics}
     abstract = " ".join(text(x) for x in a.findall("Abstract/AbstractText"))
     item["_rel"] = relevance(hay, abstract)                         # used by mark_lists(), not saved
-    if pts & EXCLUDED_TYPES or EXCLUDED_TITLE.search(title):
+    if pts & EXCLUDED_TYPES or EXCLUDED_TITLE.search(title) or animal_only(title):
         item["_x"] = 1                                              # used by mark_lists(), not saved
     if doi:
         item["doi"] = doi

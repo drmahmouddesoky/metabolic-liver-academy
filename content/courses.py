@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-The newer physician courses (registry). See ROADMAP.md and "Locked courses" in README.md.
+The newer physician courses (registry).  See "Locked courses" in README.md.
 
 Each course is a series of modules. Module 1 of a course is open to everyone; its full
 text lives here in PUBLIC_MODULES (same schema as content/gi_modules.py, English only,
