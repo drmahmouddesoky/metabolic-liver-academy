@@ -102,7 +102,7 @@
      Facebook and LinkedIn do not accept ready-made text, so for them the
      message is copied first and the person pastes it into the post.
      "Share as picture" sends the question's picture card (made by
-     scripts/make_question_cards.js) through the phone's share sheet; on a
+     scripts/make_page_cards.js) through the phone's share sheet; on a
      computer it saves the picture and copies the text. Instagram does the
      same, since Instagram posts need a picture. "More apps" (phones and some browsers) opens the
      device's own share sheet with every app installed. */
