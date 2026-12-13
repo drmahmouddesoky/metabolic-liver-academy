@@ -53,8 +53,20 @@ def ico(name, cls=""):
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % (" " + cls if cls else "", ICONS[name]))
 
 
+import re as _re
+
+# In Arabic (right-to-left) text, comparison signs next to numbers can display
+# mirrored (">=" looks like "<="). Keep each sign with its number in a
+# left-to-right island so it reads exactly as in English.
+_CMP = _re.compile(r"(?:&lt;|&gt;|&le;|&ge;|≤|≥)\s?[−-]?\d(?:[\d.,]*\d)?(?:\s?[–−-]\s?\d(?:[\d.,]*\d)?)?")
+
+
+def ltr_cmp(text):
+    return _CMP.sub(lambda m: '<bdi dir="ltr">%s</bdi>' % m.group(0), text)
+
+
 def b(en, ar):
-    return '<span data-lang="en">%s</span><span data-lang="ar">%s</span>' % (en, ar)
+    return '<span data-lang="en">%s</span><span data-lang="ar">%s</span>' % (en, ltr_cmp(ar))
 
 
 def fig(title_en, title_ar, inner, label_en, cls=""):
@@ -371,8 +383,8 @@ def scale(label_en, label_ar, segs, unit=""):
 
 
 def pct_row(en, ar, n, tone="ok"):
-    return ('<li class="%s"><span class="lf-bl">%s</span><span class="lf-track"><b class="lf-w%d"></b></span><span class="lf-bv">%d%%</span></li>'
-            % (tone, b(en, ar), round(n / 5) * 5, n))
+    return ('<li class="%s"><span class="lf-bl">%s</span><span class="lf-track"><b class="lf-w%d"></b></span><span class="lf-bv">%s%%</span></li>'
+            % (tone, b(en, ar), round(n), n))
 
 
 REF_FIGS = {}
@@ -450,3 +462,69 @@ REF_FIGS["follow-up"] = fig(
           ("stop", "alert", "Same-day care", "رعاية في اليوم نفسه",
            [("Jaundice", "اليرقان"), ("Confusion", "التشوّش"), ("Vomiting blood or black stools", "تقيؤ الدم أو البراز الأسود"), ("Rapid abdominal swelling", "انتفاخ البطن السريع")])]),
     "Primary care for low-risk results with checks every visit. Refer to hepatology for LSM 12 kPa or more, ELF 9.8 or more, FIB-4 2.67 or more without a second test, signs of cirrhosis, diagnostic doubt, MASH drug candidates or ALT over 3 times normal. Same-day care for jaundice, confusion, GI bleeding or rapid abdominal swelling.")
+
+
+def crit(icon, en, ar, th_en, th_ar):
+    return '<li>%s<strong>%s</strong><small>%s</small></li>' % (ico(icon), b(en, ar), b(th_en, th_ar))
+
+
+REF_FIGS["definitions"] = fig(
+    "MASLD in one line", "MASLD في سطر واحد",
+    '<div class="lf-eq"><span class="lf-eqb">%s</span><b aria-hidden="true">+</b><span class="lf-eqb">%s</span><b aria-hidden="true">+</b><span class="lf-eqb">%s</span><span class="lf-eqend"><b aria-hidden="true">=</b><span class="lf-eqb res">MASLD</span></span></div>' % (
+        b("Steatosis on imaging, biopsy or CAP", "تشحّم بالتصوير أو الخزعة أو CAP"),
+        b("&ge;1 of 5 cardiometabolic criteria", "&ge;1 من 5 معايير قلبية أيضية"),
+        b("No other cause", "لا سبب آخر"))
+    + '<ul class="lf-crit">%s</ul>' % "".join([
+        crit("weight", "Weight", "الوزن", "BMI &ge;25 (&ge;23 Asian) or a large waist", "مؤشر الكتلة &ge;25 (&ge;23 للآسيويين) أو خصر كبير"),
+        crit("drop", "Glucose", "السكر", "Fasting &ge;5.6 mmol/L, HbA1c &ge;5.7%, or type 2 diabetes", "صيام &ge;5.6 ملمول/ل، أو HbA1c &ge;5.7%، أو سكري النوع الثاني"),
+        crit("pulse", "Blood pressure", "ضغط الدم", "&ge;130/85 mmHg", "&ge;130/85 ملم زئبق"),
+        crit("fat", "Triglycerides", "الدهون الثلاثية", "&ge;1.70 mmol/L (150 mg/dL)", "&ge;1.70 ملمول/ل (150 ملغ/دل)"),
+        crit("heart", "HDL cholesterol", "الكوليسترول النافع", "&le;1.0 men / &le;1.3 women mmol/L", "&le;1.0 للرجال / &le;1.3 للنساء ملمول/ل")])
+    + '<p class="lf-note">%s</p>' % b("Each criterion also counts if the patient is on treatment for it. Add moderate alcohol (140–350 g/week women, 210–420 g/week men) and it becomes MetALD.", "يُحتسب كل معيار أيضًا إذا كان المريض يتعالج منه. ومع الكحول المتوسط (140–350 غ/أسبوع للنساء، و210–420 للرجال) يصبح MetALD."),
+    "MASLD equals steatosis plus at least one of five cardiometabolic criteria plus no other cause. Criteria: BMI 25 or more or large waist; fasting glucose 5.6 mmol/L or more, HbA1c 5.7 percent or more, or type 2 diabetes; blood pressure 130/85 or more; triglycerides 1.70 mmol/L or more; HDL 1.0 or less in men, 1.3 or less in women.")
+
+REF_FIGS["cirrhosis"] = fig(
+    "Baveno VIII rule of five, and the cirrhosis checklist", "قاعدة الخمسات في Baveno VIII، وقائمة التشمّع",
+    scale("Liver stiffness (VCTE)", "صلابة الكبد (VCTE)", [
+        ("ok", "&lt;10", "cACLD unlikely", "مرض متقدّم غير مرجّح"),
+        ("mid", "10–15", "Suggestive of cACLD", "يوحي بمرض متقدّم"),
+        ("stop", "&gt;15", "Highly suggestive of cACLD", "يوحي بقوة بمرض متقدّم"),
+        ("dark", "&ge;25", "Rules in CSPH*", "يثبت ارتفاع ضغط بابي هام*")], "kPa")
+    + '<p class="lf-note lf-tight">%s</p>' % b("*In viral or alcohol-related disease, and in MASLD with BMI &lt;30. &le;15 kPa with platelets &ge;150 rules out CSPH.", "*في الأمراض الفيروسية والكحولية، وفي MASLD مع مؤشر كتلة &lt;30. و&le;15 مع صفائح &ge;150 ينفي ارتفاع الضغط البابي الهام.")
+    + tiles([("scan", "HCC surveillance: ultrasound &plusmn; AFP every 6 months", "مراقبة سرطان الكبد: أشعة صوتية &plusmn; AFP كل 6 أشهر"),
+             ("pill", "CSPH: non-selective beta-blocker, carvedilol preferred", "ارتفاع ضغط بابي هام: حاصر بيتا غير انتقائي، ويُفضّل الكارفيديلول"),
+             ("needle", "Vaccinate against hepatitis A and B", "التطعيم ضد التهاب الكبد A وB"),
+             ("bowl", "Sarcopenia: avoid long fasts, enough protein", "ضمور العضلات: تجنّب الصيام الطويل، وبروتين كافٍ"),
+             ("heart", "Keep statins, diabetes care and weight management", "استمر في الستاتينات وعلاج السكري وإدارة الوزن"),
+             ("arrow", "First decompensation: transplant assessment", "أول فقدان للمعاوضة: تقييم للزراعة")], "three"),
+    "Baveno VIII liver stiffness: below 10 kPa cACLD unlikely, 10 to 15 suggestive, above 15 highly suggestive, 25 or more rules in CSPH in viral, alcohol-related and MASLD with BMI below 30. Checklist: 6-monthly HCC surveillance, carvedilol for CSPH, hepatitis A and B vaccines, protein and no long fasts, continue statins and diabetes care, transplant assessment after first decompensation.")
+
+REF_FIGS["ramadan-clinic"] = fig(
+    "Who may fast, and when to break the fast", "من يمكنه الصيام، ومتى يُفطر",
+    cols([("ok", "check", "Can usually fast", "يمكنه الصيام عادة",
+           [("MASLD without advanced fibrosis", "MASLD دون تليّف متقدّم"), ("Stable liver transplant, after assessment", "زراعة كبد مستقرة، بعد التقييم")]),
+          ("mid", "alert", "After assessment, close follow-up", "بعد التقييم ومع متابعة دقيقة",
+           [("Advanced fibrosis", "تليّف متقدّم"), ("Compensated (Child–Pugh A) cirrhosis", "تشمّع معاوَض (Child–Pugh A)")]),
+          ("stop", "cross", "Advise against / often not", "يُنصح بعدم الصيام / غالبًا لا",
+           [("Decompensated (Child–Pugh B/C) cirrhosis", "تشمّع غير معاوَض (Child–Pugh B/C)"), ("HCC on treatment; recent or complicated transplant", "سرطان كبد تحت العلاج؛ زراعة حديثة أو معقّدة")])])
+    + '<p class="lf-centre">%s%s</p>' % (ico("alert", "big"), b("Break the fast: glucose &lt;70 or &gt;300 mg/dL (&lt;3.9 or &gt;16.6 mmol/L), or confusion, fainting, GI bleeding or rapid abdominal swelling.", "أفطر فورًا: سكر &lt;70 أو &gt;300 ملغ/دل (&lt;3.9 أو &gt;16.6 ملمول/ل)، أو تشوّش أو إغماء أو نزيف هضمي أو انتفاخ سريع في البطن.")),
+    "Can usually fast: MASLD without advanced fibrosis, stable transplant after assessment. After assessment with close follow-up: advanced fibrosis, Child-Pugh A cirrhosis. Advise against: Child-Pugh B or C cirrhosis; often not for HCC on treatment or recent or complicated transplant. Break the fast for glucose below 70 or above 300 mg/dL, confusion, fainting, bleeding or rapid abdominal swelling.")
+
+REF_FIGS["special-groups"] = fig(
+    "Special groups at a glance", "الفئات الخاصة في لمحة",
+    '<ul class="lf-crit four">%s</ul>' % "".join([
+        crit("person", "Children", "الأطفال", "ALT from age 10 with obesity, or overweight plus risk. Abnormal: &gt;22 U/L girls, &gt;26 boys. No FIB-4.", "ALT من عمر 10 مع السمنة، أو زيادة الوزن مع عوامل خطر. غير طبيعي: &gt;22 للبنات و&gt;26 للأولاد. لا FIB-4."),
+        crit("scale", "Lean MASLD", "MASLD لدى النحفاء", "BMI &lt;25 (&lt;23 Asian). Same pathway; 3–5% weight loss helps.", "مؤشر كتلة &lt;25 (&lt;23 للآسيويين). المسار نفسه؛ وخسارة 3–5% تفيد."),
+        crit("calendar", "Under 35 / 65 and over", "تحت 35 / 65 فأكثر", "Under 35: use elastography. 65+: FIB-4 2.0, NFS 0.12.", "تحت 35: استخدم قياس الصلابة. 65+: FIB-4 عند 2.0 وNFS عند 0.12."),
+        crit("cup", "MetALD", "MetALD", "Grams per week and AUDIT-C. Treat alcohol and metabolic risk.", "غرامات أسبوعيًا وAUDIT-C. عالج الكحول والخطر الأيضي معًا.")]),
+    "Children: ALT from age 10, abnormal above 22 U/L in girls and 26 in boys, FIB-4 not valid. Lean MASLD: same pathway, 3 to 5 percent weight loss helps. Under 35 use elastography; 65 and over use FIB-4 2.0 and NFS 0.12. MetALD: measure grams per week and treat both causes.")
+
+REF_FIGS["middle-east"] = fig(
+    "MASLD in our region", "MASLD في منطقتنا",
+    people(4, "<strong>39%</strong> of the general population in MENA", "<strong>39%</strong> من عامة السكان في الشرق الأوسط وشمال أفريقيا", "mid")
+    + people(7, "<strong>69%</strong> of people with type 2 diabetes in MENA", "<strong>69%</strong> من مرضى السكري من النوع الثاني في المنطقة", "high")
+    + '<ul class="lf-bars pct trend">%s</ul>' % "".join([
+        pct_row("MENA, 2008–16", "المنطقة، 2008–16", 35, "mid"), pct_row("MENA, 2017–20", "المنطقة، 2017–20", 46, "hi"),
+        pct_row("Saudi adults, 2012", "البالغون في السعودية، 2012", 41, "mid"), pct_row("Saudi adults, 2019", "البالغون في السعودية، 2019", 44, "hi")])
+    + '<p class="lf-note">%s</p>' % b("Pooled and modelled estimates (Younossi 2024; Alqahtani 2024). The region produced only about 3% of world MASLD research in 2014–2023.", "تقديرات مجمّعة ونمذجية (Younossi 2024؛ Alqahtani 2024). ولم تنتج المنطقة سوى نحو 3% من أبحاث MASLD عالميًا في 2014–2023."),
+    "MASLD affects about 39 percent of the general population and 69 percent of people with type 2 diabetes in the Middle East and North Africa. It rose from 35 percent in 2008 to 2016 to 46 percent in 2017 to 2020. In Saudi adults it rose from 41 percent in 2012 to 44 percent in 2019.")

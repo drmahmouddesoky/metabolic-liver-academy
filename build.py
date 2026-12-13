@@ -332,12 +332,12 @@ def all_sources():
 
 def cell(c):
     if isinstance(c, tuple):
-        return bi(esc(c[0]), esc(c[1]))
+        return bi(esc(c[0]), FG.ltr_cmp(esc(c[1])))
     return '<span dir="ltr">%s</span>' % esc(c)
 
 
 def pair(p, tag="span"):
-    return bi(esc(p[0]), esc(p[1]), tag)
+    return bi(esc(p[0]), FG.ltr_cmp(esc(p[1])), tag)
 
 
 REF_MODULE = {
@@ -1105,6 +1105,22 @@ def courses_listing(live):
     return "\n".join(out)
 
 
+_SKIP = re.compile(r"(<(script|style|title|option|textarea)\b.*?</\2>|<[^>]*>)", re.S)
+
+
+def ltr_signs(page):
+    """Arabic pages: keep "<", ">", "≤", "≥" with their numbers left-to-right, so a
+    right-to-left line never shows them mirrored (">=65" turning into "<=65")."""
+    out, i = [], 0
+    for m in _SKIP.finditer(page):
+        out.append(FG.ltr_cmp(page[i:m.start()]))
+        out.append(m.group(0))
+        i = m.end()
+    out.append(FG.ltr_cmp(page[i:]))
+    page = "".join(out)
+    return re.sub(r'<bdi dir="ltr">(<bdi dir="ltr">[^<]*</bdi>)</bdi>', r"\1", page)
+
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
@@ -1166,6 +1182,8 @@ def main():
         src = chrome.add_chrome(src, rel)
         for lang, prefix in (("en", ""), ("ar", "ar/")):
             out = split(src, rel, lang)
+            if lang == "ar":
+                out = ltr_signs(out)
             write(prefix + rel, out)
             entry = search_entry(out, rel)
             if entry:
