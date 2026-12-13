@@ -204,6 +204,7 @@ write Arabic and English as separate sections, and never include patient details
 - Share pictures (shown on WhatsApp, LinkedIn, X): `images/og-en.png`, `images/og-ar.png` and one per
   main page in `images/og/`. To redraw them after changing a page title, see `scripts/make_share_images.js`.
   Each patient question, course module and reference page also has its own preview (`images/og/`) and a square
+  card; each printable guide has a square
   "Share as picture" card (`images/cards/`). After changing a title or its short
   summary, redraw them with `scripts/make_page_cards.js`, then run `python3 build.py`.
 - `manifest.webmanifest`, `sw.js` and `icons/` make the site installable on phones. `sw.js` always loads the newest pages when online and keeps the last copy for offline use.

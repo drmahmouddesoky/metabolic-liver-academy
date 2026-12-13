@@ -144,6 +144,29 @@ def share_btn(href, title_en, title_ar, text_en="", text_ar="", card=""):
                                        ' data-card="%s"' % card if card else "", bi("Share", "مشاركة"))
 
 
+def guide_share_buttons(page):
+    """A Share button under the summary of each printable guide (guides.html).
+    The shared summary is the guide's <p class="sub">, or its data-share-en / data-share-ar."""
+    def en_ar(fragment):
+        got = dict(re.findall(r'<span data-lang="(en|ar)">(.*?)</span>', fragment, re.S))
+        return [H.unescape(re.sub(r"<[^>]+>", "", got.get(k, ""))).strip() for k in ("en", "ar")]
+
+    def add(m):
+        art = m.group(0)
+        gid = m.group(1)
+        h2 = re.search(r"<h2>(.*?)</h2>", art, re.S)
+        sub = re.search(r'(<p class="sub">(.*?)</p>)', art, re.S)
+        if not h2 or not sub:
+            return art
+        (t_en, t_ar), (d_en, d_ar) = en_ar(h2.group(1)), en_ar(sub.group(2))
+        # a guide can give its own share summary when its .sub does not stand alone
+        own = dict(re.findall(r'data-share-(en|ar)="([^"]*)"', m.group(0).split(">", 1)[0]))
+        d_en, d_ar = H.unescape(own.get("en", d_en)), H.unescape(own.get("ar", d_ar))
+        btn = '<p class="guide-share no-print">%s</p>' % share_btn("guides.html#" + gid, t_en, t_ar, d_en, d_ar, "guides-" + gid)
+        return art.replace(sub.group(1), sub.group(1) + btn, 1)
+    return re.sub(r'<article class="guide" id="([\w-]+)"[^>]*>.*?</article>', add, page, flags=re.S)
+
+
 def learn_pic(pic):
     """Picture under a patient page title; each language may use its own file."""
     figs = []
@@ -1102,6 +1125,7 @@ def main():
             pages["modules/%s.html" % mod["slug"]] = module_page(mod, locked=mod.get("locked", False))
             n_course += 1
     pages["academy.html"] = pages["academy.html"].replace("%%COURSES%%", courses_listing(live))
+    pages["guides.html"] = guide_share_buttons(pages["guides.html"])
     pages["ref.html"] = ref_index()
     for pg in R.PAGES:
         pages["ref/%s.html" % pg["slug"]] = ref_page(pg)
