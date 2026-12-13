@@ -714,6 +714,7 @@ html[lang="ar"] .foot-h { letter-spacing: 0; font-size: 0.9rem; }
 html[dir="rtl"] .qcard-foot { padding: 8px 18px 10px 12px; }
 .share-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.85rem; color: var(--pine); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
 .mod-share { margin: 14px 0 0; }
+.guide-share { margin: -8px 0 20px; }
 .share-btn:hover { background: var(--pine-tint); }
 .share-btn svg { width: 15px; height: 15px; }
 .qmeta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; }
