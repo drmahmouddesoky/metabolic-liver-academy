@@ -28,6 +28,7 @@ SITE = "https://metabolicliveracademy.org/"
 SECURITY_TXT_EXPIRES = "2027-11-01T00:00:00.000Z"
 sys.path.insert(0, os.path.join(ROOT, "content"))
 import learn as L  # noqa: E402
+import figures as FG  # noqa: E402  (drawn infographics for patient pages)
 import ref as R  # noqa: E402
 import modules as M  # noqa: E402
 import gi_modules as G  # noqa: E402  GI & Microbiome series
@@ -204,6 +205,8 @@ def learn_page(it):
                % (bi("In short", "باختصار"), bi(esc(it["short"]["en"]), esc(it["short"]["ar"]))))
     out.append('<p class="qmeta small muted">%s %s</p>' % (bi("%d min read" % read_min(it, "en"), "قراءة %d دقيقة" % read_min(it, "ar")),
                share_btn("%s.html" % it["slug"], it["q"]["en"], it["q"]["ar"], it["short"]["en"], it["short"]["ar"], it["slug"])))
+    if it["slug"] in FG.FIGS:  # drawn infographic, see content/figures.py
+        out.append(FG.FIGS[it["slug"]])
     for en, ar in zip(it["body"]["en"], it["body"]["ar"]):
         out.append("<p>%s</p>" % bi(esc(en), esc(ar)))
     if it.get("bullets"):
@@ -329,12 +332,12 @@ def all_sources():
 
 def cell(c):
     if isinstance(c, tuple):
-        return bi(esc(c[0]), esc(c[1]))
+        return bi(esc(c[0]), FG.ltr_cmp(esc(c[1])))
     return '<span dir="ltr">%s</span>' % esc(c)
 
 
 def pair(p, tag="span"):
-    return bi(esc(p[0]), esc(p[1]), tag)
+    return bi(esc(p[0]), FG.ltr_cmp(esc(p[1])), tag)
 
 
 REF_MODULE = {
@@ -394,6 +397,8 @@ def ref_page(pg):
             'For the evidence, graded recommendations, a case and self-test questions, read <a href="../modules/%s.html">Module %d: %s</a>.' % (ms, m["number"], esc(m["title"]["en"])),
             'للاطلاع على الأدلة والتوصيات المصنّفة وحالة سريرية وأسئلة للتقييم الذاتي، اقرأ <a href="../modules/%s.html">الوحدة %d: %s</a>.' % (ms, m["number"], esc(m["title"]["ar"]))))
     out.append("</section>")
+    if pg["slug"] in FG.REF_FIGS:  # drawn infographic, see content/figures.py
+        out.append(FG.REF_FIGS[pg["slug"]])
     for n, sec in enumerate(pg["sections"], 1):
         out.append('<h2 id="s%d"><span class="num">%d</span>%s</h2>' % (n, n, pair(sec["h"])))
         for p in sec.get("p", []):
@@ -674,6 +679,8 @@ def module_page(mod, locked=False):
             n += 1
             toc.append('<li><a href="#%s">%s</a></li>' % (b[2], A(esc(b[1][0]), esc(b[1][1]))))
             body.append('<h2 id="%s"><span class="num">%d</span>%s</h2>' % (b[2], n, A(esc(b[1][0]), esc(b[1][1]))))
+            if (mod["slug"], b[2]) in FG.MOD_FIGS:  # drawn infographic, see content/figures.py
+                body.append(FG.MOD_FIGS[(mod["slug"], b[2])])
         elif kind == "p":
             body.append("<p>%s</p>" % pc(b[1]))
         elif kind == "ul":
@@ -1100,6 +1107,22 @@ def courses_listing(live):
     return "\n".join(out)
 
 
+_SKIP = re.compile(r"(<(script|style|title|option|textarea)\b.*?</\2>|<[^>]*>)", re.S)
+
+
+def ltr_signs(page):
+    """Arabic pages: keep "<", ">", "≤", "≥" with their numbers left-to-right, so a
+    right-to-left line never shows them mirrored (">=65" turning into "<=65")."""
+    out, i = [], 0
+    for m in _SKIP.finditer(page):
+        out.append(FG.ltr_cmp(page[i:m.start()]))
+        out.append(m.group(0))
+        i = m.end()
+    out.append(FG.ltr_cmp(page[i:]))
+    page = "".join(out)
+    return re.sub(r'<bdi dir="ltr">(<bdi dir="ltr">[^<]*</bdi>)</bdi>', r"\1", page)
+
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full) or ROOT, exist_ok=True)
@@ -1161,6 +1184,8 @@ def main():
         src = chrome.add_chrome(src, rel)
         for lang, prefix in (("en", ""), ("ar", "ar/")):
             out = split(src, rel, lang)
+            if lang == "ar":
+                out = ltr_signs(out)
             write(prefix + rel, out)
             entry = search_entry(out, rel)
             if entry:

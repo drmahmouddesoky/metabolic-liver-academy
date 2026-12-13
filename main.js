@@ -401,15 +401,20 @@
   document.querySelectorAll('[data-videos]').forEach(function (box) {
     var list = (window.MLA_VIDEOS || []).filter(function (v) { return v && ytId(v.id) && !(v.archive && box.hasAttribute('data-limit')); }).slice(0, +box.getAttribute('data-limit') || 99);
     var embed = box.hasAttribute('data-embed');
+    var vEn = html.lang !== 'ar';
     box.innerHTML = list.map(function (v) {
-      var info = '<div><strong>' + esc(v.title) + '</strong><small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
+      var vt = (vEn && v.title_en) || v.title;
+      var vl = vEn && v.title_en ? ' lang="en" dir="ltr"' : ' lang="ar" dir="rtl"';
+      var info = '<div><strong>' + esc(vt) + '</strong>' +
+        (vEn && v.title_en ? '<span class="video-lang">Video in Arabic</span>' : '') + '<small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
         (v.archive ? '<span class="video-archive" dir="auto">' + t('Archive talk. Treatment advice may be out of date.', 'محاضرة من الأرشيف، وقد تكون معلومات العلاج قديمة.') + '</span>' : '') + '</div>';
-      var cover = safeUrl(v.cover) ? '<img class="video-cover" src="' + esc((html.lang === 'ar' ? '../' : '') + safeUrl(v.cover)) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '';
+      var cv = safeUrl((vEn && v.cover_en) || v.cover);
+      var cover = cv ? '<img class="video-cover" src="' + esc((html.lang === 'ar' ? '../' : '') + cv) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '';
       if (embed) {
-        return '<div class="video" lang="ar" dir="rtl"><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + cover +
-          PLAY + '<em>' + esc(v.length) + '</em><span class="visually-hidden">' + t('Play video: ', 'شغّل المقطع: ') + esc(v.title) + '</span></button>' + info + '</div>';
+        return '<div class="video"' + vl + '><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(vt) + '">' + cover +
+          PLAY + '<em>' + esc(v.length) + '</em><span class="visually-hidden">' + t('Play video: ', 'شغّل المقطع: ') + esc(vt) + '</span></button>' + info + '</div>';
       }
-      return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener" lang="ar" dir="rtl">' +
+      return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener"' + vl + '>' +
         '<span class="video-thumb" aria-hidden="true">' + cover + PLAY + '<em>' + esc(v.length) + '</em></span>' + info + '</a>';
     }).join('');
     if (!embed) return;
@@ -460,7 +465,7 @@
   };
   var EXPERT_AUD = { patients: ['For patients', 'للمرضى'], physicians: ['For physicians', 'للأطباء'] };
   var ASSET = html.lang === 'ar' ? '../' : '';   /* expert pages sit at the top of each language folder */
-  var EXPERTS = (window.MLA_EXPERTS || []).filter(function (e) { return e && e.id && (e.sample === true || e.approved === true); });
+  var EXPERTS = (window.MLA_EXPERTS || []).filter(function (e) { return e && e.id && (e.sample === true || e.approved === true || e.upcoming === true); });
   function xf(e, k) { return e[k + '_' + html.lang] || e[k + '_en'] || ''; }
   function xlist(e, k) { return e[k + '_' + html.lang] || e[k + '_en'] || []; }
   function initials(name) {
@@ -472,6 +477,18 @@
     if (safeUrl(e.photo)) return '<img src="' + esc(ASSET + safeUrl(e.photo)) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">';
     return e.sample ? PERSON_ICON : '<span aria-hidden="true">' + esc(initials(e.name_en || e.name_ar)) + '</span>';
   }
+  // Specialty pictures for the "coming soon" cards (data/experts.js: icon)
+  var SPEC_ICONS = {
+    liver: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5C2.5 6 6 4 11 4c5.5 0 10.5 1 10.5 4.2 0 3-3.4 5-7.2 6.8C11.5 16.3 9.6 19 7 19c-3 0-4.5-4.3-4.5-9.5z"/><path d="M12 4.5c-.6 2.6-.4 5.3 1 7.6"/></svg>',
+    scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9l1.5-2"/></svg>',
+    drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>',
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1C9.5 14.4 12 13 13 12"/></svg>',
+    pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9v6"/></svg>',
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+    flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>'
+  };
+  var SOON_BADGE = '<span class="sample-badge soon-badge">' + t('Interview coming soon', 'لقاء قريبًا') + '</span>';
   var SAMPLE_BADGE = '<span class="sample-badge">' + t('Sample entry, not a real person', 'مثال، وليس شخصًا حقيقيًا') + '</span>';
   function expertTags(e) {
     return (e.topics || []).filter(function (k) { return EXPERT_TOPICS[k]; }).map(function (k) { return '<span class="chip">' + t(EXPERT_TOPICS[k][0], EXPERT_TOPICS[k][1]) + '</span>'; }).join('') +
@@ -490,9 +507,20 @@
       var list = EXPERTS.filter(function (e) {
         return (!exState.topic || (e.topics || []).indexOf(exState.topic) > -1) && (!exState.aud || (e.audience || []).indexOf(exState.aud) > -1);
       });
-      document.getElementById('ex-count').textContent = list.length
-        ? t(list.length + (list.length === 1 ? ' interview' : ' interviews'), 'عدد اللقاءات: ' + list.length) : '';
+      var nReal = list.filter(function (e) { return !e.upcoming; }).length;
+      document.getElementById('ex-count').textContent = !list.length ? '' : nReal
+        ? t(nReal + (nReal === 1 ? ' interview' : ' interviews'), 'عدد اللقاءات: ' + nReal)
+        : t('Interviews in preparation, by specialty', 'لقاءات قيد الإعداد حسب التخصص');
       exGrid.innerHTML = list.length ? list.map(function (e) {
+        if (e.upcoming) {
+          return '<div class="expert-card is-sample is-upcoming' + (e.color ? ' exc-' + esc(e.color) : '') + '">' +
+            '<span class="ex-photo">' + (SPEC_ICONS[e.icon] || PERSON_ICON) + '</span><span class="ex-body">' + SOON_BADGE +
+            '<strong class="ex-name">' + esc(xf(e, 'name')) + '</strong>' +
+            '<span class="ex-title">' + esc(xf(e, 'title')) + '</span>' +
+            (xf(e, 'bio') ? '<span class="ex-bio">' + esc(xf(e, 'bio')) + '</span>' : '') +
+            '<span class="ex-topic">' + esc(xf(e, 'topic')) + '</span>' +
+            '<span class="ex-tags">' + expertTags(e) + '</span></span></div>';
+        }
         return '<a class="expert-card' + (e.sample ? ' is-sample' : '') + '" href="expert.html?id=' + encodeURIComponent(e.id) + '">' +
           '<span class="ex-photo">' + expertPhoto(e, 96) + '</span><span class="ex-body">' +
           (e.sample ? SAMPLE_BADGE : '') +
@@ -517,7 +545,7 @@
   var exPage = document.getElementById('expert-page');
   if (exPage) {
     var exId = new URLSearchParams(location.search).get('id');
-    var ex = EXPERTS.filter(function (e) { return e.id === exId; })[0];
+    var ex = EXPERTS.filter(function (e) { return e.id === exId && !e.upcoming; })[0];
     if (!ex) {
       exPage.innerHTML = '<header class="page-head"><div class="wrap"><h1>' + t('We could not find this expert', 'لم نعثر على هذا الخبير') + '</h1>' +
         '<p><a href="experts.html">' + t('See all expert interviews', 'اطّلع على كل لقاءات الخبراء') + '</a></p></div></header>';
@@ -605,7 +633,7 @@
   /* Home page: upcoming live expert sessions (real, approved experts only) */
   document.querySelectorAll('[data-expert-sessions]').forEach(function (box) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var list = EXPERTS.filter(function (e) { return !e.sample && e.session && parseDate(e.session) >= today; })
+    var list = EXPERTS.filter(function (e) { return !e.sample && !e.upcoming && e.session && parseDate(e.session) >= today; })
       .sort(function (a, b) { return parseDate(a.session) - parseDate(b.session); }).slice(0, 3);
     if (!list.length) {
       box.innerHTML = '<p class="empty">' + t('New interviews with liver, metabolic and obesity experts are being prepared. Session dates will appear here and in ',
