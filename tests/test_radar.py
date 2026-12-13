@@ -145,4 +145,6 @@ with tempfile.TemporaryDirectory() as tmp:
             assert '"p":"43163768"' in f.read()
     finally:
         R.OUT, R.OUT_RECENT = out, out_recent
+assert R.animal_only("Seed oil in Guinea Pigs Fed a High-Fat Diet")
+assert not R.animal_only("Fatty liver in Guinea: A prospective cohort study")
 print("Radar relevance and excluded types: all checks passed")

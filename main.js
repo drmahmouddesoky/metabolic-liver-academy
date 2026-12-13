@@ -402,13 +402,15 @@
     var list = (window.MLA_VIDEOS || []).filter(function (v) { return v && ytId(v.id); }).slice(0, +box.getAttribute('data-limit') || 99);
     var embed = box.hasAttribute('data-embed');
     box.innerHTML = list.map(function (v) {
-      var info = '<div><strong>' + esc(v.title) + '</strong><small>' + esc(v.length) + ' · ' + esc(v.year) + '</small></div>';
+      var info = '<div><strong>' + esc(v.title) + '</strong><small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
+        (v.archive ? '<span class="video-archive" dir="auto">' + t('Archive talk. Treatment advice may be out of date.', 'محاضرة من الأرشيف، وقد تكون معلومات العلاج قديمة.') + '</span>' : '') + '</div>';
+      var cover = safeUrl(v.cover) ? '<img class="video-cover" src="' + esc((html.lang === 'ar' ? '../' : '') + safeUrl(v.cover)) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '';
       if (embed) {
-        return '<div class="video" lang="ar" dir="rtl"><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' +
+        return '<div class="video" lang="ar" dir="rtl"><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + cover +
           PLAY + '<em>' + esc(v.length) + '</em><span class="visually-hidden">' + t('Play video: ', 'شغّل المقطع: ') + esc(v.title) + '</span></button>' + info + '</div>';
       }
       return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener" lang="ar" dir="rtl">' +
-        '<span class="video-thumb" aria-hidden="true">' + PLAY + '<em>' + esc(v.length) + '</em></span>' + info + '</a>';
+        '<span class="video-thumb" aria-hidden="true">' + cover + PLAY + '<em>' + esc(v.length) + '</em></span>' + info + '</a>';
     }).join('');
     if (!embed) return;
     box.addEventListener('click', function (e) {
@@ -707,6 +709,9 @@
      FIB-4 = (age × AST) / (platelets × √ALT)
      Rule-out < 1.30 (use < 2.0 from age 65); rule-in >= 2.67.
      Not validated under age 35. */
+  function unusualNote(names) {
+    return '<strong>' + t('Very unusual value: ', 'قيمة غير معتادة جدًا: ') + esc(names.join(t(', ', '، '))) + t('. Please check it before using this result.', '. يرجى التأكد منها قبل الاعتماد على النتيجة.') + '</strong>';
+  }
   var fib = document.getElementById('fib4-form');
   if (fib) {
     fib.addEventListener('submit', function (e) {
@@ -726,7 +731,8 @@
         out.focus();
         return;
       }
-      var score = (age * ast) / (plt * Math.sqrt(alt));
+      /* round first, so the number shown and the risk group always agree */
+      var score = Math.round((age * ast) / (plt * Math.sqrt(alt)) * 100) / 100;
       var low = age >= 65 ? 2.0 : 1.3;
       var cls, head, body;
       if (score < low) {
@@ -746,6 +752,11 @@
           'توصي الإرشادات بفحص من الخط الثاني: قياس مرونة الكبد العابر (مثل فيبروسكان) أو اختبار ELF.');
       }
       var notes = [];
+      var odd = [];
+      if (ast > 1000) odd.push('AST');
+      if (alt > 1000) odd.push('ALT');
+      if (plt > 700) odd.push(t('platelets', 'الصفائح'));
+      if (odd.length) notes.push(unusualNote(odd));
       if (age < 35) notes.push(t('FIB-4 is not validated under age 35: do not rely on this result; use elastography if concerned.', 'مؤشر FIB-4 غير مُعتمد تحت سن 35: لا تعتمد على هذه النتيجة، واستخدم قياس مرونة الكبد عند القلق.'));
       if (ast > 200 || alt > 200) notes.push(t('AST or ALT is very high. Acute liver injury can make FIB-4 misleading; repeat when stable.', 'قيمة AST أو ALT مرتفعة جدًا. قد تجعل إصابة الكبد الحادة FIB-4 مضلّلًا، فأعد الحساب عند الاستقرار.'));
       if (age >= 65) notes.push(t('Age 65 or over: lower cut-off of 2.0 used.', 'العمر 65 سنة أو أكثر: استُخدم الحد الأدنى 2.0.'));
@@ -810,6 +821,9 @@
           'توصي الإرشادات بفحص من الخط الثاني: قياس مرونة الكبد العابر (مثل فيبروسكان) أو اختبار ELF.');
       }
       var notes = [t('BMI used: ' + bmi.toFixed(1) + ' kg/m².', 'مؤشر كتلة الجسم المستخدم: ' + bmi.toFixed(1) + ' كغ/م².')];
+      var odd = [['AST', ast, 1000], ['ALT', alt, 1000], [t('platelets', 'الصفائح'), plt, 700], [t('weight', 'الوزن'), wt, 250]]
+        .filter(function (x) { return x[1] > x[2]; }).map(function (x) { return x[0]; });
+      if (odd.length) notes.unshift(unusualNote(odd));
       if (age < 35) notes.push(t('NFS is not validated under age 35: do not rely on this result; use elastography if concerned.', 'مؤشر NFS غير مُعتمد تحت سن 35: لا تعتمد على هذه النتيجة، واستخدم قياس مرونة الكبد عند القلق.'));
       if (age >= 65) notes.push(t('Age 65 or over: lower cut-off of 0.12 used.', 'العمر 65 سنة أو أكثر: استُخدم الحد الأدنى 0.12.'));
       if (bmi >= 35 || dm === '1') notes.push(t('Severe obesity or diabetes raises NFS; a high score may overestimate risk. Confirm with a second-line test.', 'السمنة الشديدة أو السكري ترفع NFS، وقد تبالغ النتيجة المرتفعة في تقدير الخطر. أكّدها بفحص من الخط الثاني.'));

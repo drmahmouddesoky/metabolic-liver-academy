@@ -25,7 +25,7 @@ Do not edit the generated `*.html` files directly; they are overwritten by the b
 `data/experts.js` on GitHub and commit.
 
 `SECURITY.md` explains the site's security measures and how to report a problem;
-`ROADMAP.md` is the plan for the next courses. `REVIEW.md` is the medical review checklist. `ASSETS.md` records where every image comes from and its licence; update it when you add an image.
+The course plan and the medical review checklist are kept privately by the founder, not in this public repository. `ASSETS.md` records where every image comes from and its licence; update it when you add an image.
 
 `tests/test_csp.py` checks that every built page carries its Content Security Policy and has no
 inline handlers or styles (the policy would block them). Use classes from `style.css` instead of

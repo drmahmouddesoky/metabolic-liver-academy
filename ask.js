@@ -70,6 +70,29 @@
     return b;
   }
 
+  /* Replace the file-name label with the page's own heading, in the page's language.
+     Two links that turn out to have the same heading are shown once. */
+  function realTitle(a) {
+    var url = new URL(a.getAttribute('href'), location.href);
+    if (url.origin !== location.origin) return;
+    if (AR && url.pathname.indexOf('/ar/') < 0) {
+      var root = new URL('.', location.href).pathname.replace(/ar\/$/, '');
+      url.pathname = url.pathname.replace(root, root + 'ar/');
+      a.href = url.href;
+    }
+    fetch(url.href).then(function (r) { return r.ok ? r.text() : ''; }).then(function (s) {
+      var h = s && new DOMParser().parseFromString(s, 'text/html').querySelector('h1');
+      if (!h) return;
+      var other = h.querySelector('[data-lang="' + (AR ? 'en' : 'ar') + '"]');
+      if (other) other.remove();
+      a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+      var all = a.parentNode ? a.parentNode.querySelectorAll('a') : [];
+      for (var i = 0; i < all.length; i++) {
+        if (all[i] !== a && all[i].textContent === a.textContent) { a.remove(); return; }
+      }
+    }).catch(function () { /* keep the simple label */ });
+  }
+
   function addSources(bubble, urls) {
     var seen = {}, list = [];
     for (var i = 0; i < urls.length; i++) {
@@ -83,6 +106,7 @@
       var a = el('a', null, pageName(list[j]));
       a.href = list[j];
       box.appendChild(a);
+      realTitle(a);
     }
     bubble.appendChild(box);
   }

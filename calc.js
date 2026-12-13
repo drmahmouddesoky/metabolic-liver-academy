@@ -24,21 +24,21 @@
     age: { k: 'n', en: 'Age', ar: 'العمر', unit: 'years', unitAr: 'سنة', min: 18, max: 100 },
     sex: { k: 's', en: 'Sex', ar: 'الجنس', opts: SEX },
     dm: { k: 's', en: 'Type 2 diabetes', ar: 'السكري من النوع الثاني', opts: YESNO },
-    wt: { k: 'n', en: 'Weight', ar: 'الوزن', unit: 'kg', unitAr: 'كغ', min: 25, max: 350 },
+    wt: { k: 'n', en: 'Weight', ar: 'الوزن', unit: 'kg', unitAr: 'كغ', min: 25, max: 350, warn: 250 },
     ht: { k: 'n', en: 'Height', ar: 'الطول', unit: 'cm', unitAr: 'سم', min: 100, max: 230 },
     waist: { k: 'n', en: 'Waist', ar: 'محيط الخصر', unit: 'cm', unitAr: 'سم', min: 40, max: 250 },
-    ast: { k: 'n', en: 'AST', ar: 'AST', unit: 'U/L', min: 3, max: 2000 },
-    alt: { k: 'n', en: 'ALT', ar: 'ALT', unit: 'U/L', min: 3, max: 2000 },
-    ggt: { k: 'n', en: 'GGT', ar: 'GGT', unit: 'U/L', min: 3, max: 3000 },
-    plt: { k: 'n', en: 'Platelets', ar: 'الصفائح الدموية', unit: '×10⁹/L', min: 10, max: 1000 },
-    tg: { k: 'n', en: 'Triglycerides', ar: 'الدهون الثلاثية', units: [['mg', 'mg/dL', 1], ['mmol', 'mmol/L', 88.57]], min: 20, max: 3000 },
-    glu: { k: 'n', en: 'Fasting glucose', ar: 'سكر الصيام', units: [['mmol', 'mmol/L', 1], ['mg', 'mg/dL', 1 / 18]], min: 2, max: 40 },
-    ins: { k: 'n', en: 'Fasting insulin', ar: 'إنسولين الصيام', unit: 'µU/mL', min: 0.5, max: 300 },
+    ast: { k: 'n', en: 'AST', ar: 'AST', unit: 'U/L', min: 3, max: 2000, warn: 1000 },
+    alt: { k: 'n', en: 'ALT', ar: 'ALT', unit: 'U/L', min: 3, max: 2000, warn: 1000 },
+    ggt: { k: 'n', en: 'GGT', ar: 'GGT', unit: 'U/L', min: 3, max: 3000, warn: 1500 },
+    plt: { k: 'n', en: 'Platelets', ar: 'الصفائح الدموية', unit: '×10⁹/L', min: 10, max: 1000, warn: 700 },
+    tg: { k: 'n', en: 'Triglycerides', ar: 'الدهون الثلاثية', units: [['mg', 'mg/dL', 1], ['mmol', 'mmol/L', 88.57]], min: 20, max: 3000, warn: 1500 },
+    glu: { k: 'n', en: 'Fasting glucose', ar: 'سكر الصيام', units: [['mmol', 'mmol/L', 1], ['mg', 'mg/dL', 1 / 18]], min: 2, max: 40, warn: 25 },
+    ins: { k: 'n', en: 'Fasting insulin', ar: 'إنسولين الصيام', unit: 'µU/mL', min: 0.5, max: 300, warn: 100 },
     lsm: { k: 'n', en: 'Liver stiffness (LSM)', ar: 'صلابة الكبد (LSM)', unit: 'kPa', min: 1.5, max: 75 },
     cap: { k: 'n', en: 'CAP', ar: 'CAP', unit: 'dB/m', min: 100, max: 400 },
     capOpt: { k: 'n', en: 'CAP (optional)', ar: 'CAP (اختياري)', unit: 'dB/m', min: 100, max: 400, opt: true, key: 'cap' },
     iqr: { k: 'n', en: 'IQR/median (optional)', ar: 'IQR/الوسيط (اختياري)', unit: '%', min: 0, max: 100, opt: true },
-    pltOpt: { k: 'n', en: 'Platelets (optional)', ar: 'الصفائح (اختياري)', unit: '×10⁹/L', min: 10, max: 1000, opt: true, key: 'plt' },
+    pltOpt: { k: 'n', en: 'Platelets (optional)', ar: 'الصفائح (اختياري)', unit: '×10⁹/L', min: 10, max: 1000, warn: 700, opt: true, key: 'plt' },
     waistOpt: { k: 'n', en: 'Waist (optional)', ar: 'محيط الخصر (اختياري)', unit: 'cm', unitAr: 'سم', min: 40, max: 250, opt: true, key: 'waist' }
   };
   function bmiOf(v) { return v.wt / Math.pow(v.ht / 100, 2); }
@@ -96,7 +96,7 @@
         return {
           score: fx(p, 3), cls: b,
           head: b === 'low' ? t('Cirrhosis unlikely', 'التليّف الكامل غير مرجّح') : b === 'high' ? t('Cirrhosis likely', 'التليّف الكامل مرجّح') : t('Indeterminate', 'نتيجة غير حاسمة'),
-          body: b === 'high' ? t('Guidelines suggest cirrhosis care: liver cancer surveillance every 6 months and portal hypertension assessment (Baveno VII).', 'توصي الإرشادات برعاية التليّف الكامل: مراقبة سرطان الكبد كل 6 أشهر وتقييم ارتفاع ضغط الوريد البابي (Baveno VII).') :
+          body: b === 'high' ? t('Guidelines suggest cirrhosis care: liver cancer surveillance every 6 months and portal hypertension assessment (Baveno VIII).', 'توصي الإرشادات برعاية التليّف الكامل: مراقبة سرطان الكبد كل 6 أشهر وتقييم ارتفاع ضغط الوريد البابي (Baveno VIII).') :
             b === 'low' ? t('Cirrhosis is unlikely. Use Agile 3+ to judge advanced fibrosis.', 'التليّف الكامل غير مرجّح. استخدم Agile 3+ لتقييم التليّف المتقدّم.') :
             t('Guidelines suggest specialist review, with MR elastography or biopsy only if it would change management.', 'توصي الإرشادات بمراجعة اختصاصي، مع مرونة الكبد بالرنين أو الخزعة فقط إن كانت ستغيّر الخطة.'),
           cut: t('Rule out below 0.251; rule in at 0.565 or above.', 'الاستبعاد تحت 0.251، والتأكيد عند 0.565 فأكثر.')
@@ -132,7 +132,7 @@
         else if (L < 12) { cls = 'mid'; head = t('Grey zone', 'منطقة رمادية'); body = t('8 to 12 kPa. Guidelines suggest a second test (Agile 3+ or ELF) or liver specialist review.', 'من 8 إلى 12 كيلوباسكال. توصي الإرشادات بفحص ثانٍ (Agile 3+ أو ELF) أو مراجعة اختصاصي كبد.'); }
         else if (L < 15) { cls = 'high'; head = t('Advanced fibrosis likely', 'التليّف المتقدّم مرجّح'); body = t('12 kPa or more. Guidelines suggest follow-up in a liver clinic.', '12 كيلوباسكال فأكثر. توصي الإرشادات بالمتابعة في عيادة الكبد.'); }
         else if (L < 25) { cls = 'high'; head = t('Advanced chronic liver disease likely (cACLD)', 'مرض كبدي مزمن متقدّم مرجّح (cACLD)'); body = t('15 kPa or more. Guidelines suggest liver cancer surveillance and portal hypertension assessment.', '15 كيلوباسكال فأكثر. توصي الإرشادات بمراقبة سرطان الكبد وتقييم ضغط الوريد البابي.'); }
-        else { cls = 'high'; head = t('Portal hypertension likely', 'ارتفاع ضغط الوريد البابي مرجّح'); body = t('25 kPa or more: clinically significant portal hypertension is likely (Baveno VII). Guidelines suggest specialist care.', '25 كيلوباسكال فأكثر: يُرجّح ارتفاع ضغط بابي ملحوظ سريريًا (Baveno VII). توصي الإرشادات بالرعاية الاختصاصية.'); }
+        else { cls = 'high'; head = t('Portal hypertension likely', 'ارتفاع ضغط الوريد البابي مرجّح'); body = t('25 kPa or more: clinically significant portal hypertension is likely in viral or alcohol-related disease and in MASLD without obesity (Baveno VIII). In obesity (BMI 30 or more), this cut-off is less reliable. Guidelines suggest specialist care.', '25 كيلوباسكال فأكثر: يُرجّح ارتفاع ضغط بابي ملحوظ سريريًا في أمراض الكبد الفيروسية أو الكحولية وفي MASLD دون سمنة (Baveno VIII). وفي حالات السمنة (مؤشر كتلة 30 فأكثر) يكون هذا الحد أقل دقة. توصي الإرشادات بالرعاية الاختصاصية.'); }
         return { score: fx(L, 1) + ' kPa', cls: cls, head: head, body: body,
           cut: t('Cut-offs: below 8 low, 8–12 grey, 12 or more high, 15 or more cACLD likely, 25 or more portal hypertension likely.', 'الحدود: أقل من 8 منخفض، 8–12 رمادي، 12 فأكثر مرتفع، 15 فأكثر مرض متقدّم مرجّح، 25 فأكثر ارتفاع ضغط بابي مرجّح.') };
       },
@@ -142,12 +142,12 @@
           : t('CAP ' + v.cap + ' dB/m: below about 275, so fat is less likely by CAP. Ultrasound or MRI-PDFF can help.', 'CAP ‏' + v.cap + ' dB/m: أقل من نحو 275، فالدهون أقل ترجيحًا حسب CAP. يمكن أن يساعد الموجات فوق الصوتية أو MRI-PDFF.'));
         if (v.iqr != null && v.iqr > 30 && v.lsm >= 7.1) n.push(t('IQR/median above 30%: the reading is less reliable. Repeat it.', 'نسبة IQR/الوسيط أعلى من 30%: القراءة أقل موثوقية، فأعدها.'));
         if (v.plt != null && v.lsm >= 15) n.push(v.lsm < 20 && v.plt >= 150
-          ? t('Stiffness below 20 kPa and platelets 150 or more: Baveno VII says screening endoscopy for varices can be avoided.', 'صلابة أقل من 20 وصفائح 150 فأكثر: حسب Baveno VII يمكن تجنّب منظار الكشف عن الدوالي.')
-          : t('Stiffness 20 kPa or more, or platelets below 150: Baveno VII recommends varices screening (or a beta-blocker).', 'صلابة 20 فأكثر أو صفائح أقل من 150: توصي Baveno VII بالكشف عن الدوالي (أو حاصر بيتا).'));
+          ? t('Stiffness below 20 kPa and platelets 150 or more: Baveno VIII says screening endoscopy for varices can be avoided.', 'صلابة أقل من 20 وصفائح 150 فأكثر: حسب Baveno VIII يمكن تجنّب منظار الكشف عن الدوالي.')
+          : t('Stiffness 20 kPa or more, or platelets below 150: Baveno VIII recommends varices screening (or a beta-blocker).', 'صلابة 20 فأكثر أو صفائح أقل من 150: توصي Baveno VIII بالكشف عن الدوالي (أو حاصر بيتا).'));
         n.push(t('Fast for at least 3 hours before the scan. Hepatitis flares, heart failure and cholestasis raise stiffness.', 'يجب الصيام 3 ساعات على الأقل قبل الفحص. نوبات التهاب الكبد وقصور القلب والركود الصفراوي ترفع الصلابة.'));
         return n;
       },
-      src: ['EASL–EASD–EASO MASLD guideline. J Hepatol 2024;81:492–542 · Baveno VII. J Hepatol 2022;76:959–74', 'https://doi.org/10.1016/j.jhep.2024.04.031']
+      src: ['EASL–EASD–EASO MASLD guideline. J Hepatol 2024;81:492–542 · Baveno VIII. J Hepatol 2026;85:993–1018', 'https://doi.org/10.1016/j.jhep.2024.04.031']
     },
     {
       id: 'fli', g: 'fat', en: 'Fatty Liver Index (FLI)', ar: 'مؤشر الكبد الدهني (FLI)', kind: ['Steatosis', 'التشحّم'],
@@ -208,12 +208,12 @@
           cls = rc;
           score = fx(r, 2);
           head = r < 0.5 ? t('Waist-to-height ' + fx(r, 2) + ': healthy', 'الخصر إلى الطول ' + fx(r, 2) + ': صحي') :
-            r < 0.6 ? t('Waist-to-height ' + fx(r, 2) + ': increased risk', 'الخصر إلى الطول ' + fx(r, 2) + ': خطر مرتفع') :
-            t('Waist-to-height ' + fx(r, 2) + ': high risk', 'الخصر إلى الطول ' + fx(r, 2) + ': خطر مرتفع جدًا');
+            r < 0.6 ? t('Waist-to-height ' + fx(r, 2) + ': increased risk', 'الخصر إلى الطول ' + fx(r, 2) + ': خطر متزايد') :
+            t('Waist-to-height ' + fx(r, 2) + ': high risk', 'الخصر إلى الطول ' + fx(r, 2) + ': خطر مرتفع');
           body = t('BMI ' + fx(bmi, 1) + ' (' + cat + '). Keep your waist to less than half your height.', 'مؤشر الكتلة ' + fx(bmi, 1) + ' (' + cat + '). حافظ على محيط خصرك أقل من نصف طولك.') + ' ' + body;
         }
         return { score: score, cls: cls, head: head, body: body,
-          cut: t('BMI: 25 overweight, 30 obesity (WHO). Waist-to-height: 0.5 increased, 0.6 high risk (NICE).', 'مؤشر الكتلة: 25 وزن زائد، 30 سمنة (منظمة الصحة العالمية). الخصر إلى الطول: 0.5 خطر مرتفع، 0.6 خطر مرتفع جدًا (NICE).') };
+          cut: t('BMI: 25 overweight, 30 obesity (WHO). Waist-to-height: 0.5 increased, 0.6 high risk (NICE).', 'مؤشر الكتلة: 25 وزن زائد، 30 سمنة (منظمة الصحة العالمية). الخصر إلى الطول: 0.5 خطر متزايد، 0.6 خطر مرتفع (NICE).') };
       },
       src: ['WHO obesity classification · NICE guideline NG246 on overweight and obesity (2025)', 'https://www.nice.org.uk/guidance/ng246']
     }
@@ -305,7 +305,7 @@
     var form = document.getElementById(c.id + '-form'), out = document.getElementById(c.id + '-result');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = {}, bad = [];
+      var v = {}, bad = [], odd = [];
       c.fields.forEach(function (k) {
         var f = F[k], key = f.key || k, el = document.getElementById(c.id + '-' + k), raw = el.value.trim();
         if (f.k === 's') { if (raw === '') bad.push(t(f.en, f.ar)); else v[key] = +raw; return; }
@@ -316,6 +316,7 @@
           f.units.forEach(function (uu) { if (uu[0] === u) x = x * uu[2]; });
         }
         if (!isFinite(x) || x < f.min || x > f.max) { bad.push(t(f.en, f.ar)); return; }
+        if (f.warn && x > f.warn) odd.push(t(f.en, f.ar));
         v[key] = x;
       });
       out.hidden = false;
@@ -326,6 +327,7 @@
         return;
       }
       var r = c.calc(v), notes = c.notes ? c.notes(v) : [];
+      if (odd.length) notes = [t('Very unusual value: ', 'قيمة غير معتادة جدًا: ') + odd.join(t(', ', '، ')) + t('. Please check it before using this result.', '. يرجى التأكد منها قبل الاعتماد على النتيجة.')].concat(notes);
       out.className = 'result ' + r.cls;
       out.innerHTML = '<div class="score" dir="ltr">' + esc(r.score) + '</div>' +
         '<h4>' + esc(r.head) + '</h4><p>' + esc(r.body) + '</p>' +
