@@ -1369,3 +1369,10 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 .lf-pair b { font-size: 1.8rem; color: var(--muted); }
 .lf-centre-note { text-align: center; margin: 10px 0 14px; font-size: 0.92rem; }
 @media print { .lf { break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+.lf-flow-gap { height: 12px; }
+.lf-pair .lf-res { color: var(--danger); }
+.lf-pair + .lf-cols { margin-top: 14px; }
+@media (max-width: 560px) { .lf-pair { flex-wrap: wrap; gap: 10px; } .lf-pair span { flex: 1 1 30%; text-align: center; font-size: 0.9rem; } }
+.lf-tiles.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .lf-tiles.three { grid-template-columns: repeat(2, 1fr); } }
+.lf-tiles + .lf-centre { margin: 12px 0 0; }

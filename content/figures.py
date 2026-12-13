@@ -37,6 +37,13 @@ ICONS = {
     "tea": '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M9 3v2M12 3v2"/>',
     "bowl": '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 21h8"/>',
     "falafel": '<circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="12" cy="7" r="3"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "screen": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "ball": '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+    "scale": '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9l1.5-2"/>',
+    "cake": '<path d="M4 21h16v-8H4z"/><path d="M4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0"/><path d="M12 13V9M12 6v.01"/>',
+    "box": '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
 }
 
@@ -257,3 +264,97 @@ FIGS["statins"] = fig(
             ("They protect the heart, the main danger in fatty liver", "تحمي القلب، وهو الخطر الأكبر في الكبد الدهني"),
             ("Do not stop them for mildly raised enzymes", "لا توقفها بسبب ارتفاع بسيط في الإنزيمات")])]),
     "Myth: stop your statin because of fatty liver. Fact: statins are safe in fatty liver, even with compensated cirrhosis, and protect the heart. Do not stop them for mildly raised enzymes.")
+
+
+FIGS["eating-out-and-gatherings"] = fig(
+    "Your plan for gatherings and eating out", "خطتك للعزائم والأكل خارج البيت",
+    tiles([("leaf", "Start with salad, soup or vegetables", "ابدأ بالسلطة أو الشوربة أو الخضار"),
+           ("bowl", "One plate: half vegetables, a quarter protein, a quarter rice or bread", "طبق واحد: نصفه خضار، وربعه بروتين، وربعه أرز أو خبز"),
+           ("heart", "Grilled chicken, fish or kebab, not fried", "دجاج أو سمك أو كباب مشوي، لا مقلي"),
+           ("clock", "Eat slowly and stop when comfortably full", "كُل ببطء وتوقف عند الشبع المريح"),
+           ("drop", "Water, not soft drinks or juice", "الماء بدل المشروبات الغازية والعصير"),
+           ("cake", "One sweet, a small piece, enjoyed", "حلوى واحدة، قطعة صغيرة، واستمتع بها")], "three")
+    + '<p class="lf-centre">%s%s</p>' % (ico("box", "big"), b("Delivery: grilled meal, sauce on the side, no fries or soft drink, and share a large portion.", "التوصيل: وجبة مشوية، والصلصة جانبًا، دون بطاطس مقلية أو مشروب غازي، وشارك الطبق الكبير.")),
+    "Start with salad, take one plate with half vegetables, choose grilled food, eat slowly, drink water and have one small sweet. For delivery, choose grilled, sauce on the side, no fries or soft drink, and share large portions.")
+
+FIGS["after-ramadan-eid"] = fig(
+    "From Ramadan to Eid and after", "من رمضان إلى العيد وما بعده",
+    flow([("moon", "Ramadan", "رمضان", "New habits start", "تبدأ عادات جديدة", ""),
+          ("cake", "Eid", "العيد", "Enjoy, in moderation", "استمتع باعتدال", "mid"),
+          ("calendar", "After Eid", "بعد العيد", "Back to your normal plate", "عد إلى طبقك المعتاد", "ok")])
+    + '<div class="lf-flow-gap"></div>'
+    + tiles([("walk", "Keep the evening walk", "حافظ على مشي المساء"),
+             ("cup", "Keep sugary drinks out of the house", "أبعد المشروبات السكرية عن البيت"),
+             ("pill", "Ask your doctor to return medicines to usual times and doses", "اطلب من طبيبك إعادة الأدوية لأوقاتها وجرعاتها المعتادة"),
+             ("flask", "Book your next check-up and blood tests", "احجز موعد المراجعة والتحاليل القادم")], "four"),
+    "Ramadan starts new habits, enjoy Eid in moderation, then go back to your normal plate. Keep the evening walk, keep sugary drinks out of the house, return medicines to usual times and doses with your doctor, and book your next check-up.")
+
+FIGS["alcohol-and-fatty-liver"] = fig(
+    "Alcohol and fatty liver", "الكحول والكبد الدهني",
+    '<div class="lf-pair"><span>%s%s</span><b aria-hidden="true">+</b><span>%s%s</span><b aria-hidden="true">=</b><span class="lf-res">%s%s</span></div>' % (
+        ico("weight", "big"), b("Metabolic risk", "عوامل استقلابية"),
+        ico("cup", "big"), b("Alcohol", "الكحول"),
+        ico("alert", "big"), b("MetALD: damage can be faster", "MetALD: قد يكون الضرر أسرع"))
+    + cols([("mid", "alert", "Fatty liver", "الكبد الدهني",
+             [("No amount is proven safe", "لا توجد كمية ثبت أنها آمنة"), ("Less is better", "الأقل أفضل")]),
+            ("stop", "cross", "Advanced scarring or cirrhosis", "تليّف متقدّم أو تشمّع",
+             [("Stop alcohol completely", "توقف عن الكحول تمامًا")])])
+    + '<p class="lf-note">%s</p>' % b("Be open with your doctor about how much you drink.", "كن صريحًا مع طبيبك بشأن الكمية التي تشربها."),
+    "Metabolic risk plus alcohol is called MetALD, and damage can be faster. With fatty liver no amount of alcohol is proven safe and less is better. With advanced scarring or cirrhosis, stop completely.")
+
+FIGS["vitamin-e"] = fig(
+    "Vitamin E: who is it for?", "فيتامين E: لمن هو؟",
+    cols([("ok", "check", "Safe for everyone", "آمن للجميع",
+           [("Vitamin E in food: nuts, seeds, olive oil", "فيتامين E في الطعام: المكسرات والبذور وزيت الزيتون")]),
+          ("mid", "alert", "Only if your liver doctor advises", "فقط إذا نصح به طبيب الكبد",
+           [("High-dose tablets for some adults with proven MASH, without diabetes", "أقراص بجرعة عالية لبعض البالغين المصابين بـ MASH المؤكد، دون سكري"),
+            ("Tell your doctor if you take blood thinners", "أخبر طبيبك إن كنت تتناول مميّعات الدم")]),
+          ("stop", "cross", "Not used for", "لا يُستخدم في",
+           [("Simple fatty liver", "الكبد الدهني البسيط"), ("Children, unless a specialist advises", "الأطفال، إلا بنصيحة الأخصائي"),
+            ("Buying high doses on your own", "شراء جرعات عالية من نفسك")])]),
+    "Vitamin E in food is safe for everyone. High-dose tablets only if your liver doctor advises, for some adults with proven MASH without diabetes. Not used for simple fatty liver, for children unless a specialist advises, or bought on your own.")
+
+FIGS["weight-loss-surgery"] = fig(
+    "Weight-loss surgery and the liver", "جراحة السمنة والكبد",
+    flow([("scan", "Check the liver first", "افحص الكبد أولًا", "Before any surgery", "قبل أي جراحة", ""),
+          ("plus", "Surgery", "الجراحة", "For people with obesity who qualify", "لمن يعانون السمنة وتنطبق عليهم الشروط", ""),
+          ("liver", "Liver benefit", "فائدة للكبد", "Can clear MASH and improve scarring", "قد تزيل MASH وتحسّن التليّف", "ok")])
+    + cols([("mid", "alert", "If there is cirrhosis", "إن وُجد تشمّع",
+             [("Surgery is riskier: a specialist centre only", "الجراحة أخطر: في مركز متخصص فقط")]),
+            ("ok", "check", "Endoscopic options", "الخيارات بالمنظار",
+             [("Balloon or endoscopic sleeve: less invasive, liver benefit less proven", "البالون أو التكميم بالمنظار: أقل تدخلًا، وفائدته للكبد أقل إثباتًا")])]),
+    "Check the liver before surgery. For people with obesity who qualify, surgery can clear MASH and improve scarring. With cirrhosis, surgery is riskier and needs a specialist centre. Endoscopic options are less invasive but less proven for the liver.")
+
+FIGS["not-overweight"] = fig(
+    "Normal weight, fatty liver", "وزن طبيعي وكبد دهني",
+    '<div class="lf-pair"><span>%s%s</span><b aria-hidden="true">&ne;</b><span class="lf-res">%s%s</span></div><p class="lf-centre-note">%s</p>' % (
+        ico("scale", "big"), b("A normal weight on the scale", "وزن طبيعي على الميزان"),
+        ico("liver", "big"), b("Can hide fat around the organs", "قد يخفي دهونًا حول الأعضاء"),
+        b("Lean MASLD is linked to belly fat, insulin resistance and genes, and needs the same checks.", "يرتبط الكبد الدهني لدى النحفاء بدهون البطن ومقاومة الإنسولين والجينات، ويحتاج الفحوص نفسها."))
+    + tiles([("weight", "Lose 3–5% of your weight", "أنقص 3–5% من وزنك"),
+             ("walk", "Move more", "تحرّك أكثر"),
+             ("cup", "Cut sugar and sugary drinks", "قلّل السكر والمشروبات السكرية"),
+             ("flask", "Have the same liver checks", "أجرِ فحوص الكبد نفسها")], "four"),
+    "A normal weight can hide fat around the organs. Lean MASLD is linked to belly fat, insulin resistance and genes, and needs the same checks. A 3 to 5 percent weight loss, more activity and less sugar help.")
+
+FIGS["children"] = fig(
+    "Fatty liver in children", "الكبد الدهني عند الأطفال",
+    flow([("person", "From about age 10", "من عمر 10 سنوات تقريبًا", "With obesity, or overweight plus other risks", "مع السمنة، أو زيادة الوزن مع عوامل خطر أخرى", ""),
+          ("flask", "ALT blood test", "تحليل ALT", "Adult scores like FIB-4 are not used", "لا تُستخدم مؤشرات البالغين مثل FIB-4", ""),
+          ("heart", "Paediatric specialist", "أخصائي أطفال", "With the whole family's help", "بمساعدة العائلة كلها", "ok")])
+    + '<div class="lf-flow-gap"></div>'
+    + tiles([("cup", "Fewer sugary drinks at home", "مشروبات سكرية أقل في البيت"),
+             ("ball", "More active play", "لعب أكثر حركة"),
+             ("screen", "Less screen time", "وقت أقل أمام الشاشات"),
+             ("bowl", "Regular family meals", "وجبات عائلية منتظمة")], "four"),
+    "From about age 10, children with obesity, or overweight plus other risks, can have an ALT blood test. Adult scores like FIB-4 are not used. Care is with a paediatric specialist and the whole family: fewer sugary drinks, more active play, less screen time and regular family meals.")
+
+FIGS["pregnancy"] = fig(
+    "Planning a pregnancy with fatty liver", "التخطيط للحمل مع الكبد الدهني",
+    flow([("calendar", "Before pregnancy", "قبل الحمل", "Plan with your doctor; losing weight helps", "خطّطي مع طبيبك؛ إنقاص الوزن مفيد", "ok"),
+          ("heart", "During pregnancy", "أثناء الحمل", "Healthy eating and safe activity, not weight loss", "أكل صحي ونشاط آمن، لا إنقاص للوزن", "")])
+    + cols([("mid", "alert", "Fatty liver raises the risk of", "يرفع الكبد الدهني خطر",
+             [("Diabetes in pregnancy", "سكري الحمل"), ("High blood pressure in pregnancy", "ارتفاع ضغط الدم في الحمل")]),
+            ("stop", "cross", "Not used in pregnancy", "لا تُستخدم في الحمل",
+             [("The new MASH medicines: tell your doctor if you are pregnant or planning to be", "أدوية MASH الجديدة: أخبري طبيبك إن كنتِ حاملًا أو تخططين للحمل")])]),
+    "Before pregnancy, plan with your doctor; losing weight helps. During pregnancy, aim for healthy eating and safe activity, not weight loss. Fatty liver raises the risk of diabetes and high blood pressure in pregnancy. The new MASH medicines are not used in pregnancy.")
