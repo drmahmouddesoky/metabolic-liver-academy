@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html dir="ltr" lang="en">
-<head><meta charset="utf-8"/><meta content="default-src 'self'; script-src 'self' 'sha256-W6PBgFH79PDSQzYT72yA3HPZO6nRDsTcHjwwSmgCkO0='; style-src 'self' 'sha256-46Sx36bmPY5QvZHIBti2ix3SCPFLAIKkEwI0oIORnzc=' 'sha256-rYt4L17moCKyrEi7V/K5FrQ6H7Rv3aQjRfKbJfArLSM='; img-src 'self' data: https://drmahmouddesoky.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/><meta content="strict-origin-when-cross-origin" name="referrer"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><script>(function(){try{var t=localStorage.getItem('mla-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<head><meta charset="utf-8"/><meta content="default-src 'self'; script-src 'self' 'sha256-W6PBgFH79PDSQzYT72yA3HPZO6nRDsTcHjwwSmgCkO0='; style-src 'self' 'sha256-46Sx36bmPY5QvZHIBti2ix3SCPFLAIKkEwI0oIORnzc=' 'sha256-HqPiOuR4qwgUN+6BBQ1Y1oHLRVuPOrz2dz/W+ucHem0='; img-src 'self' data: https://drmahmouddesoky.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests" http-equiv="Content-Security-Policy"/><meta content="strict-origin-when-cross-origin" name="referrer"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><script>(function(){try{var t=localStorage.getItem('mla-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 
 <title>Printable guides | Metabolic Liver Academy</title>
@@ -20,6 +20,8 @@
   .guide { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 28px; margin-bottom: 28px; }
   .guide h2 { margin-bottom: 0.2em; }
   .guide .sub { color: var(--muted); margin-bottom: 20px; }
+  .guide-photo { display: block; width: 100%; height: 260px; object-fit: cover; border-radius: var(--radius-l); margin: 6px 0 22px; background: var(--pine-tint); }
+  @media (max-width: 620px) { .guide-photo { height: 180px; } }
   .plate-wrap { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 28px; align-items: center; margin: 8px 0 24px; }
   .plate-svg { width: 100%; height: auto; display: block; }
   .plate-svg .rim { fill: var(--white); stroke: var(--line-strong); stroke-width: 2; }
@@ -81,7 +83,7 @@
   .week { font-variant-numeric: tabular-nums; }
   .guide-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 24px; }
   @media print {
-    .site-header, .site-nav, .site-footer, .guide-actions, .page-head p, .no-print { display: none !important; }
+    .site-header, .site-nav, .site-footer, .guide-actions, .guide-photo, .page-head p, .no-print { display: none !important; }
     body { background: #fff; font-size: 12pt; }
     .guide { border: 0; padding: 0; page-break-after: always; }
     .walk-chart, .rday, .ing { break-inside: avoid; }
@@ -112,6 +114,7 @@
 
 <article class="guide" id="plate">
 <h2><span data-lang="en">The liver-friendly plate</span></h2>
+<img alt="" class="guide-photo" decoding="async" height="720" loading="lazy" sizes="(max-width: 900px) 100vw, 900px" src="images/guides/plate.webp" srcset="images/guides/plate-640.webp 640w, images/guides/plate.webp 1280w" width="1280"/>
 <p class="sub"><span data-lang="en">Build lunch and dinner like this. No food is banned; the size of each part is what matters.</span></p><p class="guide-share no-print"><button class="share-btn" data-card="guides-plate" data-share="guides.html#plate" data-text-ar="كوّن الغداء والعشاء بهذا الشكل. لا يوجد طعام ممنوع، المهم حجم كل جزء." data-text-en="Build lunch and dinner like this. No food is banned; the size of each part is what matters." data-title-ar="الطبق الصديق للكبد" data-title-en="The liver-friendly plate" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg><span data-lang="en">Share</span></button></p>
 <div class="plate-wrap">
 <svg aria-labelledby="plate-t" class="plate-svg" role="img" viewbox="0 0 300 240">
