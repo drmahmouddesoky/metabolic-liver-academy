@@ -9,7 +9,7 @@ message, never a number like NaN. Arabic digits and decimal commas must work.
 """
 import asyncio, sys
 from playwright.async_api import async_playwright
-BAD=["", "0", "-5", "abc", "999999", "1e9", "NaN", "Infinity"]
+BAD=["", "0", "-5", "abc", "999999", "1e9", "NaN", "Infinity", "1,000", "30abc"]
 async def hub(b, lang):
     pg=await b.new_page(); await pg.goto(f"http://localhost:8765/{lang}calculators.html",wait_until="load")
     ack=await pg.query_selector("input[type=checkbox]")
@@ -24,7 +24,7 @@ async def hub(b, lang):
             txt=await pg.inner_text(f"#{c['id']}-result")
             if any(x in txt for x in ("NaN","Infinity","undefined","null")) or not ("check" in txt.lower() or "التحقق" in txt):
                 # valid-range values like iqr=0 may legitimately pass for optional fields; only flag nonsense
-                if any(x in txt for x in ("NaN","Infinity","undefined")) or val in ("","abc","-5","NaN","Infinity","999999","1e9"):
+                if any(x in txt for x in ("NaN","Infinity","undefined")) or val in ("","abc","-5","NaN","Infinity","999999","1e9","1,000","30abc"):
                     probs.append((c['id'],repr(val),txt[:90].replace("\n"," ")))
     # arabic digits + comma decimal should work
     await pg.evaluate("""()=>{const id='homa';document.getElementById(id+'-glu').value='٥٫٥';document.getElementById(id+'-ins').value='10,2';document.getElementById(id+'-form').requestSubmit()}""")

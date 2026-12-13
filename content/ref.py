@@ -418,8 +418,8 @@ PAGES = [
               [("Main side effects", "أهم الآثار الجانبية"), ("Diarrhoea, nausea", "إسهال، غثيان"), ("Nausea, vomiting, diarrhoea, constipation", "غثيان، قيء، إسهال، إمساك")],
               [("Watch for", "انتبه إلى"), ("Interactions: with a CYP2C8 inhibitor such as clopidogrel, lower the dose (80 mg if ≥100 kg, 60 mg if <100 kg). Statin caps: rosuvastatin and simvastatin 20 mg, atorvastatin and pravastatin 40 mg. Check TSH and free T4 if on levothyroxine.", "التداخلات: مع مثبط لـ CYP2C8 مثل الكلوبيدوغريل تُخفّض الجرعة (80 ملغ لمن وزنه ≥100 كغ، و60 ملغ لمن وزنه <100 كغ). الحد الأعلى للستاتين: روزوفاستاتين وسيمفاستاتين 20 ملغ، وأتورفاستاتين وبرافاستاتين 40 ملغ. افحص TSH وfree T4 لمن يتناول الليفوثيروكسين."), ("Gallstones, pancreatitis history, muscle loss; not in pregnancy", "حصى المرارة، تاريخ التهاب البنكرياس، فقدان العضلات؛ لا يُستخدم في الحمل")],
              ]},
-   "note": ("Approved in the US (resmetirom 2024, semaglutide 2025), the EU (resmetirom, conditional, 2025) and the UK (both, 2026). In September 2026 EASL, EASD and EASO issued joint guidance recommending either drug for adults with non-cirrhotic MASH and F2–F3 fibrosis, on top of structured lifestyle change and treatment of comorbidities. Long-term outcome trials are ongoing.",
-            "معتمدان في الولايات المتحدة (الريسميتيروم 2024، والسيماغلوتايد 2025)، والاتحاد الأوروبي (الريسميتيروم، مشروط، 2025)، والمملكة المتحدة (كلاهما، 2026). وفي سبتمبر 2026 أصدرت EASL وEASD وEASO إرشادات مشتركة توصي بأي من الدواءين للبالغين المصابين بـ MASH دون تشمّع مع تليّف F2–F3، فوق تغيير نمط الحياة المنظّم وعلاج الأمراض المصاحبة. وتجارب المآلات طويلة المدى مستمرة.")},
+   "note": ("Approved in the US (resmetirom 2024, semaglutide 2025), the EU (resmetirom 2025, semaglutide March 2026, both conditional) and the UK (both, 2026). In September 2026 EASL, EASD and EASO issued joint guidance recommending either drug for adults with non-cirrhotic MASH and F2–F3 fibrosis, on top of structured lifestyle change and treatment of comorbidities. Long-term outcome trials are ongoing.",
+            "معتمدان في الولايات المتحدة (الريسميتيروم 2024، والسيماغلوتايد 2025)، وفي الاتحاد الأوروبي (الريسميتيروم 2025، والسيماغلوتايد في مارس 2026، باعتماد مشروط)، والمملكة المتحدة (كلاهما، 2026). وفي سبتمبر 2026 أصدرت EASL وEASD وEASO إرشادات مشتركة توصي بأي من الدواءين للبالغين المصابين بـ MASH دون تشمّع مع تليّف F2–F3، فوق تغيير نمط الحياة المنظّم وعلاج الأمراض المصاحبة. وتجارب المآلات طويلة المدى مستمرة.")},
   {"h": ("Who qualifies for resmetirom (AASLD 2024)", "مَن يناسبه الريسميتيروم (AASLD 2024)"),
    "table": {"head": [("Recommended", "يوصى به"), ("Not recommended", "لا يوصى به")],
              "rows": [
@@ -465,7 +465,7 @@ PAGES = [
              ]}},
  ],
  "see": ["lifestyle", "cardiometabolic", "fibrosis-pathway"],
- "src": ["resm2024", "global2025", "maestro", "essence", "easl2024", "easl2026", "aasld2023", "noureddin2024", "global2026", "blt2026", "ec2025", "sfda2026"],
+ "src": ["resm2024", "global2025", "maestro", "essence", "ema2026", "easl2024", "easl2026", "aasld2023", "noureddin2024", "global2026", "blt2026", "ec2025", "sfda2026"],
 },
 {
  "slug": "cardiometabolic", "group": "treat",

@@ -290,12 +290,15 @@
     });
   });
 
-  /* Arabic-Indic (٠-٩) and Persian (۰-۹) digits, "," or "٫" as decimal mark */
+  /* Arabic-Indic (٠-٩) and Persian (۰-۹) digits. "," or "٫" is a decimal mark only
+     when 1 or 2 digits follow, so "1,000" is refused instead of being read as 1.
+     Letters and any other text are refused too. */
   function num(s) {
-    return parseFloat(String(s).trim()
+    var v = String(s).trim()
       .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
-      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; })
-      .replace(/[٫,]/g, '.'));
+      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; });
+    if (!/^(\d+(\.\d*)?|\.\d+|\d+[,٫]\d{1,2})$/.test(v)) return NaN;
+    return parseFloat(v.replace(/[٫,]/, '.'));
   }
 
   CALCS.forEach(function (c) {
@@ -318,7 +321,7 @@
       out.hidden = false;
       if (bad.length) {
         out.className = 'result mid';
-        out.innerHTML = '<p><strong>' + t('Please check: ', 'يرجى التحقق من: ') + '</strong>' + esc(bad.join(t(', ', '، '))) + '</p>';
+        out.innerHTML = '<p><strong>' + t('Please check: ', 'يرجى التحقق من: ') + '</strong>' + esc(bad.join(t(', ', '، '))) + t('. Please enter numbers only, without commas for thousands.', '. يرجى إدخال أرقام فقط، دون فواصل للآلاف.') + '</p>';
         out.focus();
         return;
       }

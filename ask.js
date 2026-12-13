@@ -135,7 +135,10 @@
     var wait = addBubble('bot wait', t('Looking through our pages…', 'نبحث في صفحاتنا…'));
     setBusy(true);
 
-    var msgs = history.slice(-MAX_TURNS).concat([{ role: 'user', content: q }]);
+    /* Answer in the language of the question. This note goes on the user message only:
+       a "system" message would replace the safety rules set in the Cloudflare dashboard. */
+    var note = /[\u0600-\u06FF]/.test(q) ? '(أجب بالعربية.)' : '(Please answer in English.)';
+    var msgs = history.slice(-MAX_TURNS).concat([{ role: 'user', content: q + '\n\n' + note }]);
     fetch(ASK_HOST + '/chat/completions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
