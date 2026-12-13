@@ -1275,3 +1275,6 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 .expert-card.is-upcoming { cursor: default; }
 .expert-card.is-upcoming:hover { transform: none; box-shadow: none; }
 .soon-badge { background: var(--pine-tint); color: var(--pine); }
+
+/* Lectures: English title over an Arabic video */
+.video-lang { display: inline-block; margin: 4px 8px 2px 0; font-size: 0.74rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--pine-tint); color: var(--pine); }

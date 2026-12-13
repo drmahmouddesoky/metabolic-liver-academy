@@ -401,15 +401,20 @@
   document.querySelectorAll('[data-videos]').forEach(function (box) {
     var list = (window.MLA_VIDEOS || []).filter(function (v) { return v && ytId(v.id) && !(v.archive && box.hasAttribute('data-limit')); }).slice(0, +box.getAttribute('data-limit') || 99);
     var embed = box.hasAttribute('data-embed');
+    var vEn = html.lang !== 'ar';
     box.innerHTML = list.map(function (v) {
-      var info = '<div><strong>' + esc(v.title) + '</strong><small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
+      var vt = (vEn && v.title_en) || v.title;
+      var vl = vEn && v.title_en ? ' lang="en" dir="ltr"' : ' lang="ar" dir="rtl"';
+      var info = '<div><strong>' + esc(vt) + '</strong>' +
+        (vEn && v.title_en ? '<span class="video-lang">Video in Arabic</span>' : '') + '<small>' + esc(v.length) + ' · ' + esc(v.year) + '</small>' +
         (v.archive ? '<span class="video-archive" dir="auto">' + t('Archive talk. Treatment advice may be out of date.', 'محاضرة من الأرشيف، وقد تكون معلومات العلاج قديمة.') + '</span>' : '') + '</div>';
-      var cover = safeUrl(v.cover) ? '<img class="video-cover" src="' + esc((html.lang === 'ar' ? '../' : '') + safeUrl(v.cover)) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '';
+      var cv = safeUrl((vEn && v.cover_en) || v.cover);
+      var cover = cv ? '<img class="video-cover" src="' + esc((html.lang === 'ar' ? '../' : '') + cv) + '" alt="" width="480" height="270" loading="lazy" decoding="async">' : '';
       if (embed) {
-        return '<div class="video" lang="ar" dir="rtl"><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(v.title) + '">' + cover +
-          PLAY + '<em>' + esc(v.length) + '</em><span class="visually-hidden">' + t('Play video: ', 'شغّل المقطع: ') + esc(v.title) + '</span></button>' + info + '</div>';
+        return '<div class="video"' + vl + '><button type="button" class="video-thumb video-play" data-id="' + esc(v.id) + '" data-title="' + esc(vt) + '">' + cover +
+          PLAY + '<em>' + esc(v.length) + '</em><span class="visually-hidden">' + t('Play video: ', 'شغّل المقطع: ') + esc(vt) + '</span></button>' + info + '</div>';
       }
-      return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener" lang="ar" dir="rtl">' +
+      return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(v.id) + '" target="_blank" rel="noopener"' + vl + '>' +
         '<span class="video-thumb" aria-hidden="true">' + cover + PLAY + '<em>' + esc(v.length) + '</em></span>' + info + '</a>';
     }).join('');
     if (!embed) return;
