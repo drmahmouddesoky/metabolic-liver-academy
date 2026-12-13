@@ -713,6 +713,7 @@ html[lang="ar"] .foot-h { letter-spacing: 0; font-size: 0.9rem; }
 .qcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px 10px 18px; border-top: 1px solid var(--line); position: relative; }
 html[dir="rtl"] .qcard-foot { padding: 8px 18px 10px 12px; }
 .share-btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.85rem; color: var(--pine); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.mod-share { margin: 14px 0 0; }
 .share-btn:hover { background: var(--pine-tint); }
 .share-btn svg { width: 15px; height: 15px; }
 .qmeta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; }

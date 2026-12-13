@@ -350,6 +350,8 @@ def ref_page(pg):
     _peer = getattr(R, "PEER", {}).get(pg["slug"])
     meta.append((("Peer review", "مراجعة الأقران"), ("%s, %s" % _peer, "%s، %s" % _peer) if _peer else ("Not yet peer reviewed", "لم تخضع بعد لمراجعة الأقران")))
     out.append('<dl class="mod-meta">' + "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (bi(*k), bi(esc(v[0]), esc(v[1]))) for k, v in meta) + "</dl>")
+    out.append('<p class="mod-share">%s</p>' % share_btn("%s.html" % pg["slug"], pg["title"]["en"], pg["title"]["ar"],
+                                                     pg["lead"]["en"], pg["lead"]["ar"], "ref-" + pg["slug"]))
     out.append("</div></header>")
     toc = []
     for n, sec in enumerate(pg["sections"], 1):
@@ -735,6 +737,8 @@ def module_page(mod, locked=False):
     _peer = getattr(S, "PEER", {}).get(mod["slug"])
     meta.append((("Peer review", "مراجعة الأقران"), ("%s, %s" % _peer, "%s، %s" % _peer) if _peer else ("Not yet peer reviewed", "لم تخضع بعد لمراجعة الأقران")))
     out.append('<dl class="mod-meta">' + "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (bi(*k), bi(esc(v[0]), esc(v[1]))) for k, v in meta) + "</dl>")
+    out.append('<p class="mod-share">%s</p>' % share_btn("%s.html" % mod["slug"], mod["title"]["en"], mod["title"]["ar"],
+                                                     mod["subtitle"]["en"], mod["subtitle"]["ar"], "modules-" + mod["slug"]))
     if en_only:
         out.append('<p class="lang-note" data-lang="ar">هذه الوحدة متاحة حاليًا باللغة الإنجليزية فقط، وستتوفر النسخة العربية قريبًا.</p>')
     out.append("</div></header>")

@@ -203,9 +203,9 @@ write Arabic and English as separate sections, and never include patient details
 - Dark mode follows the visitor's phone or computer; the moon/sun button switches it and is remembered.
 - Share pictures (shown on WhatsApp, LinkedIn, X): `images/og-en.png`, `images/og-ar.png` and one per
   main page in `images/og/`. To redraw them after changing a page title, see `scripts/make_share_images.js`.
-  Each patient question also has its own preview (`images/og/learn-<slug>-<lang>.png`) and a square
-  "Share as picture" card (`images/cards/<slug>-<lang>.jpg`). After changing a question or its short
-  answer, redraw them with `scripts/make_question_cards.js`, then run `python3 build.py`.
+  Each patient question, course module and reference page also has its own preview (`images/og/`) and a square
+  "Share as picture" card (`images/cards/`). After changing a title or its short
+  summary, redraw them with `scripts/make_page_cards.js`, then run `python3 build.py`.
 - `manifest.webmanifest`, `sw.js` and `icons/` make the site installable on phones. `sw.js` always loads the newest pages when online and keeps the last copy for offline use.
 
 ## Changing the founder's name

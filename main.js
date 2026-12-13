@@ -95,13 +95,14 @@
   if (yr) yr.textContent = new Date().getFullYear();
 
   /* ---------- Share buttons (Q&A cards and pages) ----------
-     The message shared is the question, its short answer, then the link.
+     The message shared is the title (a question, a module or a reference page),
+     its short summary, then the link.
      The menu floats above the page (fixed position), so cards below can
      never cover it; it opens upwards when there is no room underneath.
      Facebook and LinkedIn do not accept ready-made text, so for them the
      message is copied first and the person pastes it into the post.
      "Share as picture" sends the question's picture card (made by
-     scripts/make_question_cards.js) through the phone's share sheet; on a
+     scripts/make_page_cards.js) through the phone's share sheet; on a
      computer it saves the picture and copies the text. Instagram does the
      same, since Instagram posts need a picture. "More apps" (phones and some browsers) opens the
      device's own share sheet with every app installed. */
@@ -172,7 +173,7 @@
     }).join('') +
       (card ? '<button type="button" role="menuitem" class="share-pic">' + t('Share as picture', 'مشاركة كصورة') + '</button>' : '') +
       '<button type="button" role="menuitem" class="share-ig">' + t('Instagram', 'إنستغرام') + '</button>' +
-      '<button type="button" role="menuitem" class="share-copy">' + t('Copy question and answer', 'نسخ السؤال والإجابة') + '</button>' +
+      '<button type="button" role="menuitem" class="share-copy">' + t('Copy the text', 'نسخ النص') + '</button>' +
       (navigator.share ? '<button type="button" role="menuitem" class="share-more">' + t('More apps…', 'تطبيقات أخرى…') + '</button>' : '') +
       '<p class="share-note" aria-live="polite"></p>';
     document.body.appendChild(pop);
@@ -182,7 +183,7 @@
     pop.querySelectorAll('[data-paste]').forEach(function (a) {
       a.addEventListener('click', function () {
         copyText(message).then(function () {
-          say(t('The question and answer are copied: paste them into your post.', 'تم نسخ السؤال والإجابة: الصقهما في منشورك.'));
+          say(t('The text is copied: paste it into your post.', 'تم نسخ النص: الصقه في منشورك.'));
         }, function () {});
       });
     });
