@@ -480,6 +480,11 @@
   if (exGrid) {
     var exState = { topic: '', aud: '' };
     var drawExperts = function () {
+      if (!EXPERTS.length) {
+        document.querySelector('.expert-filters').hidden = true;
+        exGrid.innerHTML = '<p class="empty">' + t('New interviews are being prepared.', 'نعمل حاليًا على إعداد لقاءات جديدة.') + '</p>';
+        return;
+      }
       var list = EXPERTS.filter(function (e) {
         return (!exState.topic || (e.topics || []).indexOf(exState.topic) > -1) && (!exState.aud || (e.audience || []).indexOf(exState.aud) > -1);
       });
@@ -691,9 +696,10 @@
   function toNum(raw) {
     var s = String(raw).trim()
       .replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x0660; })
-      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; })
-      .replace(/[٫,]/g, '.');
-    var v = parseFloat(s);
+      .replace(/[۰-۹]/g, function (d) { return d.charCodeAt(0) - 0x06F0; });
+    /* "," or "٫" is a decimal mark only when 1 or 2 digits follow ("1,000" is refused) */
+    if (!/^(\d+(\.\d*)?|\.\d+|\d+[,٫]\d{1,2})$/.test(s)) return NaN;
+    var v = parseFloat(s.replace(/[٫,]/, '.'));
     return isFinite(v) ? v : NaN;
   }
 
@@ -716,7 +722,7 @@
       out.hidden = false;
       if (bad.length) {
         out.className = 'result';
-        out.innerHTML = '<p class="error">' + t('Check these values: ', 'راجع هذه القيم: ') + esc(bad.join(t(', ', '، '))) + '</p>';
+        out.innerHTML = '<p class="error">' + t('Check these values: ', 'راجع هذه القيم: ') + esc(bad.join(t(', ', '، '))) + t('. Please enter numbers only, without commas for thousands.', '. يرجى إدخال أرقام فقط، دون فواصل للآلاف.') + '</p>';
         out.focus();
         return;
       }
@@ -779,7 +785,7 @@
       out.hidden = false;
       if (bad.length) {
         out.className = 'result';
-        out.innerHTML = '<p class="error">' + t('Check these values: ', 'راجع هذه القيم: ') + esc(bad.join(t(', ', '، '))) + '</p>';
+        out.innerHTML = '<p class="error">' + t('Check these values: ', 'راجع هذه القيم: ') + esc(bad.join(t(', ', '، '))) + t('. Please enter numbers only, without commas for thousands.', '. يرجى إدخال أرقام فقط، دون فواصل للآلاف.') + '</p>';
         out.focus();
         return;
       }

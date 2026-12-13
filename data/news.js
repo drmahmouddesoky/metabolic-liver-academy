@@ -36,6 +36,17 @@ window.MLA_NEWS = [
   },
   ---------------------------------------------------------------------------------- */
 
+  {
+    type: "health",
+    date: "2026-03-26",
+    title_en: "Europe approves semaglutide for MASH",
+    title_ar: "أوروبا تعتمد السيماغلوتايد لعلاج MASH",
+    summary_en: "The European Commission gave conditional approval to semaglutide (Kayshild) for adults with MASH and F2 to F3 fibrosis, without cirrhosis. It is used together with diet and physical activity.",
+    summary_ar: "منحت المفوضية الأوروبية ترخيصًا مشروطًا للسيماغلوتايد (Kayshild) للبالغين المصابين بـ MASH مع تليّف F2 إلى F3 دون تشمّع، ويُستخدم مع الحمية والنشاط البدني.",
+    link: "https://www.ema.europa.eu/en/medicines/human/EPAR/kayshild",
+    linkLabel_en: "European Medicines Agency", linkLabel_ar: "وكالة الأدوية الأوروبية"
+  },
+
   /* ---------- Upcoming events ---------- */
   {
     type: "events",

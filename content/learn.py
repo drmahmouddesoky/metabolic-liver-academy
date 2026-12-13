@@ -125,6 +125,7 @@ SOURCES = {
     "kamrul2025": ("Kamrul-Hasan ABM, et al. Impacts of Ramadan fasting on metabolic and hepatic endpoints in individuals with metabolic dysfunction-associated fatty liver disease: a systematic review and meta-analysis. JGH Open 2025;9(8):e70264.", "https://doi.org/10.1002/jgh3.70264"),
     "ahmed2025": ("Ahmed M. Ramadan fasting and complications of metabolic dysfunction-associated steatotic liver disease: impacts on liver cirrhosis and heart failure. J Clin Med 2025;14(6):1841.", "https://doi.org/10.3390/jcm14061841"),
     "who2015sugar": ("World Health Organization. Guideline: sugars intake for adults and children. Geneva: WHO; 2015.", "https://www.who.int/publications/i/item/9789241549028"),
+    "ema2026": ("European Medicines Agency. Kayshild (semaglutide): European public assessment report. Conditional authorisation for MASH, 26 March 2026.", "https://www.ema.europa.eu/en/medicines/human/EPAR/kayshild"),
     "ec2025": ("Madrigal Pharmaceuticals. European Commission approval of Rezdiffra, 19 August 2025.", "https://ir.madrigalpharma.com/node/16716"),
 }
 

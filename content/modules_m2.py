@@ -131,12 +131,12 @@ MODULE = {
              "head": [("Region", "المنطقة"), ("Resmetirom", "الريسميتيروم"), ("Semaglutide 2.4 mg", "السيماغلوتايد 2.4 ملغ")],
              "rows": [
               [("United States (FDA)", "الولايات المتحدة (FDA)"), ("Accelerated approval, March 2024", "موافقة معجّلة، مارس 2024"), ("Accelerated approval, August 2025", "موافقة معجّلة، أغسطس 2025")],
-              [("European Union", "الاتحاد الأوروبي"), ("Conditional authorisation, August 2025", "ترخيص مشروط، أغسطس 2025"), ("Check current status", "تحقّق من الوضع الحالي")],
+              [("European Union", "الاتحاد الأوروبي"), ("Conditional authorisation, August 2025", "ترخيص مشروط، أغسطس 2025"), ("Conditional authorisation, March 2026", "ترخيص مشروط، مارس 2026")],
               [("United Kingdom (MHRA)", "المملكة المتحدة (MHRA)"), ("Approved, June 2026", "معتمد، يونيو 2026"), ("Conditional authorisation, July 2026", "ترخيص مشروط، يوليو 2026")],
               [("Saudi Arabia (SFDA)", "السعودية (هيئة الغذاء والدواء)"), ("Approved (registered by November 2026)", "معتمد (مسجّل بحلول نوفمبر 2026)"), ("Approved (registered by November 2026)", "معتمد (مسجّل بحلول نوفمبر 2026)")],
              ]}),
-  ("p", ("Sources: FDA dates from the AASLD updates [[resm2024,sema2025]]; EU decision [[ec2025]]; UK decisions, both awaiting NICE appraisal for NHS use [[blt2026]]. Saudi registration of both drugs [[sfda2026]]. All approvals are provisional on outcome data. Approvals change quickly and differ between countries, so always follow the current local label before prescribing for MASH.",
-         "المصادر: تواريخ FDA من تحديثَي AASLD [[resm2024,sema2025]]، وقرار الاتحاد الأوروبي [[ec2025]]، وقرارات المملكة المتحدة، وكلاهما بانتظار تقييم NICE للاستخدام في الخدمة الصحية الوطنية [[blt2026]]. وتسجيل الدواءين في السعودية [[sfda2026]]. وجميع هذه الموافقات مشروطة ببيانات المآلات. وتتغيّر الموافقات بسرعة وتختلف بين الدول، لذا اتبع دائمًا النشرة المحلية الحالية قبل الوصف لـ MASH.")),
+  ("p", ("Sources: FDA dates from the AASLD updates [[resm2024,sema2025]]; EU decisions [[ec2025,ema2026]]; UK decisions, both awaiting NICE appraisal for NHS use [[blt2026]]. Saudi registration of both drugs [[sfda2026]]. All approvals are provisional on outcome data. Approvals change quickly and differ between countries, so always follow the current local label before prescribing for MASH.",
+         "المصادر: تواريخ FDA من تحديثَي AASLD [[resm2024,sema2025]]، وقرار الاتحاد الأوروبي [[ec2025,ema2026]]، وقرارات المملكة المتحدة، وكلاهما بانتظار تقييم NICE للاستخدام في الخدمة الصحية الوطنية [[blt2026]]. وتسجيل الدواءين في السعودية [[sfda2026]]. وجميع هذه الموافقات مشروطة ببيانات المآلات. وتتغيّر الموافقات بسرعة وتختلف بين الدول، لذا اتبع دائمًا النشرة المحلية الحالية قبل الوصف لـ MASH.")),
 
   # 8 ---------------------------------------------------------------
   ("h2", ("The Saudi 2026 consensus", "الإجماع السعودي 2026"), "saudi"),
