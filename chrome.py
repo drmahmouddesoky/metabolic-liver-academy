@@ -30,6 +30,7 @@ MENU = [
         ("Am I at risk?", "هل أنا معرّض للخطر؟", "patients.html#risk"),
         ("Questions and answers", "أسئلة وأجوبة", "learn.html"),
         ("Printable guides", "أدلة للطباعة", "guides.html"),
+        ("Helping someone", "مساعدة قريب أو صديق", "family.html"),
         ("Useful links", "روابط مفيدة", "links.html"),
     ]},
     {"en": "Healthcare professionals", "ar": "العاملون في الصحة", "key": "physicians", "icon": "steth", "items": [
@@ -38,6 +39,8 @@ MENU = [
         ("Reference library", "المكتبة المرجعية", "ref.html"),
         ("Guidance", "الإرشادات", "guidance.html"),
         ("Calculators", "الحاسبات", "calculators.html"),
+        ("When to refer", "متى تحيل المريض", "referral.html"),
+        ("Latest changes", "آخر التعديلات", "updates.html"),
         ("Useful links", "روابط مفيدة", "links.html"),
     ]},
     {"en": "Lectures", "ar": "المحاضرات", "href": "lectures.html", "key": "lectures", "icon": "play"},
@@ -60,9 +63,9 @@ MENU = [
 # Which menu item is highlighted for each page (by file name or folder).
 SECTION = {
     "index.html": "home", "ask.html": "ask",
-    "patients.html": "patients", "learn.html": "patients", "learn/": "patients", "guides.html": "patients",
+    "patients.html": "patients", "learn.html": "patients", "learn/": "patients", "guides.html": "patients", "family.html": "patients", "doctor-card.html": "patients",
     "academy.html": "physicians", "modules/": "physicians", "ref.html": "physicians", "ref/": "physicians",
-    "guidance.html": "physicians", "calculators.html": "physicians", "links.html": "physicians",
+    "guidance.html": "physicians", "calculators.html": "physicians", "referral.html": "physicians", "updates.html": "physicians", "links.html": "physicians",
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",
     "radar.html": "radar", "news.html": "news", "search.html": "search",
     "about.html": "about", "partners.html": "about", "join.html": "about", "legal.html": "about",
