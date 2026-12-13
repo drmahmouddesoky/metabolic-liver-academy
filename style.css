@@ -1270,3 +1270,8 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
   .g4-first { min-height: calc(100vh - var(--bar-h) - 16px); min-height: calc(100svh - var(--bar-h) - 16px); }
   .hero.g4 h2.g4-topic { padding-top: 24px; }
 }
+
+/* Meet the Expert: "coming soon" specialty cards (not links) */
+.expert-card.is-upcoming { cursor: default; }
+.expert-card.is-upcoming:hover { transform: none; box-shadow: none; }
+.soon-badge { background: var(--pine-tint); color: var(--pine); }

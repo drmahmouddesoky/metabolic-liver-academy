@@ -12,6 +12,9 @@
       approval of their bio, photo and interview. Entries without it
       are never shown on the site.
    5. Delete the line  sample: true  (it marks the fake examples).
+   6. upcoming: true marks a "coming soon" specialty card: no link,
+      no person, never on the home page. Delete it when the real
+      interview for that specialty is added.
 
    THE FIELDS
    id          short code for the page address, e.g. "jane-doe"
@@ -45,5 +48,82 @@
    ============================================================ */
 
 window.MLA_EXPERTS = [
+
+  /* Planned interviews, one per specialty. upcoming: true shows a
+     "coming soon" card with no link and no person's name. When a real,
+     approved expert's interview is ready, add their entry and delete the
+     upcoming card for that specialty. */
+  {
+    id: "upcoming-hepatology",
+    upcoming: true,
+    name_en: "Hepatology",
+    name_ar: "أمراض الكبد",
+    title_en: "Liver specialist (hepatologist)",
+    title_ar: "استشاري أمراض الكبد",
+    topic_en: "Planned topic: From fatty liver to cirrhosis: who needs a specialist, and when",
+    topic_ar: "الموضوع المخطط: من الكبد الدهني إلى التليّف: من يحتاج إلى أخصائي ومتى",
+    topics: ["masld", "mash-treatment"],
+    audience: ["patients", "physicians"]
+  },
+  {
+    id: "upcoming-obesity",
+    upcoming: true,
+    name_en: "Obesity medicine",
+    name_ar: "طب السمنة",
+    title_en: "Obesity medicine specialist",
+    title_ar: "استشاري طب السمنة",
+    topic_en: "Planned topic: Weight loss that lasts, and what it does for the liver",
+    topic_ar: "الموضوع المخطط: نزول وزن يدوم، وماذا يفعل للكبد",
+    topics: ["obesity", "nutrition"],
+    audience: ["patients"]
+  },
+  {
+    id: "upcoming-endocrinology",
+    upcoming: true,
+    name_en: "Endocrinology and diabetes",
+    name_ar: "الغدد الصماء والسكري",
+    title_en: "Endocrinologist",
+    title_ar: "استشاري الغدد الصماء والسكري",
+    topic_en: "Planned topic: Diabetes and fatty liver: treating both together",
+    topic_ar: "الموضوع المخطط: السكري والكبد الدهني: علاجهما معًا",
+    topics: ["diabetes", "masld"],
+    audience: ["patients", "physicians"]
+  },
+  {
+    id: "upcoming-cardiometabolic",
+    upcoming: true,
+    name_en: "Cardiometabolic medicine",
+    name_ar: "القلب والتمثيل الغذائي",
+    title_en: "Cardiologist or cardiometabolic specialist",
+    title_ar: "استشاري القلب والتمثيل الغذائي",
+    topic_en: "Planned topic: Why heart risk matters most in fatty liver",
+    topic_ar: "الموضوع المخطط: لماذا يهم خطر القلب أكثر من غيره في الكبد الدهني",
+    topics: ["masld"],
+    audience: ["physicians"]
+  },
+  {
+    id: "upcoming-nutrition",
+    upcoming: true,
+    name_en: "Clinical nutrition",
+    name_ar: "التغذية العلاجية",
+    title_en: "Clinical dietitian",
+    title_ar: "أخصائي التغذية العلاجية",
+    topic_en: "Planned topic: Eating well for the liver with the food of our region",
+    topic_ar: "الموضوع المخطط: أكل صحي للكبد من طعام منطقتنا",
+    topics: ["nutrition"],
+    audience: ["patients"]
+  },
+  {
+    id: "upcoming-pharmacy",
+    upcoming: true,
+    name_en: "Clinical pharmacy",
+    name_ar: "الصيدلة السريرية",
+    title_en: "Clinical pharmacist",
+    title_ar: "صيدلي سريري",
+    topic_en: "Planned topic: New medicines for MASH and obesity: what to know",
+    topic_ar: "الموضوع المخطط: أدوية MASH والسمنة الجديدة: ما الذي يجب معرفته",
+    topics: ["mash-treatment", "obesity"],
+    audience: ["patients", "physicians"]
+  }
 
 ];

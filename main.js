@@ -460,7 +460,7 @@
   };
   var EXPERT_AUD = { patients: ['For patients', 'للمرضى'], physicians: ['For physicians', 'للأطباء'] };
   var ASSET = html.lang === 'ar' ? '../' : '';   /* expert pages sit at the top of each language folder */
-  var EXPERTS = (window.MLA_EXPERTS || []).filter(function (e) { return e && e.id && (e.sample === true || e.approved === true); });
+  var EXPERTS = (window.MLA_EXPERTS || []).filter(function (e) { return e && e.id && (e.sample === true || e.approved === true || e.upcoming === true); });
   function xf(e, k) { return e[k + '_' + html.lang] || e[k + '_en'] || ''; }
   function xlist(e, k) { return e[k + '_' + html.lang] || e[k + '_en'] || []; }
   function initials(name) {
@@ -472,6 +472,7 @@
     if (safeUrl(e.photo)) return '<img src="' + esc(ASSET + safeUrl(e.photo)) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async">';
     return e.sample ? PERSON_ICON : '<span aria-hidden="true">' + esc(initials(e.name_en || e.name_ar)) + '</span>';
   }
+  var SOON_BADGE = '<span class="sample-badge soon-badge">' + t('Interview coming soon', 'لقاء قريبًا') + '</span>';
   var SAMPLE_BADGE = '<span class="sample-badge">' + t('Sample entry, not a real person', 'مثال، وليس شخصًا حقيقيًا') + '</span>';
   function expertTags(e) {
     return (e.topics || []).filter(function (k) { return EXPERT_TOPICS[k]; }).map(function (k) { return '<span class="chip">' + t(EXPERT_TOPICS[k][0], EXPERT_TOPICS[k][1]) + '</span>'; }).join('') +
@@ -490,9 +491,19 @@
       var list = EXPERTS.filter(function (e) {
         return (!exState.topic || (e.topics || []).indexOf(exState.topic) > -1) && (!exState.aud || (e.audience || []).indexOf(exState.aud) > -1);
       });
-      document.getElementById('ex-count').textContent = list.length
-        ? t(list.length + (list.length === 1 ? ' interview' : ' interviews'), 'عدد اللقاءات: ' + list.length) : '';
+      var nReal = list.filter(function (e) { return !e.upcoming; }).length;
+      document.getElementById('ex-count').textContent = !list.length ? '' : nReal
+        ? t(nReal + (nReal === 1 ? ' interview' : ' interviews'), 'عدد اللقاءات: ' + nReal)
+        : t('Interviews in preparation, by specialty', 'لقاءات قيد الإعداد حسب التخصص');
       exGrid.innerHTML = list.length ? list.map(function (e) {
+        if (e.upcoming) {
+          return '<div class="expert-card is-sample is-upcoming">' +
+            '<span class="ex-photo">' + PERSON_ICON + '</span><span class="ex-body">' + SOON_BADGE +
+            '<strong class="ex-name">' + esc(xf(e, 'name')) + '</strong>' +
+            '<span class="ex-title">' + esc(xf(e, 'title')) + '</span>' +
+            '<span class="ex-topic">' + esc(xf(e, 'topic')) + '</span>' +
+            '<span class="ex-tags">' + expertTags(e) + '</span></span></div>';
+        }
         return '<a class="expert-card' + (e.sample ? ' is-sample' : '') + '" href="expert.html?id=' + encodeURIComponent(e.id) + '">' +
           '<span class="ex-photo">' + expertPhoto(e, 96) + '</span><span class="ex-body">' +
           (e.sample ? SAMPLE_BADGE : '') +
@@ -517,7 +528,7 @@
   var exPage = document.getElementById('expert-page');
   if (exPage) {
     var exId = new URLSearchParams(location.search).get('id');
-    var ex = EXPERTS.filter(function (e) { return e.id === exId; })[0];
+    var ex = EXPERTS.filter(function (e) { return e.id === exId && !e.upcoming; })[0];
     if (!ex) {
       exPage.innerHTML = '<header class="page-head"><div class="wrap"><h1>' + t('We could not find this expert', 'لم نعثر على هذا الخبير') + '</h1>' +
         '<p><a href="experts.html">' + t('See all expert interviews', 'اطّلع على كل لقاءات الخبراء') + '</a></p></div></header>';
@@ -605,7 +616,7 @@
   /* Home page: upcoming live expert sessions (real, approved experts only) */
   document.querySelectorAll('[data-expert-sessions]').forEach(function (box) {
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var list = EXPERTS.filter(function (e) { return !e.sample && e.session && parseDate(e.session) >= today; })
+    var list = EXPERTS.filter(function (e) { return !e.sample && !e.upcoming && e.session && parseDate(e.session) >= today; })
       .sort(function (a, b) { return parseDate(a.session) - parseDate(b.session); }).slice(0, 3);
     if (!list.length) {
       box.innerHTML = '<p class="empty">' + t('New interviews with liver, metabolic and obesity experts are being prepared. Session dates will appear here and in ',
