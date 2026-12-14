@@ -658,3 +658,24 @@ MOD_FIGS[("lipids-language", "report")] = fig(
            ("alert", *_e("TG &gt;400 mg/dL: use non-HDL-C, apoB or direct LDL-C")),
            ("dna", *_e("Lp(a): measure at least once in adult life"))], "three"),
     "Cholesterol in mmol/L times 38.67 gives mg/dL; triglycerides times 88.6. Non-HDL-C is total cholesterol minus HDL-C. Friedewald LDL-C is total cholesterol minus HDL-C minus triglycerides over 5. Above 400 mg/dL triglycerides use non-HDL-C, apoB or direct LDL-C. Measure Lp(a) at least once.")
+
+
+# Bowel Health Module 1 is English-only, so its figures are English on both language pages.
+MOD_FIGS[("bowel-understanding", "physiology")] = fig(
+    *_e("Three patterns of constipation"),
+    cols([("ok", "check", *_e("Normal transit"), [_e("Transit and evacuation normal on testing; symptoms are real"), _e("Commonest; often overlaps with IBS-C"), _e("Diet, laxatives, secretagogues")]),
+          ("mid", "clock", *_e("Slow transit"), [_e("Fewer propulsive contractions"), _e("Infrequent urge; little response to fibre"), _e("Osmotic and stimulant laxatives, prucalopride")]),
+          ("stop", "alert", *_e("Defecation disorder"), [_e("Pelvic floor fails to relax, or contracts, when straining"), _e("Prolonged straining, digital help, abnormal rectal exam"), _e("Biofeedback; laxatives alone often fail")])]),
+    "Normal-transit constipation is commonest and responds to diet, laxatives and secretagogues. Slow-transit constipation has few urges and responds to osmotic and stimulant laxatives or prucalopride. Defecation disorders need biofeedback.",
+    "lk")
+
+MOD_FIGS[("bowel-understanding", "bristol")] = fig(
+    *_e("Bristol Stool Form Scale: what the type means"),
+    scale(*_e("Stool type"), [
+        ("mid", "1–2", *_e("Hard lumps or lumpy sausage: slow transit")),
+        ("ok", "3–4", *_e("Sausage with cracks, or smooth and soft: normal")),
+        ("mid", "5", *_e("Soft blobs: tending to fast")),
+        ("stop", "6–7", *_e("Mushy or watery: fast transit"))])
+    + '<p class="lf-note">%s</p>' % b(*_e("Stool form reflects transit better than frequency. Ask for a one- to two-week diary of type, frequency, straining and laxative use.")),
+    "Bristol types 1 and 2 mean slow transit, 3 and 4 normal, 5 tending to fast, and 6 and 7 fast transit.",
+    "lk")
