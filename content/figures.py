@@ -679,3 +679,51 @@ MOD_FIGS[("bowel-understanding", "bristol")] = fig(
     + '<p class="lf-note">%s</p>' % b(*_e("Stool form reflects transit better than frequency. Ask for a one- to two-week diary of type, frequency, straining and laxative use.")),
     "Bristol types 1 and 2 mean slow transit, 3 and 4 normal, 5 tending to fast, and 6 and 7 fast transit.",
     "lk")
+
+
+# Obesity Medicine Module 1 is English-only, so its figures are English on both language pages.
+def _sc(label, segs):
+    return scale(label, label, [(t, r, m, m) for t, r, m in segs])
+
+
+MOD_FIGS[("obesity-disease", "bmi")] = fig(
+    *_e("BMI classes in adults (NICE NG246)"),
+    _sc("Most adults (kg/m&sup2;)", [
+        ("ok", "18.5–24.9", "Healthy weight"), ("mid", "25–29.9", "Overweight"), ("stop", "&ge;30", "Obesity")])
+    + _sc("Middle Eastern, South Asian, Chinese, other Asian, Black African or African-Caribbean background (kg/m&sup2;)", [
+        ("ok", "18.5–22.9", "Healthy weight"), ("mid", "23–27.4", "Overweight"), ("stop", "&ge;27.5", "Obesity")])
+    + '<p class="lf-note">%s</p>' % b(*_e("Obesity classes: 1 is 30–34.9, 2 is 35–39.9, 3 is 40 or more. For surgery referral and weight-management medicines, thresholds are usually 2.5 kg/m&sup2; lower in these groups. BMI is a screen: interpret it with caution with high muscle mass and from age 65.")),
+    "For most adults, healthy weight is a BMI of 18.5 to 24.9, overweight 25 to 29.9 and obesity 30 or more. For people of Middle Eastern, South Asian, Chinese, other Asian, Black African or African-Caribbean background: 18.5 to 22.9, 23 to 27.4, and 27.5 or more.",
+    "lk")
+
+MOD_FIGS[("obesity-disease", "whtr")] = fig(
+    *_e("Waist-to-height ratio"),
+    '<p class="lf-centre">%s%s</p>' % (ico("person", "big"), b(*_e("Keep your waist to less than half your height.")))
+    + _sc("Waist &divide; height", [
+        ("ok", "0.4–0.49", "Healthy central adiposity"),
+        ("mid", "0.5–0.59", "Increased central adiposity: increased health risk"),
+        ("stop", "&ge;0.6", "High central adiposity: further increased risk")])
+    + '<p class="lf-note">%s</p>' % b(*_e("For adults with a BMI below 35, and children from age 5. Measure midway between the lowest rib and the top of the hip bone, after breathing out normally.")),
+    "A waist-to-height ratio of 0.4 to 0.49 is healthy, 0.5 to 0.59 means increased health risk, and 0.6 or more further increased risk. Keep your waist to less than half your height.",
+    "lk")
+
+MOD_FIGS[("obesity-disease", "staging")] = fig(
+    *_e("Edmonton Obesity Staging System"),
+    _sc("Stage", [
+        ("ok", "0", "No risk factors, symptoms or limitations"),
+        ("ok", "1", "Subclinical risk factors or mild symptoms"),
+        ("mid", "2", "Established disease: type 2 diabetes, hypertension, sleep apnoea"),
+        ("stop", "3", "End-organ damage"),
+        ("dark", "4", "Severe, potentially end-stage disability")])
+    + '<p class="lf-centre">%s%s</p>' % (ico("scale", "big"), b(*_e("A person at stage 2 with a BMI of 32 may need treatment more urgently than a person at stage 0 with a BMI of 38."))),
+    "Edmonton stage 0 has no risk factors, stage 1 subclinical risk factors or mild symptoms, stage 2 established disease, stage 3 end-organ damage, and stage 4 severe disability. Stage guides priority more than BMI.",
+    "lk")
+
+MOD_FIGS[("obesity-disease", "burden")] = fig(
+    *_e("The global and regional picture"),
+    tiles([("person", *_e("2021: 1.00 billion men and 1.11 billion women aged 25+ with overweight or obesity")),
+           ("pulse", *_e("Since 1990: obesity up 155% in men and 105% in women")),
+           ("calendar", *_e("By 2050: more than half of all adults forecast to have overweight or obesity")),
+           ("alert", *_e("North Africa and the Middle East: fastest rise; obesity more than tripled in men, more than doubled in women"))], "four"),
+    "In 2021, 1.00 billion men and 1.11 billion women aged 25 and over had overweight or obesity. Obesity rose 155 percent in men and 105 percent in women since 1990. North Africa and the Middle East had the fastest rise.",
+    "lk")
