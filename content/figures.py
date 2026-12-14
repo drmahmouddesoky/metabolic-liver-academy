@@ -727,3 +727,115 @@ MOD_FIGS[("obesity-disease", "burden")] = fig(
            ("alert", *_e("North Africa and the Middle East: fastest rise; obesity more than tripled in men, more than doubled in women"))], "four"),
     "In 2021, 1.00 billion men and 1.11 billion women aged 25 and over had overweight or obesity. Obesity rose 155 percent in men and 105 percent in women since 1990. North Africa and the Middle East had the fastest rise.",
     "lk")
+
+
+# GI and microbiome modules are English-only, so their figures are English on both language pages.
+# Each adds something the module's own picture slides do not already show.
+def _col(tone, icon, head, rows):
+    return (tone, icon, head, head, [(r, r) for r in rows])
+
+
+def _steps(items):
+    return flow([(i, h, h, s, s, t) for i, h, s, t in items])
+
+
+def _tl(items, cls="three"):
+    return tiles([(i, t, t) for i, t in items], cls)
+
+
+def _note(text):
+    return '<p class="lf-note">%s</p>' % b(text, text)
+
+
+def _centre(icon, text):
+    return '<p class="lf-centre">%s%s</p>' % (ico(icon, "big"), b(text, text))
+
+
+MOD_FIGS[("gi-microbiome-science", "how-big-is-it")] = fig(
+    *_e("The gut microbiome in numbers"),
+    _tl([("person", "About 38 trillion bacteria in a reference adult: roughly the same number as human cells, not ten times more"),
+         ("bowl", "Most gut microbes live in the colon (large bowel)"),
+         ("dna", "Millions of microbial genes: far more than our own")]),
+    "A reference adult carries about 38 trillion bacteria, roughly the same number as human cells. Most live in the colon, and together they carry millions of genes, far more than our own.",
+    "lk")
+
+MOD_FIGS[("gi-microbiome-science", "what-can-we-measure-and-what-can-t-we")] = fig(
+    *_e("A stool microbiome test: what it can and cannot tell you"),
+    cols([_col("ok", "check", "What it does", [
+              "Reads bacterial DNA in stool: one marker gene (16S) or all the DNA (shotgun metagenomics)",
+              "Describes the stool on one day"]),
+          _col("stop", "cross", "What it cannot do", [
+              "Show the microbes on the gut wall, which can differ",
+              "Stay stable: it changes with meals, medicines and illness",
+              "Compare with an agreed 'normal' microbiome: there is none yet",
+              "Diagnose a disease or choose a treatment (expert consensus 2025)"])]),
+    "A stool microbiome test reads bacterial DNA and describes the stool on one day. It cannot show the gut wall, it changes day to day, there is no agreed normal, and it is not for routine diagnosis or treatment choice.",
+    "lk")
+
+MOD_FIGS[("gi-not-every-symptom", "ibs-is-a-positive-diagnosis-but-only-whe")] = fig(
+    *_e("When it is safe to call it IBS"),
+    _steps([("pulse", "Typical symptoms", "Pain at least 1 day a week for 3 months, with 2 of: linked to stools, change in frequency, change in form", ""),
+            ("calendar", "Long enough", "Symptoms started at least 6 months ago", ""),
+            ("alert", "No alarm features", "For example night-time diarrhoea, weight loss, low iron", "mid"),
+            ("flask", "Simple tests normal", "Blood count, CRP, celiac serology; calprotectin if diarrhoea", "ok")])
+    + _centre("check", "Then IBS is a positive diagnosis, not a diagnosis of exclusion after endless tests (BSG 2021)."),
+    "IBS can be diagnosed positively when Rome IV symptoms have lasted long enough, there are no alarm features, and a blood count, CRP, celiac serology and, with diarrhoea, calprotectin are normal.",
+    "lk")
+
+MOD_FIGS[("gi-tests", "celiac-disease-easy-to-miss-easy-to-test")] = fig(
+    *_e("Testing for celiac disease (ACG 2023)"),
+    _steps([("bread", "Still eating gluten", "Off gluten, the test can be falsely normal", "mid"),
+            ("flask", "tTG-IgA plus total IgA", "Ordered together", ""),
+            ("alert", "Low total IgA?", "tTG-IgA can be falsely negative: use an IgG-based test", "mid"),
+            ("scan", "Positive in an adult", "Confirm with endoscopy and duodenal biopsies", "ok")])
+    + _note("In one study of 1,167 healthy Saudi teenagers, about 1 in 45 had positive celiac blood tests. Celiac disease can look exactly like IBS."),
+    "Test for celiac disease while the patient is still eating gluten, with tTG-IgA plus total IgA. If total IgA is low, use an IgG-based test. In adults, confirm a positive result with duodenal biopsies.",
+    "lk")
+
+MOD_FIGS[("gi-red-flags-referral", "how-urgent")] = fig(
+    *_e("How urgent is the referral?"),
+    scale("Level", "Level", [
+        ("ok", "Routine", "Symptoms that do not settle after good first-line care, with no red flags", "Symptoms that do not settle after good first-line care, with no red flags"),
+        ("mid", "Urgent", "Days to a few weeks, local fast-track: weight loss, anaemia, blood in stool, very high calprotectin, suspected cancer", "Days to a few weeks, local fast-track: weight loss, anaemia, blood in stool, very high calprotectin, suspected cancer"),
+        ("stop", "Emergency", "Same day, emergency department: heavy bleeding, fainting, severe pain, bowel blockage, high fever with bloody diarrhoea", "Same day, emergency department: heavy bleeding, fainting, severe pain, bowel blockage, high fever with bloody diarrhoea")])
+    + _centre("alert", "Diet and probiotics must never delay the work-up of a red flag."),
+    "Routine referral for symptoms that do not settle without red flags. Urgent, within days to weeks, for weight loss, anaemia, blood in stool, very high calprotectin or suspected cancer. Emergency, the same day, for heavy bleeding, fainting, severe pain, blockage or high fever with bloody diarrhoea.",
+    "lk")
+
+MOD_FIGS[("gi-probiotics", "how-a-gastroenterologist-runs-a-probioti")] = fig(
+    *_e("A simple probiotic trial"),
+    _steps([("scan", "Diagnose first", "Rule out red flags", ""),
+            ("pill", "One product, trial dose", "Identifiable, with evidence for this condition", ""),
+            ("check", "One goal", "Agreed with the patient, such as less pain or less bloating", "ok"),
+            ("calendar", "Review at 4–12 weeks", "Stop if there is no clear benefit; do not add a second product", "mid")]),
+    "Diagnose first, choose one identifiable product with evidence at the trial dose, agree one goal, review at about 4 weeks and no later than 12, and stop if there is no clear benefit.",
+    "lk")
+
+MOD_FIGS[("gi-probiotics", "when-to-avoid-probiotics")] = fig(
+    *_e("When to avoid probiotics"),
+    _tl([("alert", "Critically ill patients, such as those in intensive care"),
+         ("needle", "Patients with central venous lines"),
+         ("cross", "Patients with severe immune suppression")])
+    + _note("Probiotic organisms matching the product taken have been found in the blood of some ICU patients, and Saccharomyces bloodstream infections are reported. Rare, but serious."),
+    "Avoid probiotics in critically ill patients, in patients with central venous lines and in severe immune suppression. Bloodstream infections with the product's organisms are rare but serious.",
+    "lk")
+
+MOD_FIGS[("gi-gut-liver-axis", "the-words-what-is-masld")] = fig(
+    *_e("MASLD in one line"),
+    '<div class="lf-eq"><span class="lf-eqb">%s</span><b aria-hidden="true">+</b><span class="lf-eqb">%s</span><span class="lf-eqend"><b aria-hidden="true">=</b><span class="lf-eqb res">MASLD</span></span></div>' % (
+        b("Fat in the liver (steatosis)", "Fat in the liver (steatosis)"),
+        b("At least 1 cardiometabolic risk factor", "At least 1 cardiometabolic risk factor"))
+    + _note("Risk factors: overweight, diabetes or prediabetes, high blood pressure, abnormal blood lipids. MASLD replaced NAFLD in 2023. MASH is the inflamed form and can lead to fibrosis and cirrhosis. About 30% of adults worldwide."),
+    "Fat in the liver plus at least one cardiometabolic risk factor equals MASLD. About 30 percent of adults worldwide have it.",
+    "lk")
+
+MOD_FIGS[("gi-gut-liver-axis", "what-really-helps-in-masld-today")] = fig(
+    *_e("What really helps in MASLD today"),
+    _tl([("weight", "Weight loss: 7–10% improves liver fat and inflammation; 10% or more can improve fibrosis"),
+         ("leaf", "Mediterranean-style diet rich in fibre; limit sugary drinks, ultra-processed food and alcohol"),
+         ("walk", "Activity, and control of diabetes, blood pressure and lipids"),
+         ("scan", "Fibrosis assessment: FIB-4 1.3–2.67 is indeterminate, so the next step is elastography"),
+         ("pill", "Medicines for MASH with moderate to advanced fibrosis: a liver specialist decides"),
+         ("cross", "Not a 'detox' probiotic: not among the recommended treatments (EASL–EASD–EASO 2024)")]),
+    "Weight loss of 7 to 10 percent, a fibre-rich Mediterranean diet, activity and metabolic control help MASLD. An indeterminate FIB-4 of 1.3 to 2.67 needs elastography. Probiotics are not among the recommended treatments.",
+    "lk")
