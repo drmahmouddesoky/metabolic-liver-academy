@@ -1491,3 +1491,7 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf.lk .lf-cols + .lf-note, .lf.lk .lf-flow + .lf-note, .lf.lk .lf-tiles + .lf-note { margin-top: 12px; }
 .lf.lk .lf-bars.pct li { grid-template-columns: minmax(150px, 40%) 1fr 88px; }
 @media (max-width: 560px) { .lf.lk .lf-bars.pct li { grid-template-columns: 1fr 88px; } }
+.lf-w5 { width: 5%; } .lf-w10 { width: 10%; } .lf-w12 { width: 12%; } .lf-w19 { width: 19%; }
+.lf-w28 { width: 28%; } .lf-w31 { width: 31%; } .lf-w32 { width: 32%; }
+.lf.lk .lf-bars + .lf-tiles { margin-top: 14px; }
+.lf.lk .lf-bars + .lf-centre { margin-top: 14px; }
