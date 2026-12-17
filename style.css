@@ -1447,6 +1447,7 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf-step.stop { background: var(--danger-tint); }
 .lf-step.stop .lf-ico { color: var(--danger); }
 .lf-flow + .lf-centre { margin: 12px 0 0; }
+.guide-photo.pos-top { object-position: 50% 12%; }
 /* doctors' pages: method, drugs, trials, guidelines, case */
 .lf-w14 { width: 14%; } .lf-w22 { width: 22%; } .lf-w26 { width: 26%; } .lf-w30 { width: 30%; } .lf-w34 { width: 34%; } .lf-w37 { width: 37%; } .lf-w63 { width: 63%; }
 .lf-bars.pct li.pl .lf-track b { background: var(--muted); opacity: 0.55; }
