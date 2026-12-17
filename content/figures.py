@@ -839,3 +839,90 @@ MOD_FIGS[("gi-gut-liver-axis", "what-really-helps-in-masld-today")] = fig(
          ("cross", "Not a 'detox' probiotic: not among the recommended treatments (EASL–EASD–EASO 2024)")]),
     "Weight loss of 7 to 10 percent, a fibre-rich Mediterranean diet, activity and metabolic control help MASLD. An indeterminate FIB-4 of 1.3 to 2.67 needs elastography. Probiotics are not among the recommended treatments.",
     "lk")
+
+
+# ---------- Doctor pages: the last six ----------
+REF_FIGS["fib4-method"] = fig(
+    "FIB-4 at a glance", "FIB-4 في لمحة",
+    '<p class="lf-centre">%s%s</p>' % (ico("flask", "big"), b(
+        "FIB-4 = (age &times; AST) &divide; (platelets &times; &radic;ALT)",
+        "FIB-4 = (العمر &times; AST) &divide; (الصفائح &times; &radic;ALT)"))
+    + scale("FIB-4 result", "نتيجة FIB-4", [
+        ("ok", "&lt;1.3", "Low risk (&lt;2.0 if aged 65+)", "خطر منخفض (&lt;2.0 لمن 65 سنة فأكثر)"),
+        ("mid", "1.3–2.67", "Indeterminate: second test", "غير حاسم: فحص ثانٍ"),
+        ("stop", "&ge;2.67", "High risk: second test", "خطر مرتفع: فحص ثانٍ")])
+    + '<p class="lf-note">%s</p>' % b(
+        "Worked example: age 55, AST 40, ALT 35, platelets 200 &rarr; 1.86 &rarr; indeterminate. Not validated under 35, with very high AST or ALT, or with low platelets from another cause.",
+        "مثال: العمر 55، وAST ‏40، وALT ‏35، والصفائح 200 &larr; 1.86 &larr; غير حاسم. غير مُعتمد تحت 35 سنة، أو مع ارتفاع شديد في AST أو ALT، أو نقص الصفائح لسبب آخر."),
+    "FIB-4 equals age times AST divided by platelets times the square root of ALT. Below 1.3 is low risk, below 2.0 from age 65. 1.3 to 2.67 is indeterminate and 2.67 or more is high risk; both need a second test.")
+
+REF_FIGS["nfs-method"] = fig(
+    "NFS at a glance", "NFS في لمحة",
+    '<p class="lf-centre">%s%s</p>' % (ico("flask", "big"), b(
+        "NFS uses age, BMI, diabetes or impaired fasting glucose, AST/ALT, platelets and albumin",
+        "يعتمد NFS على العمر، ومؤشر الكتلة، والسكري أو اضطراب سكر الصيام، ونسبة AST/ALT، والصفائح، والألبومين"))
+    + scale("NFS result", "نتيجة NFS", [
+        ("ok", "&lt;−1.455", "Low risk (&lt;0.12 if aged 65+)", "خطر منخفض (&lt;0.12 لمن 65 سنة فأكثر)"),
+        ("mid", "−1.455–0.676", "Indeterminate", "غير حاسم"),
+        ("stop", "&gt;0.676", "High risk", "خطر مرتفع")])
+    + tiles([("weight", "BMI 35 or more: score runs high", "مؤشر الكتلة 35 فأكثر: ترتفع النتيجة"),
+             ("drop", "Diabetes: score runs high", "السكري: ترتفع النتيجة"),
+             ("person", "Under 35: not validated", "تحت 35 سنة: غير مُعتمد"),
+             ("alert", "Low albumin or platelets from another cause", "نقص الألبومين أو الصفائح لسبب آخر")], "four"),
+    "NFS below minus 1.455 is low risk, below 0.12 from age 65. Minus 1.455 to 0.676 is indeterminate, above 0.676 high risk. The score runs high with BMI 35 or more or diabetes, is not validated under 35, and is unreliable with low albumin or platelets from another cause.")
+
+REF_FIGS["drugs"] = fig(
+    "Choosing and following a MASH drug", "اختيار دواء MASH ومتابعته",
+    '<p class="lf-centre">%s%s</p>' % (ico("liver", "big"), b(
+        "For adults with MASH and F2–F3 fibrosis, no cirrhosis, alongside lifestyle change",
+        "للبالغين المصابين بـ MASH مع تليّف F2–F3 دون تشمّع، إلى جانب تغيير نمط الحياة"))
+    + cols([("ok", "needle", "Semaglutide 2.4 mg may be preferred", "قد يُفضَّل السيماغلوتايد 2.4 ملغ",
+             [("Obesity", "السمنة"), ("Type 2 diabetes", "السكري من النوع الثاني"),
+              ("Cardiovascular disease or high cardiovascular risk", "مرض القلب الوعائي أو ارتفاع خطره")]),
+            ("ok", "pill", "Resmetirom may be prioritised", "قد يُقدَّم الريسميتيروم",
+             [("No obesity", "عدم وجود سمنة"), ("Already on a GLP-1 drug", "تناول دواء GLP-1 بالفعل"),
+              ("GLP-1 drug not tolerated", "عدم تحمّل دواء GLP-1")])])
+    + flow([("pill", "Start resmetirom", "بدء الريسميتيروم", "80 mg (&lt;100 kg) or 100 mg (&ge;100 kg) daily", "80 ملغ (&lt;100 كغ) أو 100 ملغ (&ge;100 كغ) يوميًا", ""),
+            ("flask", "Liver panel", "تحاليل الكبد", "At 3, 6 and 12 months", "بعد 3 و6 و12 شهرًا", "mid"),
+            ("scan", "Response at 12 months", "الاستجابة بعد 12 شهرًا", "Same stiffness test as at baseline", "فحص الصلابة نفسه كما في البداية", "ok")])
+    + '<p class="lf-note">%s</p>' % b("Neither drug is approved for cirrhosis yet. Follow the SFDA label.", "لا يُعتمد أيٌّ من الدواءين للتشمّع بعد. اتبع نشرة الهيئة العامة للغذاء والدواء."),
+    "For adults with MASH and F2 to F3 fibrosis without cirrhosis. Semaglutide may be preferred with obesity, type 2 diabetes or cardiovascular disease. Resmetirom may be prioritised without obesity, or when a GLP-1 drug is already taken or not tolerated. On resmetirom, check the liver panel at 3, 6 and 12 months and assess response at 12 months.",
+    "lk")
+
+REF_FIGS["landmark-trials"] = fig(
+    "Where the evidence stands", "أين تقف الأدلة",
+    flow([("flask", "Phase 2 biopsy trials", "تجارب المرحلة 2 بالخزعة",
+           "Tirzepatide, survodutide, lanifibranor, efruxifermin, pegozafermin: not approved for MASH",
+           "التيرزيباتايد والسورفودوتايد واللانيفيبرانور والإفروكسيفرمين والبيغوزافرمين: غير معتمدة لـ MASH", "mid"),
+          ("scan", "Phase 3 biopsy trials", "تجارب المرحلة 3 بالخزعة",
+           "Resmetirom (MAESTRO-NASH) and semaglutide 2.4 mg (ESSENCE): approved", "الريسميتيروم (MAESTRO-NASH) والسيماغلوتايد 2.4 ملغ (ESSENCE): معتمدان", "ok"),
+          ("liver", "Fewer liver events", "أحداث كبدية أقل",
+           "Not yet shown for any MASH drug; outcome trials still running", "لم يثبت بعد لأي دواء لـ MASH، وتجارب النتائج مستمرة", "stop")])
+    + '<p class="lf-centre">%s%s</p>' % (ico("weight", "big"), b(
+        "Weight loss, by any route, remains the common thread: lifestyle, drugs or surgery.",
+        "تبقى خسارة الوزن، بأي طريقة، القاسم المشترك: نمط الحياة أو الأدوية أو الجراحة.")),
+    "Phase 2 biopsy trials: tirzepatide, survodutide, lanifibranor, efruxifermin and pegozafermin, not approved for MASH. Phase 3 biopsy trials: resmetirom and semaglutide 2.4 mg, approved. No MASH drug has yet shown fewer liver events. Weight loss remains the common thread.")
+
+REF_FIGS["guidelines-compared"] = fig(
+    "Where the guidelines agree and differ", "أين تتفق الإرشادات وأين تختلف",
+    cols([("ok", "check", "They agree", "تتفق على",
+           [("FIB-4 first: 1.3 and 2.67", "FIB-4 أولًا: 1.3 و2.67"),
+            ("Then elastography", "ثم قياس صلابة الكبد"),
+            ("Liver stiffness below 8 kPa is low risk", "صلابة الكبد أقل من 8 كيلوباسكال خطر منخفض")]),
+          ("mid", "alert", "They differ", "تختلف في",
+           [("The name: MASLD (Western and global) or MAFLD (Asian, Chinese, Egyptian)", "التسمية: MASLD (الغربية والعالمية) أو MAFLD (الآسيوية والصينية والمصرية)"),
+            ("How to select patients for resmetirom", "طريقة اختيار المرضى للريسميتيروم"),
+            ("Whether vitamin E or pioglitazone count as liver treatment", "هل يُعدّ فيتامين E أو البيوغليتازون علاجًا للكبد")])])
+    + '<p class="lf-note">%s</p>' % b("Always check the full guideline and your local drug approvals.", "راجع دائمًا الإرشادات كاملة واعتمادات الأدوية المحلية."),
+    "The guidelines agree on FIB-4 first at 1.3 and 2.67, then elastography, with stiffness below 8 kPa as low risk. They differ on the name, MASLD or MAFLD, on selecting patients for resmetirom, and on whether vitamin E or pioglitazone count as liver treatment.",
+    "lk")
+
+REF_FIGS["case-2027-01"] = fig(
+    "Mr A at a glance", "السيد أ في لمحة",
+    tiles([("person", "48 years old, BMI 31", "48 سنة، ومؤشر الكتلة 31"),
+           ("drop", "Type 2 diabetes for 6 years, HbA1c 7.6%", "سكري من النوع الثاني منذ 6 سنوات، وHbA1c ‏7.6%"),
+           ("pill", "Metformin 1 g twice daily, gliclazide MR 60 mg in the morning", "ميتفورمين 1 غ مرتين يوميًا، وجليكلازيد MR ‏60 ملغ صباحًا"),
+           ("liver", "Fatty liver on ultrasound", "كبد دهني بالموجات فوق الصوتية"),
+           ("flask", "AST 45, ALT 40, platelets 180", "AST ‏45، وALT ‏40، والصفائح 180"),
+           ("moon", "Ramadan in 8 weeks: can he fast?", "رمضان بعد 8 أسابيع: هل يستطيع الصيام؟")]),
+    "Mr A is 48 with a BMI of 31, type 2 diabetes for 6 years and HbA1c 7.6 percent, on metformin and gliclazide. Ultrasound shows fatty liver. AST 45, ALT 40, platelets 180. Ramadan starts in 8 weeks.")

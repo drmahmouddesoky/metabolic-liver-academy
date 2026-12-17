@@ -1497,3 +1497,4 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf.lk .lf-bars + .lf-centre { margin-top: 14px; }
 .lf.lk .lf-centre + .lf-scale { margin-top: 4px; }
 .lf.lk .lf-scale + .lf-centre { margin-top: 14px; }
+.lf.lk .lf-cols + .lf-flow { margin-top: 12px; }
