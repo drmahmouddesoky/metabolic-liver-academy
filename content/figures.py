@@ -529,6 +529,98 @@ REF_FIGS["middle-east"] = fig(
     + '<p class="lf-note">%s</p>' % b("Pooled and modelled estimates (Younossi 2024; Alqahtani 2024). The region produced only about 3% of world MASLD research in 2014–2023.", "تقديرات مجمّعة ونمذجية (Younossi 2024؛ Alqahtani 2024). ولم تنتج المنطقة سوى نحو 3% من أبحاث MASLD عالميًا في 2014–2023."),
     "MASLD affects about 39 percent of the general population and 69 percent of people with type 2 diabetes in the Middle East and North Africa. It rose from 35 percent in 2008 to 2016 to 46 percent in 2017 to 2020. In Saudi adults it rose from 41 percent in 2012 to 44 percent in 2019.")
 
+REF_FIGS["fib4-method"] = fig(
+    "FIB-4 at a glance", "FIB-4 في لمحة",
+    '<div class="lf-eq"><span class="lf-eqb">%s</span><b aria-hidden="true">÷</b><span class="lf-eqb">%s</span><span class="lf-eqend"><b aria-hidden="true">=</b><span class="lf-eqb res">FIB-4</span></span></div>' % (
+        b("Age × AST", "العمر × AST"), b("Platelets × √ALT", "الصفائح × √ALT"))
+    + scale("How results are labelled", "كيف تُصنّف النتائج", [
+        ("ok", "&lt;1.3", "Low risk (&lt;2.0 if aged 65+)", "خطر منخفض (&lt;2.0 لمن 65 سنة فأكثر)"),
+        ("mid", "1.3–2.67", "Indeterminate: second test", "غير حاسم: فحص ثانٍ"),
+        ("stop", "&ge;2.67", "High risk", "خطر مرتفع")])
+    + '<p class="lf-scale-h">%s</p>' % b("Do not rely on FIB-4 alone when", "لا تعتمد على FIB-4 وحده عند")
+    + tiles([("calendar", "Age under 35", "العمر أقل من 35"),
+             ("flask", "AST or ALT very high, or acute liver injury", "ارتفاع شديد في AST أو ALT، أو إصابة كبدية حادة"),
+             ("drop", "Low platelets for another reason", "نقص الصفائح لسبب آخر"),
+             ("scan", "Signs of cirrhosis: a low score does not exclude it", "علامات التشمّع: النتيجة المنخفضة لا تنفيه"),
+             ("liver", "Another liver disease", "مرض كبدي آخر"),
+             ("person", "Children and pregnancy", "الأطفال والحمل")], "three")
+    + '<p class="lf-note">%s</p>' % b("Worked example: age 55, AST 40, ALT 35, platelets 200 → 1.86 → indeterminate.", "مثال: العمر 55، وAST ‏40، وALT ‏35، والصفائح 200 ← 1.86 ← غير حاسم."),
+    "FIB-4 equals age times AST, divided by platelets times the square root of ALT. Below 1.3 low risk, or below 2.0 from age 65; 1.3 to 2.67 indeterminate; 2.67 or more high risk. Do not rely on it alone under 35, with very high AST or ALT, low platelets from another cause, signs of cirrhosis, another liver disease, in children or in pregnancy.")
+
+REF_FIGS["nfs-method"] = fig(
+    "NFS at a glance", "NFS في لمحة",
+    scale("How results are labelled", "كيف تُصنّف النتائج", [
+        ("ok", "&lt;−1.455", "Low risk (&lt;0.12 if aged 65+)", "خطر منخفض (&lt;0.12 لمن 65 سنة فأكثر)"),
+        ("mid", "−1.455–0.676", "Indeterminate", "غير حاسم"),
+        ("stop", "&gt;0.676", "High risk", "خطر مرتفع")])
+    + cols([("mid", "plus", "Push the score up", "ترفع النتيجة",
+             [("Older age", "العمر الأكبر"), ("Higher BMI", "مؤشر كتلة أعلى"), ("Impaired fasting glucose or diabetes", "اضطراب سكر الصيام أو السكري"), ("Higher AST/ALT ratio", "نسبة AST/ALT أعلى")]),
+            ("ok", "check", "Pull the score down", "تخفض النتيجة",
+             [("Higher platelets", "صفائح أعلى"), ("Higher albumin", "ألبومين أعلى")])])
+    + '<p class="lf-centre">%s%s</p>' % (ico("alert", "big"), b("BMI 35 or more, or diabetes: the score runs high. Confirm with a second-line test.", "مؤشر الكتلة 35 فأكثر أو السكري: ترتفع النتيجة، فأكّدها بفحص من الخط الثاني."))
+    + '<p class="lf-note">%s</p>' % b("Also not for under 35, low albumin or platelets from another cause, acute liver injury, children or pregnancy. Worked example: 0.18 → indeterminate.", "ولا يُعتمد أيضًا تحت 35، أو مع نقص الألبومين أو الصفائح لسبب آخر، أو إصابة كبدية حادة، أو للأطفال والحمل. مثال: 0.18 ← غير حاسم."),
+    "NFS below minus 1.455 low risk, or below 0.12 from age 65; minus 1.455 to 0.676 indeterminate; above 0.676 high risk. Age, BMI, impaired fasting glucose or diabetes, and the AST to ALT ratio raise the score; platelets and albumin lower it. With BMI 35 or more or diabetes the score runs high, so confirm with a second-line test.")
+
+REF_FIGS["drugs"] = fig(
+    "The two approved drugs, and checking resmetirom at 12 months", "الدواءان المعتمدان، ومراجعة الريسميتيروم بعد 12 شهرًا",
+    cols([("ok", "pill", "Resmetirom", "الريسميتيروم",
+           [("By mouth daily: 80 mg (&lt;100 kg) or 100 mg (&ge;100 kg)", "بالفم يوميًا: 80 ملغ (&lt;100 كغ) أو 100 ملغ (&ge;100 كغ)"),
+            ("Weight neutral", "لا تأثير يُذكر على الوزن"),
+            ("Watch: clopidogrel, statin dose caps, thyroid tests on levothyroxine", "انتبه: الكلوبيدوغريل، والحد الأعلى لجرعة الستاتين، وفحوص الغدة مع الليفوثيروكسين")]),
+          ("ok", "needle", "Semaglutide 2.4 mg", "السيماغلوتايد 2.4 ملغ",
+           [("Weekly injection, built up over about 16 weeks", "حقنة أسبوعية، تُرفع تدريجيًا خلال نحو 16 أسبوعًا"),
+            ("Weight −10.5% vs −2.0% placebo", "الوزن −10.5% مقابل −2.0% للدواء الوهمي"),
+            ("Watch: gallstones, pancreatitis history, muscle loss; not in pregnancy", "انتبه: حصى المرارة، تاريخ التهاب البنكرياس، فقدان العضلات؛ لا يُستخدم في الحمل")])])
+    + '<p class="lf-centre">%s%s</p>' % (ico("check", "big"), b("For adults with non-cirrhotic MASH and F2–F3 fibrosis, alongside lifestyle change. Neither is approved for cirrhosis yet.", "للبالغين المصابين بـ MASH دون تشمّع مع تليّف F2–F3، مع تعديل نمط الحياة. ولم يُعتمد أيٌّ منهما للتشمّع بعد."))
+    + '<p class="lf-scale-h">%s</p>' % b("Resmetirom: liver tests at 3, 6 and 12 months; response at 12 months with the same test", "الريسميتيروم: تحاليل الكبد بعد 3 و6 و12 شهرًا؛ والاستجابة بعد 12 شهرًا بالفحص نفسه")
+    + cols([("ok", "check", "Continue", "استمر",
+             [("Stiffness falls &ge;25% (VCTE) or &ge;20% (MRE), or ALT clearly better", "انخفاض الصلابة &ge;25% (VCTE) أو &ge;20% (MRE)، أو تحسّن ALT بوضوح")]),
+            ("mid", "alert", "Uncertain", "غير مؤكد",
+             [("Small fall, no clear ALT change: re-optimise lifestyle", "انخفاض بسيط دون تغيّر واضح في ALT: حسّن نمط الحياة")]),
+            ("stop", "cross", "Stop", "أوقف",
+             [("Tests worsen or ALT keeps rising", "تدهور الفحوص أو استمرار ارتفاع ALT"), ("AST or ALT &gt;5× upper limit: liver injury", "AST أو ALT &gt;5 أضعاف الحد الأعلى: إصابة كبدية")])]),
+    "Resmetirom: daily tablet, 80 mg below 100 kg or 100 mg at 100 kg or more, weight neutral; watch clopidogrel, statin dose caps and thyroid tests. Semaglutide 2.4 mg: weekly injection built up over 16 weeks, weight minus 10.5 percent; watch gallstones, pancreatitis and muscle loss, not in pregnancy. Both are for non-cirrhotic MASH with F2 to F3 fibrosis. Resmetirom at 12 months: continue if stiffness falls 25 percent or more, uncertain if small change, stop if tests worsen.")
+
+REF_FIGS["landmark-trials"] = fig(
+    "The two phase 3 MASH trials: drug vs placebo", "تجربتا المرحلة الثالثة في MASH: الدواء مقابل الوهمي",
+    '<p class="lf-scale-h">%s</p>' % b("MASH resolution", "زوال MASH")
+    + '<ul class="lf-bars pct">%s</ul>' % "".join([
+        pct_row("MAESTRO-NASH: resmetirom 100 mg", "MAESTRO-NASH: ريسمتيروم 100 ملغ", 29.9),
+        pct_row("Placebo", "الدواء الوهمي", 9.7, "pl"),
+        pct_row("ESSENCE: semaglutide 2.4 mg", "ESSENCE: سيماجلوتايد 2.4 ملغ", 62.9),
+        pct_row("Placebo", "الدواء الوهمي", 34.3, "pl")])
+    + '<p class="lf-scale-h lf-gap">%s</p>' % b("Fibrosis better by &ge;1 stage", "تحسّن التليّف مرحلة أو أكثر")
+    + '<ul class="lf-bars pct">%s</ul>' % "".join([
+        pct_row("MAESTRO-NASH: resmetirom 100 mg", "MAESTRO-NASH: ريسمتيروم 100 ملغ", 25.9),
+        pct_row("Placebo", "الدواء الوهمي", 14.2, "pl"),
+        pct_row("ESSENCE: semaglutide 2.4 mg", "ESSENCE: سيماجلوتايد 2.4 ملغ", 36.8),
+        pct_row("Placebo", "الدواء الوهمي", 22.4, "pl")])
+    + '<p class="lf-centre">%s%s</p>' % (ico("alert", "big"), b("No trial has yet shown fewer liver events with a MASH drug. Weight loss, by any route, remains the common thread.", "لم تُثبت أي تجربة بعد أن دواءً لـ MASH يقلّل أحداث الكبد. وتبقى خسارة الوزن، بأي طريقة، العامل المشترك."))
+    + '<p class="lf-note">%s</p>' % b("MAESTRO-NASH: 52 weeks. ESSENCE: 72 weeks. Do not compare percentages across trials: the patients, endpoints and lengths differ.", "MAESTRO-NASH: ‏52 أسبوعًا. ESSENCE: ‏72 أسبوعًا. لا تقارن النسب بين التجارب، فالمرضى ونقاط النهاية والمدد مختلفة."),
+    "MASH resolution: resmetirom 100 mg 29.9 percent vs 9.7 percent placebo in MAESTRO-NASH; semaglutide 2.4 mg 62.9 percent vs 34.3 percent in ESSENCE. Fibrosis better by one stage or more: resmetirom 25.9 vs 14.2 percent; semaglutide 36.8 vs 22.4 percent. No trial has yet shown fewer liver events. Do not compare percentages across trials.")
+
+REF_FIGS["guidelines-compared"] = fig(
+    "Where the guidelines agree, and where they differ", "أين تتفق الإرشادات وأين تختلف",
+    cols([("ok", "check", "All agree", "تتفق جميعها",
+           [("FIB-4 first (1.3 and 2.67)", "FIB-4 أولًا (1.3 و2.67)"), ("Then elastography", "ثم قياس المرونة"), ("Stiffness &lt;8 kPa is low risk", "الصلابة &lt;8 كيلوباسكال خطر منخفض")]),
+          ("mid", "liver", "Names differ", "تختلف الأسماء",
+           [("MASLD: EASL–EASD–EASO, AASLD, global consensus, Saudi consensus", "MASLD: ‏EASL–EASD–EASO وAASLD والإجماع العالمي والإجماع السعودي"), ("MAFLD: APASL, Chinese, Egyptian", "MAFLD: ‏APASL والصينية والمصرية"), ("The patients are largely the same", "المرضى متقاربون إلى حد كبير")]),
+          ("mid", "pill", "Differ most on drugs", "أكثر ما تختلف فيه الأدوية",
+           [("How to select patients for resmetirom", "كيفية اختيار المرضى للريسميتيروم"), ("Whether vitamin E counts as liver treatment", "هل يُعدّ فيتامين E علاجًا للكبد"), ("Whether pioglitazone counts as liver treatment", "هل يُعدّ البيوغليتازون علاجًا للكبد")])])
+    + '<p class="lf-note">%s</p>' % b("The Saudi consensus sends 8–12 kPa to a specialist; EASL and AASLD treat it as a grey zone. From age 65 use the FIB-4 rule-out cut-off of 2.0. Always check the full guideline and your local drug approvals.", "يحيل الإجماع السعودي فئة 8–12 كيلوباسكال إلى المختص، بينما تعدّها EASL وAASLD منطقة رمادية. ومن عمر 65 استخدم حد الاستبعاد 2.0 لـ FIB-4. وراجع دائمًا الإرشادات كاملة وموافقات الأدوية المحلية."),
+    "All guidelines agree on FIB-4 first at 1.3 and 2.67, then elastography, with stiffness below 8 kPa as low risk. Names differ: MASLD in EASL, AASLD, the global and Saudi consensus; MAFLD in APASL, Chinese and Egyptian guidelines. They differ most on drugs: selecting patients for resmetirom, and whether vitamin E or pioglitazone count as liver treatment.")
+
+REF_FIGS["case-2027-01"] = fig(
+    "Mr A at a glance", "السيد أ في لمحة",
+    '<ul class="lf-crit">%s</ul>' % "".join([
+        crit("person", "Age 48", "العمر 48", "Feels well", "يشعر بأنه بخير"),
+        crit("drop", "Type 2 diabetes, 6 years", "سكري النوع الثاني، 6 سنوات", "Metformin 1 g twice daily; gliclazide MR 60 mg in the morning", "ميتفورمين 1 غ مرتين يوميًا؛ جليكلازيد MR ‏60 ملغ صباحًا"),
+        crit("weight", "BMI 31", "مؤشر الكتلة 31", "HbA1c 7.6%", "السكر التراكمي 7.6%"),
+        crit("scan", "Fatty liver", "كبد دهني", "On ultrasound last year", "بالموجات فوق الصوتية العام الماضي"),
+        crit("flask", "Bloods today", "تحاليل اليوم", "AST 45, ALT 40 U/L; platelets 180 × 10⁹/L", "AST ‏45، وALT ‏40 وحدة/ل؛ الصفائح 180 × 10⁹/ل")])
+    + '<p class="lf-centre">%s%s</p>' % (ico("moon", "big"), b("Ramadan starts in 8 weeks. He asks: \"Can I fast with fatty liver?\"", "يبدأ رمضان بعد 8 أسابيع. ويسأل: \"هل أستطيع الصيام مع الكبد الدهني؟\"")),
+    "Mr A is 48 and feels well. Type 2 diabetes for 6 years on metformin 1 g twice daily and gliclazide MR 60 mg in the morning. BMI 31, HbA1c 7.6 percent. Fatty liver on ultrasound last year. Today AST 45, ALT 40, platelets 180. Ramadan starts in 8 weeks and he asks whether he can fast with fatty liver.")
+
 
 
 # ---------- Learning modules: MOD_FIGS[(module slug, section id)], shown under that section's heading ----------
