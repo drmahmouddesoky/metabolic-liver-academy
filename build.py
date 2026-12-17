@@ -91,7 +91,7 @@ def item_by_slug():
 REPO = "https://github.com/drmahmouddesoky/metabolic-liver-academy"
 
 # The founder's name lives in chrome.py (FOUNDER); change it there and rebuild.
-FOUNDER = dict(chrome.FOUNDER, same_as=[chrome.ORCID, chrome.LINKEDIN])
+FOUNDER = dict(chrome.FOUNDER, same_as=[chrome.ORCID])
 
 
 def upd(mod, slug):
@@ -856,7 +856,8 @@ def structured_data(soup, rel, lang):
     org = {"@type": "Organization", "@id": SITE + "#org",
            "name": "Metabolic Liver Academy", "alternateName": ["MLA", "أكاديمية الكبد والتمثيل الغذائي"],
            "url": SITE, "logo": SITE + "icons/icon-512.png",
-           "founder": {"@id": SITE + "#founder"}}
+           "founder": {"@id": SITE + "#founder"},
+           "sameAs": [href for _, href in chrome.MLA_SOCIAL]}
     person = {"@type": "Person", "@id": SITE + "#founder", "name": FOUNDER["en"],
               "alternateName": [FOUNDER["ar"], "Mahmoud Desoky", "Desoky MS"],  # names used on publications
               "jobTitle": "Founder, Metabolic Liver Academy",

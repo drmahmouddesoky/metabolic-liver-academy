@@ -791,6 +791,7 @@ html[dir="rtl"] .qcard-foot { padding: 8px 18px 10px 12px; }
 .contact-card:hover { border-color: var(--pine); color: var(--ink); text-decoration: none; }
 .contact-card .h-small { margin-top: 0; }
 .contact-value { font-size: 1.1rem; font-weight: 600; color: var(--pine); margin: 0 0 6px; overflow-wrap: anywhere; }
+.contact-social a { color: var(--pine); }
 .contact-warning { margin-top: 24px; }
 .contact-warning .h-small { margin-top: 0; }
 
