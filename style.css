@@ -849,6 +849,8 @@ html[dir="rtl"] .qcard-foot { padding: 8px 18px 10px 12px; }
 .org-badge.liver { color: var(--pine); }
 .org-badge.gastro { color: var(--ink); }
 .org-badge.public { color: var(--amber-ink); }
+.org-logo { display: flex; align-items: center; height: 3.4rem; margin-bottom: 12px; padding: 4px 8px; background: #fff; border-radius: 12px; width: fit-content; }
+.org-logo img { display: block; height: 100%; width: auto; max-width: 200px; object-fit: contain; }
 
 /* ---------- Layout helpers ----------
    Used instead of style="..." attributes, which the site's Content Security
