@@ -1304,6 +1304,9 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 /* icon tiles */
 .lf-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .lf-tiles.four { grid-template-columns: repeat(4, 1fr); }
+.lf-flow + .lf-tiles.six { margin-top: 12px; }
+.lf-tiles.six { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 700px) { .lf-tiles.six { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .lf-tiles.four { grid-template-columns: repeat(2, 1fr); } }
 .lf-tiles li { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: var(--pine-tint); font-size: 0.88rem; line-height: 1.35; }
 .lf-centre { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--amber-tint); font-weight: 600; font-size: 0.94rem; }

@@ -63,6 +63,7 @@ MENU = [
         ("Policies", "السياسات", "legal.html"),
     ]},
     {"en": "Advisory board", "ar": "المجلس الاستشاري", "href": "advisory.html", "key": "advisory", "icon": "board"},
+    {"en": "Research", "ar": "البحث العلمي", "href": "research.html", "key": "research", "icon": "flask"},
     {"en": "Search", "ar": "البحث", "href": "search.html", "key": "search", "icon": "search"},
     {"en": "Contact", "ar": "تواصل معنا", "href": "contact.html", "key": "contact", "icon": "mail"},
 ]
@@ -76,7 +77,7 @@ SECTION = {
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",
     "radar.html": "radar", "news.html": "news", "search.html": "search",
     "about.html": "about", "partners.html": "about", "join.html": "about", "legal.html": "about",
-    "contact.html": "contact", "advisory.html": "advisory",
+    "contact.html": "contact", "advisory.html": "advisory", "research.html": "research",
 }
 
 
@@ -105,6 +106,7 @@ ICONS = {
     "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     "board": '<circle cx="12" cy="7" r="2.6"/><circle cx="5.5" cy="10" r="2.1"/><circle cx="18.5" cy="10" r="2.1"/><path d="M7.5 20c.5-3.4 2.3-5.4 4.5-5.4s4 2 4.5 5.4M2.5 19c.4-2.3 1.6-3.7 3.2-3.9M21.5 19c-.4-2.3-1.6-3.7-3.2-3.9"/>',
+    "flask": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',
     "search": '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
 }
