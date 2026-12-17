@@ -63,7 +63,7 @@ MENU = [
         ("Policies", "السياسات", "legal.html"),
     ]},
     {"en": "Advisory board", "ar": "المجلس الاستشاري", "href": "advisory.html", "key": "advisory", "icon": "board"},
-    {"en": "Research", "ar": "البحث العلمي", "href": "research.html", "key": "research", "icon": "flask"},
+    {"en": "Research hub", "ar": "مركز البحث", "href": "research.html", "key": "research", "icon": "flask"},
     {"en": "Search", "ar": "البحث", "href": "search.html", "key": "search", "icon": "search"},
     {"en": "Contact", "ar": "تواصل معنا", "href": "contact.html", "key": "contact", "icon": "mail"},
 ]
