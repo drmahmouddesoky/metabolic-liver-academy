@@ -16,6 +16,13 @@ FOUNDER = {"en": "Dr. Mahmoud Al Desoky", "ar": "د. محمود الدسوقي"}
 CONTACT_EMAIL = "info@metabolicliveracademy.org"
 LINKEDIN = "https://www.linkedin.com/in/drmahmoudaldesoky"
 YOUTUBE = "https://www.youtube.com/channel/UCNzyfqdKJP9BDp35L8eNxGA"
+# The Academy's own social media pages (shown in the footer and on Contact).
+MLA_SOCIAL = [
+    ("Facebook", "https://www.facebook.com/profile.php?id=61597595101249"),
+    ("Instagram", "https://www.instagram.com/metabolicliveracademy/"),
+    ("YouTube", "https://www.youtube.com/channel/UC878Oa3EbrFPEh_bWwKDR9g"),
+    ("TikTok", "https://www.tiktok.com/@metabolicliveracademy"),
+]
 ORCID = "https://orcid.org/0000-0002-1422-0886"
 # Until the beehiiv sign-up link is set in main.js (NEWSLETTER_URL), the
 # "Join our mailing list" button opens an email with this subject line.
@@ -220,7 +227,7 @@ def footer(rel):
         '<p class="note">%s</p></div>'
         '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s%s%s%s</ul></div>'
         '<div><h2 class="foot-h">%s</h2><ul>%s%s%s%s</ul></div>'
-        '<div><h2 class="foot-h">%s</h2><ul><li><a href="mailto:%s">%s</a></li>%s%s%s</ul></div>'
+        '<div><h2 class="foot-h">%s</h2><ul><li><a href="mailto:%s">%s</a></li>%s</ul></div>'
         '</div>'
         '<div class="bottom">© <span class="year">2026</span> %s</div>'
         '</div></footer>\n'
@@ -244,7 +251,7 @@ def footer(rel):
         a("Disclaimer", "إخلاء المسؤولية", "legal.html#disclaimer"), a("Privacy", "الخصوصية", "legal.html#privacy"),
         a("Conflicts of interest", "تضارب المصالح", "legal.html#conflicts"), a("Terms of use", "شروط الاستخدام", "legal.html#terms"),
         bi("Follow", "تابعنا"), CONTACT_EMAIL, bi("Email", "البريد الإلكتروني"),
-        ext("LinkedIn", LINKEDIN), ext("YouTube", YOUTUBE), ext("ORCID", ORCID),
+        "".join(ext(label, href) for label, href in MLA_SOCIAL),
         bi("Metabolic Liver Academy (MLA). Founded by %s." % FOUNDER["en"],
            "أكاديمية الكبد والتمثيل الغذائي. أسسها %s." % FOUNDER["ar"]),
     )

@@ -137,7 +137,7 @@ ORGS = [
     ("ACG – American College of Gastroenterology", "https://gi.org"),
     ("WGO – World Gastroenterology Organisation", "https://www.worldgastroenterology.org"),
     ("GLI – Global Liver Institute (patient advocacy)", "https://globalliver.org"),
-    ("British Liver Trust (patient charity)", "https://britishlivertrust.org.uk"),
+    ("Liver UK, formerly the British Liver Trust (patient charity)", "https://liveruk.org"),
     ("American Liver Foundation (patient charity)", "https://liverfoundation.org"),
 ]
 
