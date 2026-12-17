@@ -1447,6 +1447,15 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf-step.stop { background: var(--danger-tint); }
 .lf-step.stop .lf-ico { color: var(--danger); }
 .lf-flow + .lf-centre { margin: 12px 0 0; }
+/* doctors' pages: method, drugs, trials, guidelines, case */
+.lf-w14 { width: 14%; } .lf-w22 { width: 22%; } .lf-w26 { width: 26%; } .lf-w30 { width: 30%; } .lf-w34 { width: 34%; } .lf-w37 { width: 37%; } .lf-w63 { width: 63%; }
+.lf-bars.pct li.pl .lf-track b { background: var(--muted); opacity: 0.55; }
+.lf-bars.pct li.pl { color: var(--muted); }
+.lf-scale-h.lf-gap { margin-top: 16px; }
+.lf-scale + .lf-scale-h, .lf-centre + .lf-scale-h { margin-top: 14px; }
+.lf-scale + .lf-cols { margin-bottom: 12px; }
+.lf-bars + .lf-centre, .lf-crit + .lf-centre { margin: 14px 0 0; }
+.lf-centre + .lf-note, .lf-tiles + .lf-note, .lf-cols + .lf-note { margin-top: 14px; }
 
 /* Meet the Expert: coloured specialty cards */
 .expert-card.is-upcoming[class*="exc-"] { border-style: solid; border-top: 5px solid var(--exc); }
