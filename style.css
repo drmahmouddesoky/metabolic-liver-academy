@@ -1304,6 +1304,9 @@ h1 span, h2 span, h3 span { overflow-wrap: anywhere; }
 /* icon tiles */
 .lf-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .lf-tiles.four { grid-template-columns: repeat(4, 1fr); }
+.lf-flow + .lf-tiles.six { margin-top: 12px; }
+.lf-tiles.six { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 700px) { .lf-tiles.six { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .lf-tiles.four { grid-template-columns: repeat(2, 1fr); } }
 .lf-tiles li { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 10px; background: var(--pine-tint); font-size: 0.88rem; line-height: 1.35; }
 .lf-centre { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--amber-tint); font-weight: 600; font-size: 0.94rem; }
@@ -1510,3 +1513,43 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .lf.lk .lf-bars + .lf-centre { margin-top: 14px; }
 .lf.lk .lf-centre + .lf-scale { margin-top: 4px; }
 .lf.lk .lf-scale + .lf-centre { margin-top: 14px; }
+
+/* Research & Innovation Hub */
+.hub-vision { text-align: center; max-width: 760px; margin: 0 auto 28px; }
+.hub-vision-txt { font-size: 1.35rem; font-weight: 600; line-height: 1.45; color: var(--ink); margin: 0; }
+.hub-map { margin: 18px 0 0; display: flex; flex-direction: column; gap: 14px; }
+.hub-top, .hub-bottom { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 16px 20px; border-radius: var(--radius-l); background: var(--deep); color: var(--on-pine); }
+.hub-top > strong, .hub-bottom > strong { font-size: 1.45rem; }
+.hub-who > strong { font-size: 1.1rem; color: var(--ink); }
+.hub-top > span, .hub-bottom > span { font-size: 0.95rem; opacity: 0.92; }
+.hub-bottom { background: var(--ok-tint); color: var(--ink); border: 2px solid var(--f0); }
+.hub-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hub-who { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 14px 16px; border-radius: var(--radius-l); background: var(--white); border-top: 4px solid var(--pine); }
+.hub-who.young { border-top-color: var(--amber); }
+.hub-who > span { font-size: 0.9rem; color: var(--muted); }
+.hub-who svg { width: 30px; height: 30px; color: var(--pine); }
+.hub-who.young svg { color: var(--amber); }
+.hub-pillars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.hub-pillar { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 18px 10px 12px; border-radius: var(--radius-l); background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.hub-pillar:hover { border-color: var(--pine); box-shadow: 0 4px 14px rgba(15, 95, 168, 0.12); }
+.hub-pillar svg { width: 30px; height: 30px; color: var(--pine); }
+.hub-pillar small { font-size: 0.82rem; color: var(--muted); }
+.hub-pillar .tag { margin: 6px 0 0; }
+.hub-n { position: absolute; top: -10px; inset-inline-start: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--pine); color: var(--on-pine); font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; }
+.board-steps.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.board-steps.five li:nth-child(odd) { border-top-color: var(--amber); }
+.hub-qs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hub-q { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.hub-q p { margin: 0; font-weight: 600; flex: 1; }
+.hub-q .tag { align-self: flex-start; margin: 0; }
+.hub-qn { font-size: 0.8rem; font-weight: 700; color: var(--pine); letter-spacing: 0.04em; }
+.hub-opp .tag { margin-bottom: 10px; }
+@media (max-width: 900px) {
+  .hub-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 20px; }
+  .hub-qs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-steps.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .hub-two, .hub-qs, .board-steps.five { grid-template-columns: 1fr; }
+  .hub-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
