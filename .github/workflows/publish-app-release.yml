@@ -10,6 +10,7 @@ on:
       files_branch: { description: "Branch that holds the files", required: true, default: "claude/pathway-release-files" }
       tag: { description: "Release tag", required: true, default: "pathway-v1.7.1" }
       title: { description: "Release title", required: true, default: "MLA Fatty Liver Pathway 1.7.1 (free app for doctors)" }
+      cleanup_only: { description: "Only delete the files branch (after publishing)", type: boolean, default: false }
 
 permissions:
   contents: write
@@ -20,8 +21,10 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        if: ${{ !inputs.cleanup_only }}
         with: { ref: "${{ inputs.files_branch }}", lfs: false }
       - name: Join parts and check the files
+        if: ${{ !inputs.cleanup_only }}
         run: |
           for first in *.part-aa; do
             [ -e "$first" ] || continue
@@ -29,6 +32,7 @@ jobs:
           done
           sha256sum -c SHA256SUMS
       - name: Create the release and upload the files
+        if: ${{ !inputs.cleanup_only }}
         env:
           GH_TOKEN: "${{ github.token }}"
           TAG: "${{ inputs.tag }}"
@@ -39,3 +43,12 @@ jobs:
           files=$(awk '{print $2}' SHA256SUMS)
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber $files
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
+      - name: Delete the temporary files branch
+        if: ${{ inputs.cleanup_only }}
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          BRANCH: "${{ inputs.files_branch }}"
+        run: |
+          case "$BRANCH" in claude/*-release-files) ;; *) echo "Refusing to delete $BRANCH"; exit 1;; esac
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH"
+          echo "Deleted $BRANCH"
