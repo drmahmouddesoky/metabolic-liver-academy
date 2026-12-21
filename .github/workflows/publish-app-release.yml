@@ -1,0 +1,41 @@
+# Publishes the MLA Fatty Liver Pathway installers as a public GitHub release of this website,
+# so the buttons on pathway-app.html can download them. Started by hand only.
+# The files come from a temporary branch (large files may be stored in parts: name.part-aa, name.part-ab, ...),
+# are joined, checked against SHA256SUMS, then uploaded. The temporary branch can be deleted afterwards.
+name: Publish app release
+
+on:
+  workflow_dispatch:
+    inputs:
+      files_branch: { description: "Branch that holds the files", required: true, default: "claude/pathway-release-files" }
+      tag: { description: "Release tag", required: true, default: "pathway-v1.7.1" }
+      title: { description: "Release title", required: true, default: "MLA Fatty Liver Pathway 1.7.1 (free app for doctors)" }
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.files_branch }}", lfs: false }
+      - name: Join parts and check the files
+        run: |
+          for first in *.part-aa; do
+            [ -e "$first" ] || continue
+            base="${first%.part-aa}"; cat "$base".part-* > "$base"; rm "$base".part-*
+          done
+          sha256sum -c SHA256SUMS
+      - name: Create the release and upload the files
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          TAG: "${{ inputs.tag }}"
+          TITLE: "${{ inputs.title }}"
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target main \
+            --title "$TITLE" --notes-file NOTES.md
+          files=$(awk '{print $2}' SHA256SUMS)
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" --clobber $files
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.name) \(.size)"'
