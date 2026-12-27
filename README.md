@@ -53,7 +53,7 @@ Fonts are self-hosted in `fonts/` (IBM Plex, SIL Open Font License), so pages ma
 | `src/links.html` | Useful links: hepatology and gastroenterology societies, foundations, patient groups |
 | `src/partners.html` | Partners and independence (no partners yet) |
 | `src/contact.html` | Contact: email and LinkedIn only |
-| `src/join.html` | Join us: research volunteer roles; applications by a ready-made email to info@ |
+| `src/join.html` | Join us: research volunteer roles and an application form (`join.js`) that prepares an email to info@ |
 | `src/legal.html` | Disclaimer, privacy, conflicts of interest, editorial policy, terms |
 
 ## Locked courses (access codes)
