@@ -48,6 +48,8 @@
     }
     var more = v('jn-source-more');
     var body = [
+      '>> PLEASE ATTACH YOUR CV (PDF) BEFORE YOU PRESS SEND <<',
+      '',
       'ABOUT ME',
       'Name: ' + v('jn-name'),
       'Country and city: ' + v('jn-place'),
@@ -58,24 +60,24 @@
       'Hours each month: ' + picked('hours'),
       'Field of interest: ' + (v('jn-field') || '-'),
       'Skills: ' + (v('jn-skills') || '-'),
-      'LinkedIn or CV: ' + (v('jn-cv') || '-'),
+      'LinkedIn: ' + (v('jn-cv') || '-'),
       '',
       'HOW I HEARD ABOUT THE ACADEMY',
       picked('source') + (more ? ' (' + more + ')' : ''),
       '',
-      'I agree that the Academy may keep these details only to contact me about volunteer work and to know how volunteers find it: Yes'
+      'I agree that the Academy may keep these details and my CV only to contact me about volunteer work and to know how volunteers find it: Yes'
     ].join('\n');
     text.value = body;
     el('join-send').href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Research volunteer application: ' + v('jn-name')) +
       '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
     ready.hidden = false;
-    say(t('Your application is ready but not sent yet. Open it in your email and press Send.',
-          'طلبك جاهز لكنه لم يُرسل بعد. افتحه في بريدك واضغط إرسال.'));
+    say(t('Your application is ready but not sent yet. Open it in your email, attach your CV (PDF) and press Send.',
+          'طلبك جاهز لكنه لم يُرسل بعد. افتحه في بريدك وأرفق سيرتك الذاتية (PDF) ثم اضغط إرسال.'));
     el('join-send').focus();
   });
 
   el('join-copy').addEventListener('click', function () {
-    function ok() { say(t('Copied. Paste it into an email to ', 'تم النسخ. الصقه في رسالة إلى ') + TO); }
+    function ok() { say(t('Copied. Paste it into an email, attach your CV, and send it to ', 'تم النسخ. الصقه في رسالة وأرفق سيرتك الذاتية وأرسلها إلى ') + TO); }
     function byHand() { text.focus(); text.select(); say(t('Press and hold the text to copy it.', 'اضغط مطولًا على النص لنسخه.')); }
     if (navigator.clipboard) navigator.clipboard.writeText(text.value).then(ok, byHand); else byHand();
   });
