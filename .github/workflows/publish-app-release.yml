@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: ${{ !inputs.cleanup_only }}
         with: { ref: "${{ inputs.files_branch }}", lfs: false }
       - name: Join parts and check the files
