@@ -36,6 +36,7 @@ MENU = [
         ("Patient Portal", "بوابة المرضى", "patients.html"),
         ("Am I at risk?", "هل أنا معرّض للخطر؟", "patients.html#risk"),
         ("Questions and answers", "أسئلة وأجوبة", "learn.html"),
+        ("Mr. Livo's World", "عالم مستر ليفو", "livo.html"),
         ("Printable guides", "أدلة للطباعة", "guides.html"),
         ("Helping someone", "مساعدة قريب أو صديق", "family.html"),
         ("Useful links", "روابط مفيدة", "links.html"),
@@ -72,7 +73,7 @@ MENU = [
 # Which menu item is highlighted for each page (by file name or folder).
 SECTION = {
     "index.html": "home", "ask.html": "ask",
-    "patients.html": "patients", "learn.html": "patients", "learn/": "patients", "guides.html": "patients", "family.html": "patients", "doctor-card.html": "patients",
+    "patients.html": "patients", "livo.html": "patients", "learn.html": "patients", "learn/": "patients", "guides.html": "patients", "family.html": "patients", "doctor-card.html": "patients",
     "academy.html": "physicians", "modules/": "physicians", "ref.html": "physicians", "ref/": "physicians",
     "guidance.html": "physicians", "calculators.html": "physicians", "pathway-app.html": "physicians", "referral.html": "physicians", "updates.html": "physicians", "links.html": "physicians",
     "lectures.html": "lectures", "experts.html": "experts", "expert.html": "experts",

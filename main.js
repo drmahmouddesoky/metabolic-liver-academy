@@ -440,6 +440,22 @@
         description: v.title, publisher: { '@type': 'Organization', name: 'Metabolic Liver Academy' } };
     }));
   });
+  /* Mr. Livo's World: put the YouTube code in data-id on the cover button
+     (src/livo.html). The video loads only after the visitor presses play. */
+  document.querySelectorAll('.lw-cover').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = ytId(b.getAttribute('data-id'));
+      if (!id) return;
+      var f = document.createElement('iframe');
+      f.className = 'lw-frame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      f.title = b.querySelector('.visually-hidden').textContent.trim();
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      b.replaceWith(f);
+      f.focus();
+    });
+  });
   document.querySelectorAll('[data-talks]').forEach(function (box) {
     var list = (window.MLA_TALKS || []).slice().sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); });
     if (!list.length) { box.innerHTML = '<p class="empty">' + bi('Talks will be listed here.', 'ستظهر المحاضرات هنا.') + '</p>'; return; }

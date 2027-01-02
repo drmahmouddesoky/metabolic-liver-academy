@@ -1677,3 +1677,19 @@ html[lang="ar"] .mod-body .lf, html[lang="ar"] .mod-body .lf * { font-family: va
 .hub-ask { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px 24px; border: 2px dashed var(--line-strong); border-radius: var(--radius-l); }
 .hub-ask a { font-weight: 600; }
 .board-fig { margin-top: 18px; }
+
+/* ---------- Mr. Livo's World ---------- */
+.lw-ep { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.lw-cover { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; overflow: hidden; cursor: pointer; color: var(--pine); background: #0E2238; box-shadow: 0 14px 36px rgba(14, 34, 56, 0.25); }
+.lw-cover img { display: block; width: 100%; height: auto; }
+.lw-cover svg { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); }
+.lw-cover em { position: absolute; bottom: 14px; inset-inline-end: 14px; font-style: normal; font-size: 0.85rem; background: #0E2238; color: #fff; padding: 2px 9px; border-radius: 6px; }
+.lw-frame { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 24px; background: #000; }
+.lw-q { border-inline-start: 6px solid var(--amber); }
+.lw-q summary { cursor: pointer; font-weight: 600; color: var(--pine); }
+.lw-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.lw-soon { display: flex; gap: 14px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 18px; }
+.lw-soon strong, .lw-soon small { display: block; }
+.lw-soon small { color: var(--muted); margin: 2px 0 8px; }
+.lw-num { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--amber-tint); color: var(--amber-ink); font-weight: 600; font-size: 1.2rem; }
+@media (max-width: 760px) { .lw-ep { grid-template-columns: 1fr; gap: 24px; } .lw-cover { max-width: 320px; margin: 0 auto; } }
