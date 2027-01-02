@@ -45,6 +45,7 @@ Fonts are self-hosted in `fonts/` (IBM Plex, SIL Open Font License), so pages ma
 | `src/calculators.html` + `calc.js` | Calculator hub: Agile 3+, Agile 4, FAST, FibroScan explainer, FLI, HSI, HOMA-IR, BMI and waist-to-height (each with its original paper) |
 | `src/guidance.html` | Fibrosis pathway, lifestyle, drugs, surgery, heart risk, special groups, sources |
 | `src/guides.html` | Printable patient guides: plate, shopping, walking plan, Ramadan |
+| `src/livo.html` | Mr. Livo's World: family cartoon videos (YouTube code goes in `data-id` on the cover button) |
 | `src/lectures.html` | Lectures: Arabic patient videos (play on the page) and professional talks |
 | `src/experts.html`, `src/expert.html` | Meet the Expert: expert cards with filters, and one interview page per expert (from `data/experts.js`) |
 | `src/radar.html` | Publication Radar: daily PubMed papers (Global and MENA) |
